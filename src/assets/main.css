@@ -15,9 +15,9 @@
   --color-gold-deep: #9a6a08;
   --color-gold-light: #fff3d6;
 
-  /* ===== Surfaces ===== */
-  --color-background: #f4f6fa;
-  --color-surface-alt: #eaeef6;
+  /* ===== Surfaces (krem hangat, seperti mockup) ===== */
+  --color-background: #fbf7f0;
+  --color-surface-alt: #f4ede2;
   --color-surface: #ffffff;
 
   /* ===== Text ===== */
@@ -26,7 +26,8 @@
   --color-muted: #64748b;
 
   /* ===== Lines & semantic states ===== */
-  --color-line: #e2e8f0;
+  --color-line: #efe6d8;
+  --color-sand: #e6d9c5;
   --color-success: #15803d;
   --color-success-light: #86efac;
   --color-success-soft: #ecfdf5;
@@ -36,6 +37,23 @@
   --color-danger-soft: #fef2f2;
   --color-info: #2563eb;
   --color-info-soft: #eff6ff;
+
+  /* ===== Warna langkah STAR+L dan fitur ===== */
+  --color-coral: #e2725b;
+  --color-coral-soft: #fbe3dc;
+  --color-coral-ink: #7a2a16;
+  --color-sky: #2f7fa8;
+  --color-sky-soft: #ddeef6;
+  --color-sky-ink: #134a66;
+  --color-leaf: #2f8f6b;
+  --color-leaf-soft: #ddf2e8;
+  --color-leaf-ink: #14513a;
+  --color-honey: #d9a21b;
+  --color-honey-soft: #fbf0c9;
+  --color-honey-ink: #5a3d00;
+  --color-tangerine: #f2994a;
+  --color-tangerine-soft: #fde6d2;
+  --color-tangerine-ink: #6b3305;
 
   --radius-4xl: 2rem;
   --shadow-soft: 0 18px 40px -26px rgba(23, 43, 70, 0.35);
@@ -97,8 +115,49 @@
   .card-surface {
     background: var(--color-surface);
     border: 1px solid var(--color-line);
-    border-radius: 16px;
-    box-shadow: 0 1px 2px rgba(23, 43, 70, 0.04);
+    border-radius: 22px;
+    box-shadow: 0 1px 2px rgba(90, 61, 0, 0.04);
+  }
+
+  /* Liquid glass: kaca tembus pandang dengan sorot cahaya halus di tepi atas */
+  .glass {
+    position: relative;
+    background:
+      linear-gradient(160deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.42) 45%, rgba(255, 255, 255, 0.58) 100%);
+    backdrop-filter: blur(22px) saturate(1.6);
+    -webkit-backdrop-filter: blur(22px) saturate(1.6);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      inset 0 -1px 0 rgba(30, 54, 88, 0.06),
+      0 12px 40px -18px rgba(30, 54, 88, 0.28);
+  }
+  .glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(140deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 40%, rgba(248, 182, 56, 0.35) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .glass-pill {
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 4px 14px -6px rgba(30, 54, 88, 0.22);
+  }
+
+  /* Tombol 3D: tekan turun 2px */
+  .btn-3d {
+    transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, background-color 0.15s ease;
+  }
+  .btn-3d:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 0 var(--btn-edge, #c98a12) !important;
   }
 
   /* Label kecil: sentence case, tanpa tracking lebar */
@@ -182,20 +241,44 @@
   }
 }
 
+/* Muncul saat discroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  filter: blur(8px);
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms),
+    filter 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
 /* Page transition */
-.page-enter-active,
+.page-enter-active {
+  transition:
+    opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
 .page-leave-active {
   transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
+    opacity 0.28s ease,
+    transform 0.28s ease,
+    filter 0.28s ease;
 }
 .page-enter-from {
   opacity: 0;
-  transform: translateY(8px);
+  transform: translateY(14px);
+  filter: blur(10px);
 }
 .page-leave-to {
   opacity: 0;
-  transform: translateY(-4px);
+  transform: translateY(-6px);
+  filter: blur(6px);
 }
 
 /* Small shared animations */
@@ -209,12 +292,41 @@
   transform: translateY(10px) scale(0.985);
 }
 
+/* Masuk halus: dipakai sekali per kelompok konten */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+.rise { animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.rise-1 { animation-delay: 0.06s; }
+.rise-2 { animation-delay: 0.12s; }
+.rise-3 { animation-delay: 0.18s; }
+.rise-4 { animation-delay: 0.24s; }
+
+@keyframes pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  70% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.pop { animation: pop 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+
+@keyframes confetti-fall {
+  0% { transform: translate3d(0, -20px, 0) rotate(0); opacity: 1; }
+  100% { transform: translate3d(var(--dx, 0), 260px, 0) rotate(var(--rot, 180deg)); opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .rise, .pop { animation: none; }
   html {
     scroll-behavior: auto;
   }
   .page-enter-active,
   .page-leave-active {
     transition: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
   }
 }

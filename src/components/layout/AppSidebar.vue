@@ -6,6 +6,9 @@ import UserChip from './UserChip.vue'
 import { useProfileStore } from '@/stores/profile'
 import { useScholarshipStore } from '@/stores/scholarship'
 import { useJourneyStore } from '@/stores/journey'
+import { openIntro, replayTour } from '@/components/tour/tourState'
+import { MESSAGE } from '@/data/brand'
+import { TOURS } from '@/data/tours'
 
 const emit = defineEmits(['close'])
 const route = useRoute()
@@ -59,7 +62,7 @@ function resetDemo() {
 </script>
 
 <template>
-  <aside class="flex h-full w-[264px] shrink-0 flex-col border-r border-line bg-surface px-3 pt-5 pb-4">
+  <aside class="glass flex h-full w-[264px] shrink-0 flex-col rounded-[30px] px-3 pt-5 pb-4">
     <div class="flex items-center justify-between px-2">
       <RouterLink to="/" aria-label="ESTAFET, beranda" @click="emit('close')">
         <BrandLogo />
@@ -81,12 +84,12 @@ function resetDemo() {
           <li v-for="item in group.items" :key="item.to">
             <RouterLink
               :to="target(item)"
-              class="flex h-9 items-center gap-2.5 rounded-lg px-3 text-[14px] transition-colors"
-              :class="isActive(item) ? 'bg-navy-soft font-medium text-ink' : 'text-body hover:bg-surface-alt hover:text-ink'"
+              class="flex h-10 items-center gap-2.5 rounded-xl px-3 text-[14px] transition-colors"
+              :class="isActive(item) ? 'glass-pill font-semibold text-ink' : 'text-body hover:bg-white/45 hover:text-ink'"
               :aria-current="isActive(item) ? 'page' : undefined"
               @click="emit('close')"
             >
-              <AppIcon :name="item.icon" :size="16" :class="isActive(item) ? 'text-navy' : 'text-muted'" />
+              <AppIcon :name="item.icon" :size="16" :class="isActive(item) ? 'text-gold-deep' : 'text-muted'" />
               <span class="flex-1 truncate">{{ item.label }}</span>
               <span v-if="item.leg === journey.currentLeg" class="baton" title="Posisimu sekarang" />
             </RouterLink>
@@ -95,10 +98,30 @@ function resetDemo() {
       </div>
     </nav>
 
+    <button
+      type="button"
+      class="mb-2 flex items-center gap-3 rounded-2xl bg-gold-light p-3 text-left transition-colors hover:bg-gold/40"
+      @click="openIntro"
+    >
+      <span class="baton shrink-0" />
+      <span class="min-w-0">
+        <span class="block text-[13px] leading-tight font-bold text-ink">{{ MESSAGE }}</span>
+        <span class="block text-[12px] text-gold-deep">Lihat 5 langkahnya</span>
+      </span>
+    </button>
+    <button
+      v-if="TOURS[route.name]"
+      type="button"
+      class="btn-3d mb-3 hidden h-11 items-center gap-2 rounded-2xl bg-navy px-3 text-[14px] font-bold text-white shadow-[0_4px_0_0_#0f1f36] lg:flex"
+      @click="replayTour"
+    >
+      <span class="grid size-6 place-items-center rounded-full bg-gold text-ink"><AppIcon name="play" :size="11" :stroke-width="2.4" /></span>
+      Tur halaman ini
+    </button>
     <div class="border-t border-line pt-3">
       <UserChip @reset="resetDemo" />
       <div class="mt-2 flex items-center justify-between px-2">
-        <p class="text-[12px] text-muted">Prototype demo</p>
+        <p class="text-[12px] text-muted">Prototype</p>
         <button
           type="button"
           class="inline-flex h-7 items-center gap-1 rounded-md px-2 text-[12px] text-muted transition-colors hover:bg-surface-alt hover:text-danger"

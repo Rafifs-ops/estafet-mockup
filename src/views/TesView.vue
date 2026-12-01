@@ -1,8 +1,10 @@
 <script setup>
+import WavyLine from '@/components/kit/WavyLine.vue'
 import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import AppIcon from '@/components/ui/AppIcon.vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
+import PageHero from '@/components/kit/PageHero.vue'
 import { TES_PLAN } from '@/data/jalur'
 import { formatDate } from '@/data/scholarships'
 import { useJourneyStore } from '@/stores/journey'
@@ -14,8 +16,8 @@ const scholarship = useScholarshipStore()
 const id = route.params.id
 const s = computed(() => scholarship.matches.find((m) => m.id === id))
 const score = ref(journey.peek(id).tes || '')
-const saved = ref(false)
-
+const saved = ref(Boolean(score.value))
+const tone = ['bg-sky', 'bg-tangerine', 'bg-coral', 'bg-leaf']
 function save() {
   journey.setTes(id, score.value.trim())
   journey.addXp(10)
@@ -24,33 +26,27 @@ function save() {
 </script>
 
 <template>
-  <div class="mx-auto max-w-[760px]">
-    <RouterLink :to="`/jalur/${id}`" class="inline-flex h-8 items-center gap-1.5 text-[14px] text-body hover:text-ink">
-      <AppIcon name="arrow-left" :size="16" /> {{ s?.name }}
-    </RouterLink>
-    <h1 class="font-display mt-4 text-[32px] leading-[1.1] font-medium text-ink">{{ s?.tes?.nama }}</h1>
-    <p class="mt-2 text-[15px] text-body">
-      Target: {{ s?.tes?.target }}. Rencana dihitung mundur dari tanggal tutup {{ s ? formatDate(s.deadline) : '' }}.
-    </p>
+  <div class="mx-auto max-w-[760px] space-y-5">
+    <PageHero tone="leaf" :back="`/jalur/${id}`" :center="s?.name" :xp="10" :title="s?.tes?.nama" :sub="`Mundur dari ${s ? formatDate(s.deadline) : ''}`" />
 
-    <section class="card-surface mt-6 p-5 sm:p-6">
-      <h2 class="text-[16px] font-medium text-ink">Rencana belajar</h2>
-      <ol class="mt-4 space-y-3">
-        <li v-for="(p, i) in TES_PLAN" :key="p.week" class="grid grid-cols-[96px_1fr] gap-3">
-          <span class="num text-[13px] text-muted">{{ p.week }}</span>
-          <span class="text-[14px] text-ink" :class="i === TES_PLAN.length - 1 && 'font-medium'">{{ p.task }}</span>
-        </li>
-      </ol>
-    </section>
+    <ol class="relative space-y-3 pl-8">
+      <div class="absolute top-4 bottom-4 left-[9px]"><WavyLine vertical :progress="saved ? 100 : 30" color="#2F8F6B" :waves="4" :amp="4" /></div>
+      <li v-for="(p, i) in TES_PLAN" :key="p.week" class="rise relative" :class="`rise-${i + 1}`">
+        <span class="absolute top-4 -left-8 grid size-8 place-items-center rounded-full text-[13px] font-bold text-white" :class="tone[i]">{{ i + 1 }}</span>
+        <div class="rounded-[22px] border border-line bg-white p-4">
+          <p class="num text-[12px] font-bold text-muted">{{ p.week }}</p>
+          <p class="mt-0.5 text-[16px] font-bold text-ink">{{ p.task }}</p>
+        </div>
+      </li>
+    </ol>
 
-    <section class="card-surface mt-4 p-5 sm:p-6">
-      <h2 class="text-[16px] font-medium text-ink">Sudah punya skor?</h2>
-      <p class="mt-1 text-[14px] text-body">Catat di sini. Sertifikatnya otomatis masuk checklist semua jalur.</p>
-      <div class="mt-4 flex flex-wrap gap-2">
-        <input v-model="score" class="field-base num w-40" placeholder="Contoh: 523" />
-        <BaseButton :disabled="!score.trim()" @click="save">Simpan skor</BaseButton>
+    <section class="rise rounded-[26px] bg-navy p-5 text-white">
+      <p class="text-[16px] font-bold">Sudah punya skor?</p>
+      <div class="mt-3 flex flex-wrap gap-2">
+        <input v-model="score" class="num h-12 w-40 rounded-2xl border-2 border-white/15 bg-white/10 px-4 text-[16px] text-white outline-none placeholder:text-white/40 focus:border-gold" placeholder="523" />
+        <BaseButton size="md" :disabled="!score.trim()" @click="save">Simpan</BaseButton>
       </div>
-      <p v-if="saved" class="mt-2 text-[13px] text-success">Tersimpan</p>
+      <p v-if="saved" class="pop mt-3 inline-flex items-center gap-1.5 text-[13px] font-bold text-gold"><AppIcon name="check-circle" :size="16" /> Masuk ke semua checklist</p>
     </section>
   </div>
 </template>

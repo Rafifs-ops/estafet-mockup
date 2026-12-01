@@ -82,7 +82,7 @@ export const DEMO_ESSAY = {
   hook:
     'Dari 120 teman seangkatanku di SMA, hanya 6 yang melanjutkan kuliah. Aku salah satunya, dan itu bukan karena aku paling pintar. Aku hanya kebetulan tahu ada KIP Kuliah.',
   perkenalan:
-    'Namaku Rani Saputri, mahasiswa Pendidikan Biologi dan anak pertama di keluargaku yang kuliah. Sejak semester satu, aku resah melihat adik-adik kelasku berhenti di SMA bukan karena tidak mampu, tetapi karena tidak tahu jalannya.',
+    'Namaku Farhan, anak pertama di keluargaku yang kuliah. Sejak semester satu, aku resah melihat adik-adik kelasku berhenti di SMA bukan karena tidak mampu, tetapi karena tidak tahu jalannya.',
 }
 
 export const TES_PLAN = [

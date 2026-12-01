@@ -1,4 +1,5 @@
 <script setup>
+import WavyLine from '@/components/kit/WavyLine.vue'
 import { computed } from 'vue'
 import AppIcon from '@/components/ui/AppIcon.vue'
 
@@ -94,7 +95,7 @@ const donePath = computed(() => {
 
   <!-- Mobile: daftar vertikal -->
   <ol class="relative space-y-4 sm:hidden">
-    <span class="absolute top-6 bottom-6 left-5 border-l-[3px] border-dashed border-line" aria-hidden="true" />
+    <div class="absolute top-6 bottom-6 left-[13px]"><WavyLine vertical :progress="0" :waves="6" :amp="4" /></div>
     <li v-for="(n, i) in nodes" :key="n.id" class="relative flex items-start gap-4">
       <span
         class="relative z-10 mt-2 grid size-10 shrink-0 place-items-center rounded-full font-bold"

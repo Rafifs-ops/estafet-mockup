@@ -23,26 +23,25 @@ const tag = computed(() => {
 })
 
 const variants = {
-  primary:
-    'bg-gold text-ink hover:bg-gold-hover',
+  primary: 'btn-3d bg-gold text-ink shadow-[0_4px_0_0_#c98a12] hover:bg-[#fbc04f] [--btn-edge:#c98a12]',
   dark: 'bg-navy-dark text-white hover:bg-navy',
-  navy: 'bg-navy text-white hover:bg-navy-dark',
-  outline: 'border border-line bg-white text-ink hover:bg-background',
+  navy: 'btn-3d bg-navy text-white shadow-[0_4px_0_0_#0f1f36] hover:bg-navy-light [--btn-edge:#0f1f36]',
+  outline: 'btn-3d border border-sand bg-white text-ink shadow-[0_3px_0_0_#e6d9c5] hover:bg-background [--btn-edge:#e6d9c5]',
   ghost: 'text-ink hover:bg-surface-alt',
   soft: 'bg-surface-alt text-ink hover:bg-line',
   danger: 'bg-danger-soft text-danger hover:bg-danger/10',
 }
 
 const sizes = {
-  xs: 'h-8 px-3 text-[13px] gap-1.5',
-  sm: 'h-9 px-4 text-[14px] gap-2',
-  md: 'h-10 px-4 text-[14px] gap-2',
-  lg: 'h-12 px-5 text-[15px] gap-2',
+  xs: 'h-8 px-3 text-[13px] gap-1.5 rounded-xl',
+  sm: 'h-10 px-4 text-[14px] gap-2 rounded-xl',
+  md: 'h-11 px-5 text-[15px] gap-2 rounded-2xl',
+  lg: 'h-14 px-6 text-[16px] gap-2 rounded-2xl',
 }
 
 const classes = computed(() => [
-  'inline-flex items-center justify-center rounded-[10px] font-medium whitespace-nowrap select-none',
-  'transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40',
+  'inline-flex items-center justify-center font-semibold whitespace-nowrap select-none',
+  'transition-colors disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none',
   variants[props.variant] || variants.primary,
   sizes[props.size] || sizes.md,
   props.block ? 'w-full' : '',

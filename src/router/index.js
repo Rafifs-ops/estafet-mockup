@@ -28,7 +28,7 @@ const routes = [
     path: '/',
     name: 'landing',
     component: LandingView,
-    meta: { layout: 'public', title: 'ESTAFET · Dari KIP Kuliah ke beasiswa lanjutan' },
+    meta: { layout: 'public', title: 'ESTAFET · Sekali Siap untuk Banyak Beasiswa' },
   },
   { path: '/profiling', redirect: '/profiling/1' },
   { path: '/profiling/:step', name: 'profiling', component: ProfilingView, meta: t('Profiling') },

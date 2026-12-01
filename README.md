@@ -1,5 +1,7 @@
 # ESTAFET · Prototype
 
+**Sekali Siap untuk Banyak Beasiswa, Gratis bagi KIP Kuliah.**
+
 Prototype klikabel **ESTAFET**: platform yang membantu penerima KIP Kuliah generasi pertama
 mengenal diri sekali, menemukan beasiswa lanjutan yang cocok (BU, LPDP, dan lainnya), menyiapkan
 berkas sampai submit, lalu meneruskan bimbingan ke adik tingkat (Awardee Loop).
@@ -44,8 +46,22 @@ src/stores/journey.js    state perjalanan: pengalaman, jagoan, jawaban, jalur, e
 src/components/journey/  RelayLane (lintasan + tongkat), QuestionScreen (layar satu pertanyaan), StarlStrip
 ```
 
+## Untuk juri
+
+Landing (`/`) adalah penjelasan gagasan: masalah dengan angka dari poster, 5 langkah di jalur berkelok
+(tongkat bergerak mengikuti scroll), perbedaan, dan visi. Tombol **Coba prototype** masuk langsung sebagai
+akun demo Farhan. Saat pertama masuk, cerita pembuka menjelaskan 5 langkah yang sama dengan poster,
+lalu tur singkat di tiap halaman.
+
+## Tur produk
+
+Setiap halaman punya tur singkat (sorotan + kartu penjelasan) yang muncul otomatis saat pertama dibuka,
+dengan tombol **Lewati tur**. Putar ulang lewat tombol "Tur halaman ini" di sidebar (desktop) atau ikon
+play di header (HP). Isi tur ada di `src/data/tours.js`.
+
 ## Arah desain
 
-Navy dan gold dari logo, permukaan netral, satu aksen. Tanda tangan visual: **tongkat estafet** (bar gold kecil)
+Mengikuti mockup Kenali Diri: panel atas berwarna per langkah, huruf STAR+L berwarna, tombol 3D gold,
+kartu membulat besar, latar krem, layar menang dengan konfeti, cincin progres. Navy dan gold dari logo. Tanda tangan visual: **tongkat estafet** (bar gold kecil)
 yang hanya menandai posisi user dan jagoan. Pass desain mengikuti prinsip [unslop](https://github.com/heydamir/unslop)
 oleh Damir Sokolovsky (CC BY 4.0): tanpa gradasi warna, emoji, label huruf kapital, atau animasi berulang.
