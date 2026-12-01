@@ -15,7 +15,7 @@ defineProps({
 <template>
   <ol class="flex items-start">
     <li v-for="(leg, i) in legs" :key="leg.key" class="flex min-w-0 flex-1 items-start last:flex-none">
-      <RouterLink :to="leg.to" class="group flex w-[60px] shrink-0 flex-col items-center text-center sm:w-[92px]">
+      <RouterLink :to="leg.to" class="group flex w-[58px] shrink-0 flex-col items-center text-center sm:w-[72px] xl:w-[92px]">
         <span class="relative grid size-12 place-items-center">
           <span v-if="i === current" class="absolute inset-0 -m-1.5 rounded-full" :class="dark ? 'bg-gold/30' : 'bg-gold/25'" />
           <svg class="absolute inset-0 -rotate-90" viewBox="0 0 48 48" aria-hidden="true">

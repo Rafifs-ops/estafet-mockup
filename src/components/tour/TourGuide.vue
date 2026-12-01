@@ -130,7 +130,7 @@ onBeforeUnmount(() => {
 
         <!-- Kartu penjelasan -->
         <div class="absolute transition-[left,top] duration-300 ease-out" :style="card">
-          <div :key="index" class="pop overflow-hidden rounded-[24px] bg-white shadow-[0_24px_60px_-20px_rgba(15,31,54,0.5)]">
+          <div :key="index" class="tour-card overflow-hidden rounded-[24px] bg-white shadow-[0_24px_60px_-20px_rgba(15,31,54,0.5)]">
             <div class="flex items-center gap-2 bg-navy px-5 py-3">
               <span class="baton" />
               <p class="text-[12px] font-semibold text-white/75">Tur ESTAFET</p>
@@ -163,10 +163,23 @@ onBeforeUnmount(() => {
 <style scoped>
 .tour-enter-active,
 .tour-leave-active {
-  transition: opacity 0.22s ease;
+  transition:
+    opacity 0.4s ease,
+    filter 0.4s ease;
 }
 .tour-enter-from,
 .tour-leave-to {
   opacity: 0;
+  filter: blur(6px);
+}
+.tour-card {
+  animation: tour-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+@keyframes tour-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(6px);
+  }
 }
 </style>

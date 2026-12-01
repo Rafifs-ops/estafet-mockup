@@ -1,6 +1,6 @@
 # ESTAFET · Prototype
 
-**Siapkan Sekali, Teruskan Tongkatnya.**
+**Sekali Siap untuk Banyak Beasiswa, Gratis bagi KIP Kuliah.**
 
 Prototype klikabel **ESTAFET**: platform yang membantu penerima KIP Kuliah generasi pertama
 mengenal diri sekali, menemukan beasiswa lanjutan yang cocok (BU, LPDP, dan lainnya), menyiapkan

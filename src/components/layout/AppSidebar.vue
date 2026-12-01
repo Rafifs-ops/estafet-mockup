@@ -62,7 +62,7 @@ function resetDemo() {
 </script>
 
 <template>
-  <aside class="flex h-full w-[264px] shrink-0 flex-col border-r border-line bg-surface px-3 pt-5 pb-4">
+  <aside class="glass flex h-full w-[264px] shrink-0 flex-col rounded-[30px] px-3 pt-5 pb-4">
     <div class="flex items-center justify-between px-2">
       <RouterLink to="/" aria-label="ESTAFET, beranda" @click="emit('close')">
         <BrandLogo />
@@ -85,7 +85,7 @@ function resetDemo() {
             <RouterLink
               :to="target(item)"
               class="flex h-10 items-center gap-2.5 rounded-xl px-3 text-[14px] transition-colors"
-              :class="isActive(item) ? 'bg-gold-light font-semibold text-ink' : 'text-body hover:bg-surface-alt hover:text-ink'"
+              :class="isActive(item) ? 'glass-pill font-semibold text-ink' : 'text-body hover:bg-white/45 hover:text-ink'"
               :aria-current="isActive(item) ? 'page' : undefined"
               @click="emit('close')"
             >

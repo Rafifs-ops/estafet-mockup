@@ -88,10 +88,10 @@ onMounted(() => window.addEventListener('keydown', onKey))
               <!-- Pembuka -->
               <div v-if="i === 0" key="0" class="absolute inset-0 flex flex-col justify-center px-7">
                 <span class="baton" style="width: 44px; height: 12px; border-radius: 6px" />
-                <p class="mt-5 text-[32px] leading-[1.08] font-bold text-ink">{{ MESSAGE }}</p>
+                <p class="mt-5 text-[30px] leading-[1.1] font-bold text-ink">{{ MESSAGE }}</p>
                 <p class="mt-4 text-[16px] leading-relaxed text-body">
                   Mahasiswa KIP Kuliah bukan kurang mampu. Mereka <b class="text-ink">kalah waktu dan kalah akses</b>.
-                  ESTAFET menyamakannya dalam 5 langkah.
+                  ESTAFET menyetarakannya dalam 5 langkah.
                 </p>
               </div>
 
@@ -153,7 +153,9 @@ onMounted(() => window.addEventListener('keydown', onKey))
 <style scoped>
 .intro-enter-active,
 .intro-leave-active {
-  transition: opacity 0.3s ease;
+  transition:
+    opacity 0.45s ease,
+    backdrop-filter 0.45s ease;
 }
 .intro-enter-active > div,
 .intro-leave-active > div {
@@ -165,29 +167,40 @@ onMounted(() => window.addEventListener('keydown', onKey))
 }
 .intro-enter-from > div {
   transform: translateY(24px) scale(0.97);
+  filter: blur(8px);
+}
+.intro-enter-active > div {
+  transition:
+    transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.55s ease;
 }
 .slide-next-enter-active,
 .slide-next-leave-active,
 .slide-prev-enter-active,
 .slide-prev-leave-active {
   transition:
-    opacity 0.38s ease,
-    transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+    opacity 0.5s ease,
+    transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.5s ease;
 }
 .slide-next-enter-from {
   opacity: 0;
+  filter: blur(8px);
   transform: translateX(40px);
 }
 .slide-next-leave-to {
   opacity: 0;
+  filter: blur(8px);
   transform: translateX(-40px);
 }
 .slide-prev-enter-from {
   opacity: 0;
+  filter: blur(8px);
   transform: translateX(-40px);
 }
 .slide-prev-leave-to {
   opacity: 0;
+  filter: blur(8px);
   transform: translateX(40px);
 }
 .handoff {

@@ -13,7 +13,7 @@ export const user = {
   city: 'Jakarta',
   campus: 'Akun demo · mahasiswa KIP Kuliah tingkat akhir',
   badge: 'Akun demo KIP Kuliah',
-  tagline: 'Siapkan Sekali, Teruskan Tongkatnya',
+  tagline: 'Sekali Siap untuk Banyak Beasiswa, Gratis bagi KIP Kuliah',
 }
 
 /**

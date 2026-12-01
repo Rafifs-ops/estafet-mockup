@@ -1,9 +1,10 @@
 /**
- * Pesan inti ESTAFET. Satu kalimat yang dibawa di semua tempat,
+ * Pesan inti ESTAFET: janji yang harfiah, tanpa kiasan,
  * seperti Skular dengan "Daftar Banyak Beasiswa dalam Satu Website".
  */
-export const MESSAGE = 'Siapkan Sekali, Teruskan Tongkatnya'
-export const MESSAGE_SUB = 'Persiapan beasiswa lanjutan untuk mahasiswa KIP Kuliah: sekali siap untuk banyak beasiswa, dan yang lolos membimbing yang berikutnya.'
+export const MESSAGE = 'Sekali Siap untuk Banyak Beasiswa, Gratis bagi KIP Kuliah'
+export const MESSAGE_SHORT = 'Sekali siap, banyak beasiswa'
+export const MESSAGE_SUB = 'Isi profil satu kali, daftar ke beberapa beasiswa lanjutan, dibimbing AI dan awardee yang dulu juga penerima KIP Kuliah.'
 export const VISION = 'Generasi pertama yang lolos, menjadi generasi pertama yang meloloskan.'
 
 /** Lima langkah, sama persis dengan poster Gagasan Kreatif. */

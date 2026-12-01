@@ -28,7 +28,7 @@ const routes = [
     path: '/',
     name: 'landing',
     component: LandingView,
-    meta: { layout: 'public', title: 'ESTAFET · Siapkan Sekali, Teruskan Tongkatnya' },
+    meta: { layout: 'public', title: 'ESTAFET · Sekali Siap untuk Banyak Beasiswa' },
   },
   { path: '/profiling', redirect: '/profiling/1' },
   { path: '/profiling/:step', name: 'profiling', component: ProfilingView, meta: t('Profiling') },

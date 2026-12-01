@@ -75,6 +75,8 @@ function onScroll() {
     const p = Math.min(1, Math.max(0, (vh * 0.55 - r.top) / r.height))
     const len = path.getTotalLength()
     const pt = path.getPointAtLength(len * p)
+    const prev = baton.value
+    if (Math.abs(prev.y - pt.y) < 0.5 && Math.abs(prev.p - p) < 0.001) return
     baton.value = { x: pt.x, y: pt.y, p }
   })
 }
@@ -109,9 +111,10 @@ const reached = (i) => baton.value.y >= nodesY[i] - 20
     <section class="relative mx-auto grid max-w-[1200px] items-center gap-12 px-4 pt-12 pb-20 sm:px-6 lg:grid-cols-[1fr_1fr] lg:px-8 lg:pt-20">
       <div>
         <div class="rise"><Pill tone="navysoft" icon="graduation-cap">Untuk mahasiswa KIP Kuliah</Pill></div>
-        <h1 class="rise rise-1 mt-6 text-[46px] leading-[1.02] font-bold tracking-[-0.025em] text-ink sm:text-[68px]">
-          Siapkan Sekali,<br />
-          <span class="relative z-0 inline-block">Teruskan<svg class="absolute -bottom-2 left-0 -z-10 h-5 w-full" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12 C 40 2, 70 20, 100 10 S 160 2, 198 12" fill="none" stroke="#F8B638" stroke-width="9" stroke-linecap="round" class="draw" /></svg></span> Tongkatnya.
+        <h1 class="rise rise-1 mt-6 text-[44px] leading-[1.04] font-bold tracking-[-0.025em] text-ink sm:text-[64px]">
+          Sekali siap untuk
+          <span class="relative z-0 inline-block">banyak beasiswa.<svg class="absolute -bottom-2 left-0 -z-10 h-5 w-full" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12 C 40 2, 70 20, 100 10 S 160 2, 198 12" fill="none" stroke="#F8B638" stroke-width="9" stroke-linecap="round" class="draw" /></svg></span>
+          <span class="mt-2 block text-[0.62em] text-navy-light">Gratis bagi KIP Kuliah.</span>
         </h1>
         <p class="rise rise-2 mt-6 max-w-md text-[18px] leading-relaxed text-body">{{ MESSAGE_SUB }}</p>
         <div class="rise rise-3 mt-8 flex flex-wrap gap-3">
@@ -188,20 +191,22 @@ const reached = (i) => baton.value.y >= nodesY[i] - 20
           <path :d="roadD" fill="none" stroke="#1E3658" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="100" stroke-dasharray="100 100" :stroke-dashoffset="100 - baton.p * 100" />
         </svg>
         <!-- Tongkat -->
-        <span class="absolute z-10 -translate-x-1/2 -translate-y-1/2" :style="{ left: `${baton.x}%`, top: `${baton.y}px` }">
+        <span class="absolute top-0 left-0 z-10 h-0 w-full will-change-transform" :style="{ transform: `translate3d(0, ${baton.y}px, 0)` }">
+          <span class="absolute -translate-x-1/2 -translate-y-1/2" :style="{ left: `${baton.x}%` }">
           <span class="block h-4 w-11 rounded-full bg-gold shadow-[0_3px_0_0_#c98a12] ring-4 ring-white" />
+          </span>
         </span>
         <div v-for="(s, i) in FIVE_STEPS" :key="s.key">
           <span
-            class="absolute grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full text-white transition-[transform,box-shadow] duration-500"
+            class="absolute grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full text-white transition-[scale,box-shadow,opacity] duration-700 ease-out"
             :class="reached(i) ? 'scale-110 shadow-[0_0_0_8px_rgba(248,182,56,0.25)]' : 'scale-90 opacity-70'"
             :style="{ left: `${nodesX[i]}%`, top: `${nodesY[i]}px`, background: s.color }"
           >
             <AppIcon :name="s.icon" :size="24" :stroke-width="2" />
           </span>
           <div
-            class="absolute w-[38%] -translate-y-1/2 rounded-[26px] border border-line bg-white p-6 transition-[opacity,transform] duration-700"
-            :class="reached(i) ? 'opacity-100' : 'translate-y-[-40%] opacity-30'"
+            class="absolute w-[38%] -translate-y-1/2 rounded-[26px] border border-line bg-white p-6 transition-[opacity,filter,scale] duration-[900ms] ease-out"
+            :class="reached(i) ? 'scale-100 opacity-100 blur-0' : 'scale-[0.97] opacity-30 blur-[3px]'"
             :style="nodesX[i] < 50 ? { left: `calc(${nodesX[i]}% + 48px)`, top: `${nodesY[i]}px` } : { right: `calc(${100 - nodesX[i]}% + 48px)`, top: `${nodesY[i]}px` }"
           >
             <p class="text-[13px] font-bold" :class="s.ink">Langkah {{ i + 1 }}</p>
