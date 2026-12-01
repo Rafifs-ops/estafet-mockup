@@ -63,7 +63,7 @@ watch(mobileOpen, (open) => {
           </RouterLink></div>
         </header>
 
-        <main v-auto-reveal class="flex-1 pb-24 lg:pb-0">
+        <main v-auto-reveal v-fold class="flex-1 pb-24 lg:pb-0">
           <div class="mx-auto w-full max-w-[1200px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
             <slot />
           </div>

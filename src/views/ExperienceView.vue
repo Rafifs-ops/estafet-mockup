@@ -202,7 +202,7 @@ const progressPct = computed(() => Math.min(100, (journey.completeExperiences.le
           <Pill tone="coral">{{ CATEGORIES.find((c) => c.key === exp.kategori)?.label }}</Pill>
         </div>
         <p class="mt-3 text-[16px] font-bold text-ink">{{ exp.nama }}</p>
-        <p class="mt-1 line-clamp-2 text-[13px] text-muted">{{ exp.aksi }}</p>
+        <p data-keep class="mt-1 line-clamp-2 text-[13px] text-muted">{{ exp.aksi }}</p>
       </div>
     </div>
 

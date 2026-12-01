@@ -217,3 +217,64 @@ export const magnet = {
     el.addEventListener('mouseleave', leave)
   },
 }
+
+/**
+ * v-fold: teks penjelasan panjang dilipat jadi tombol kecil "Lihat penjelasan".
+ * Bawaan: tertutup. Yang penting tetap tampil: beri data-keep pada elemen atau pembungkusnya.
+ * Tidak menambah elemen baru (aman untuk Vue), hanya atribut data-fold.
+ */
+const FOLD_MIN = 48
+const FOLD_SKIP = 'button, a, label, textarea, input, [data-keep], [role="dialog"], .fixed, mark, li'
+function foldScan(root) {
+  root.querySelectorAll('p').forEach((p) => {
+    if (p.dataset.fold) return
+    if (p.closest(FOLD_SKIP)) return
+    const cls = typeof p.className === 'string' ? p.className : ''
+    if (!/text-(body|muted)|text-white\/|text-\w+-ink\/|text-navy-light/.test(cls)) return
+    if (/danger|warning/.test(cls)) return
+    if (/font-(bold|semibold)/.test(cls) && !/text-muted/.test(cls)) return
+    const text = (p.textContent || '').trim()
+    if (text.length < FOLD_MIN || text.includes('·') || /truncate/.test(cls)) return // data ringkas, bukan penjelasan
+    p.dataset.fold = 'closed'
+    p.setAttribute('role', 'button')
+    p.setAttribute('tabindex', '0')
+    p.setAttribute('aria-expanded', 'false')
+    p.setAttribute('data-sfx', 'toggle')
+  })
+}
+function foldToggle(p) {
+  const open = p.dataset.fold !== 'open'
+  p.dataset.fold = open ? 'open' : 'closed'
+  p.setAttribute('aria-expanded', String(open))
+}
+export const fold = {
+  mounted(el) {
+    el._foldScan = () => foldScan(el)
+    setTimeout(el._foldScan, 30)
+    el._foldMo = new MutationObserver(() => {
+      clearTimeout(el._foldT)
+      el._foldT = setTimeout(el._foldScan, 60)
+    })
+    el._foldMo.observe(el, { childList: true, subtree: true })
+    el._foldClick = (e) => {
+      const p = e.target.closest('[data-fold]')
+      if (!p || !el.contains(p)) return
+      if (window.getSelection?.().toString()) return
+      foldToggle(p)
+    }
+    el._foldKey = (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return
+      const p = e.target.closest?.('[data-fold]')
+      if (!p) return
+      e.preventDefault()
+      foldToggle(p)
+    }
+    el.addEventListener('click', el._foldClick)
+    el.addEventListener('keydown', el._foldKey)
+  },
+  unmounted(el) {
+    el._foldMo?.disconnect()
+    el.removeEventListener('click', el._foldClick)
+    el.removeEventListener('keydown', el._foldKey)
+  },
+}
