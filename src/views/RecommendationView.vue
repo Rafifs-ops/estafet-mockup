@@ -49,7 +49,7 @@ function setPrimary(id) {
 function startLearning() {
   if (!scholarship.selectedCount) return
   if (!scholarship.commitSelection()) return
-  router.push('/kenali-diri')
+  router.push('/roadmap')
 }
 
 onBeforeUnmount(() => clearTimeout(noticeTimer))
@@ -104,7 +104,7 @@ onBeforeUnmount(() => clearTimeout(noticeTimer))
           <template v-if="scholarship.primary"> · utama {{ scholarship.primary.name }}</template>
         </p>
         <BaseButton :disabled="scholarship.selectedCount === 0" icon-right="arrow-right" @click="startLearning">
-          Simpan dan kenali diri
+          Simpan dan lihat roadmap
         </BaseButton>
       </div>
     </div>

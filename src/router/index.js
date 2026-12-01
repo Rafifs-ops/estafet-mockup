@@ -8,6 +8,7 @@ import RecommendationView from '@/views/RecommendationView.vue'
 import DashboardView from '@/views/DashboardView.vue'
 import PlaceholderView from '@/views/PlaceholderView.vue'
 
+const RoadmapView = () => import('@/views/RoadmapView.vue')
 const KenaliDiriView = () => import('@/views/KenaliDiriView.vue')
 const ExperienceView = () => import('@/views/ExperienceView.vue')
 const JagoanView = () => import('@/views/JagoanView.vue')
@@ -34,6 +35,7 @@ const routes = [
   { path: '/rekomendasi', name: 'recommendation', component: RecommendationView, meta: t('Rekomendasi beasiswa') },
   { path: '/dashboard', name: 'dashboard', component: DashboardView, meta: t('Beranda') },
 
+  { path: '/roadmap', name: 'roadmap', component: RoadmapView, meta: t('Roadmap belajar') },
   { path: '/kenali-diri', name: 'kenali-diri', component: KenaliDiriView, meta: t('Kenali diri') },
   { path: '/kenali-diri/pengalaman/:id/:part?', name: 'experience', component: ExperienceView, meta: t('Jejak pengalaman') },
   { path: '/kenali-diri/jagoan', name: 'jagoan', component: JagoanView, meta: t('Jagoan') },

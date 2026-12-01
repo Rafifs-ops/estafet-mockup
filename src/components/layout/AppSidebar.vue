@@ -19,6 +19,7 @@ const groups = [
     label: 'Lintasan',
     items: [
       { to: '/dashboard', label: 'Beranda', icon: 'home' },
+      { to: '/roadmap', label: 'Roadmap belajar', icon: 'map' },
       { to: '/kenali-diri', label: 'Kenali diri', icon: 'compass', leg: 0 },
       { to: '/profil-diri', label: 'Profil diri', icon: 'file-text', leg: 1 },
     ],

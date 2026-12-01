@@ -39,7 +39,7 @@ const tracks = computed(() =>
         <p class="text-[13px] text-muted">{{ today }}</p>
         <h1 class="font-display mt-1 text-[32px] leading-[1.1] font-medium text-ink">Lintasan {{ user.shortName }}</h1>
       </div>
-      <BaseButton to="/rekomendasi" variant="outline" size="sm" icon-left="compass">Kelola jalur beasiswa</BaseButton>
+      <div class="flex gap-2"><BaseButton to="/rekomendasi" variant="outline" size="sm" icon-left="compass">Kelola jalur</BaseButton><BaseButton to="/roadmap" size="sm" icon-left="map">Roadmap belajar</BaseButton></div>
     </header>
 
     <!-- Lintasan estafet -->

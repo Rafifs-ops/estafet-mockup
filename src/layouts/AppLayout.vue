@@ -3,6 +3,17 @@ import { ref, watch } from 'vue'
 import AppSidebar from '@/components/layout/AppSidebar.vue'
 import BrandLogo from '@/components/ui/BrandLogo.vue'
 import AppIcon from '@/components/ui/AppIcon.vue'
+import { useRoute } from 'vue-router'
+
+const route = useRoute()
+const tabs = [
+  { to: '/dashboard', label: 'Beranda', icon: 'home' },
+  { to: '/rekomendasi', label: 'Beasiswa', icon: 'search' },
+  { to: '/roadmap', label: 'Roadmap', icon: 'map', center: true },
+  { to: '/profil-diri', label: 'Profil diri', icon: 'file-text' },
+  { to: '/estafet', label: 'Estafet', icon: 'users' },
+]
+const isTab = (to) => route.path === to || route.path.startsWith(`${to}/`)
 
 const mobileOpen = ref(false)
 
@@ -40,13 +51,24 @@ watch(mobileOpen, (open) => {
           </RouterLink>
         </header>
 
-        <main class="flex-1">
+        <main class="flex-1 pb-20 lg:pb-0">
           <div class="mx-auto w-full max-w-[1200px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
             <slot />
           </div>
         </main>
       </div>
     </div>
+
+    <nav class="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 lg:hidden" aria-label="Navigasi utama">
+      <ul class="mx-auto grid h-16 max-w-md grid-cols-5">
+        <li v-for="tab in tabs" :key="tab.to">
+          <RouterLink :to="tab.to" class="flex h-full flex-col items-center justify-center gap-1 text-[11px] font-semibold" :class="isTab(tab.to) ? 'text-ink' : 'text-muted'">
+            <span class="grid h-7 w-10 place-items-center rounded-xl" :class="isTab(tab.to) ? 'bg-gold text-ink' : ''"><AppIcon :name="tab.icon" :size="18" /></span>
+            {{ tab.label }}
+          </RouterLink>
+        </li>
+      </ul>
+    </nav>
 
     <Transition name="fade">
       <div
