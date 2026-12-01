@@ -3,6 +3,7 @@ import { useRoute, useRouter } from 'vue-router'
 import BrandLogo from '@/components/ui/BrandLogo.vue'
 import AppIcon from '@/components/ui/AppIcon.vue'
 import UserChip from './UserChip.vue'
+import SoundToggle from '@/components/ui/SoundToggle.vue'
 import { useProfileStore } from '@/stores/profile'
 import { useScholarshipStore } from '@/stores/scholarship'
 import { useJourneyStore } from '@/stores/journey'
@@ -121,7 +122,7 @@ function resetDemo() {
     <div class="border-t border-line pt-3">
       <UserChip @reset="resetDemo" />
       <div class="mt-2 flex items-center justify-between px-2">
-        <p class="text-[12px] text-muted">Prototype</p>
+        <SoundToggle />
         <button
           type="button"
           class="inline-flex h-7 items-center gap-1 rounded-md px-2 text-[12px] text-muted transition-colors hover:bg-surface-alt hover:text-danger"

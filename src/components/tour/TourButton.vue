@@ -12,7 +12,7 @@ const has = computed(() => Boolean(TOURS[route.name]))
   <button
     v-if="has"
     type="button"
-    class="fixed top-3 right-14 z-40 grid size-9 place-items-center rounded-full bg-navy text-white lg:hidden"
+    class="fixed top-3 right-[104px] z-40 grid size-9 place-items-center rounded-full bg-navy text-white lg:hidden"
     aria-label="Putar tur halaman" @click="replayTour"
   >
     <AppIcon name="play" :size="13" :stroke-width="2.4" class="text-gold" />

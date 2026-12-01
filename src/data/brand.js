@@ -2,9 +2,9 @@
  * Pesan inti ESTAFET: janji yang harfiah, tanpa kiasan,
  * seperti Skular dengan "Daftar Banyak Beasiswa dalam Satu Website".
  */
-export const MESSAGE = 'Sekali Siap untuk Banyak Beasiswa, Gratis bagi KIP Kuliah'
+export const MESSAGE = 'Sekali Siap untuk Banyak Beasiswa, Gratis bagi yang Membutuhkan'
 export const MESSAGE_SHORT = 'Sekali siap, banyak beasiswa'
-export const MESSAGE_SUB = 'Isi profil satu kali, daftar ke beberapa beasiswa lanjutan, dibimbing AI dan awardee yang dulu juga penerima KIP Kuliah.'
+export const MESSAGE_SUB = 'Isi profil satu kali, daftar ke beberapa beasiswa lanjutan, dibimbing AI dan awardee yang dulu juga berjuang dari keterbatasan.'
 export const VISION = 'Generasi pertama yang lolos, menjadi generasi pertama yang meloloskan.'
 
 /** Lima langkah, sama persis dengan poster Gagasan Kreatif. */
@@ -63,7 +63,7 @@ export const FIVE_STEPS = [
 
 /** Angka dari poster, dengan sumber seperti tertulis di poster. */
 export const FACTS = [
-  { value: 840792, label: 'penerima KIP Kuliah', source: 'IDX Channel 2026' },
+  { value: 840792, label: 'penerima bantuan kuliah afirmasi', source: 'IDX Channel 2026' },
   { value: 20, prefix: '1 : ', label: 'peluang lolos LPDP', source: 'Investortrust 2025' },
   { value: 20, prefix: '±', suffix: ' jam', label: 'menyiapkan satu aplikasi beasiswa', source: 'Pendataan Akademi Unggulan 2026' },
   { value: 62.6, suffix: '%', decimals: 1, label: 'belum pernah ikut mentoring beasiswa berbayar', source: 'Pendataan Akademi Unggulan 2026' },

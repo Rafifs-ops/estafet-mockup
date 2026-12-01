@@ -83,7 +83,7 @@ const smartTone = ['bg-coral', 'bg-tangerine', 'bg-sky', 'bg-leaf', 'bg-honey']
           <div v-for="(t, i) in thread" :key="t.label" class="text-center">
             <span class="mx-auto block size-7 rounded-full border-[5px]" :class="i === 2 ? 'border-gold bg-white' : 'border-navy bg-white'" />
             <p class="mt-2 text-[13px] font-bold text-navy">{{ t.label }}</p>
-            <p class="mt-1 line-clamp-3 text-[12px] leading-snug text-muted">{{ t.text }}</p>
+            <p data-keep class="mt-1 line-clamp-3 text-[12px] leading-snug text-muted">{{ t.text }}</p>
           </div>
         </div>
       </div>

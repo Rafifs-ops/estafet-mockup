@@ -34,10 +34,14 @@ watch(
   [exp, part],
   () => {
     if (!exp.value) return
-    if (EXP_QUESTIONS[part.value]?.mode) draft.value = exp.value[part.value] || ''
+    if (EXP_QUESTIONS[part.value]?.mode) {
+      const pre = DEMO_MODE ? (exp.value.kategori === 'lomba' && DEMO_FIFTH[part.value]) || EXP_QUESTIONS[part.value].example || '' : ''
+      draft.value = exp.value[part.value] || pre
+    }
     if (part.value === 'info') {
       const { nama, peran, tingkat, tahun, status } = exp.value
       info.value = { nama, peran, tingkat, tahun, status }
+      if (DEMO_MODE && !nama) info.value = { nama: DEMO_FIFTH.nama, peran: DEMO_FIFTH.peran, tingkat: DEMO_FIFTH.tingkat, tahun: DEMO_FIFTH.tahun, status: DEMO_FIFTH.status }
     }
   },
   { immediate: true },
@@ -198,7 +202,7 @@ const progressPct = computed(() => Math.min(100, (journey.completeExperiences.le
           <Pill tone="coral">{{ CATEGORIES.find((c) => c.key === exp.kategori)?.label }}</Pill>
         </div>
         <p class="mt-3 text-[16px] font-bold text-ink">{{ exp.nama }}</p>
-        <p class="mt-1 line-clamp-2 text-[13px] text-muted">{{ exp.aksi }}</p>
+        <p data-keep class="mt-1 line-clamp-2 text-[13px] text-muted">{{ exp.aksi }}</p>
       </div>
     </div>
 

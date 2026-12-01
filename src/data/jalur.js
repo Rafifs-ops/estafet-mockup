@@ -6,7 +6,7 @@
 
 export const BERKAS = [
   { id: 'ktp', label: 'KTP dan data diri', type: 'otomatis', source: 'Profiling' },
-  { id: 'kipk', label: 'Bukti penerima KIP Kuliah', type: 'otomatis', source: 'Profiling' },
+  { id: 'kipk', label: 'Bukti jalur afirmasi atau SKTM', type: 'otomatis', source: 'Profiling' },
   { id: 'prestasi', label: 'Bukti prestasi', type: 'otomatis', source: 'Bukti di jagoanmu' },
   { id: 'transkrip', label: 'Transkrip nilai', type: 'unggah', source: 'Brankas berkas' },
   { id: 'ijazah', label: 'Ijazah atau surat aktif kuliah', type: 'unggah', source: 'Brankas berkas' },
@@ -43,7 +43,7 @@ export const ESSAY = {
       key: 'perkenalan',
       title: 'Perkenalan',
       share: [10, 15],
-      sources: ['Arah · keresahan', 'Arah · alasan', 'Profil · KIP Kuliah'],
+      sources: ['Arah · keresahan', 'Arah · alasan', 'Profil · jalur afirmasi'],
       tip: 'Siapa kamu dan kenapa kamu peduli pada masalah ini.',
     },
     {
@@ -80,9 +80,17 @@ export const ESSAY = {
 /** Contoh isi blok untuk demo. */
 export const DEMO_ESSAY = {
   hook:
-    'Dari 120 teman seangkatanku di SMA, hanya 6 yang melanjutkan kuliah. Aku salah satunya, dan itu bukan karena aku paling pintar. Aku hanya kebetulan tahu ada KIP Kuliah.',
+    'Dari 120 teman seangkatanku di SMA, hanya 6 yang melanjutkan kuliah. Aku salah satunya, dan itu bukan karena aku paling pintar. Aku hanya kebetulan tahu ada beasiswa afirmasi.',
   perkenalan:
     'Namaku Farhan, anak pertama di keluargaku yang kuliah. Sejak semester satu, aku resah melihat adik-adik kelasku berhenti di SMA bukan karena tidak mampu, tetapi karena tidak tahu jalannya.',
+  masalah:
+    'Di daerahku, informasi beasiswa hanya sampai ke siswa yang punya kenalan. Sekolah tidak punya guru BK yang paham pendaftaran, dan brosur jarang dibaca. Akibatnya, siswa dari keluarga terbatas menyerah sebelum mencoba.',
+  bukti:
+    'Aku mulai dari hal kecil. Bersama 5 teman, aku membuka sesi tanya jawab setiap Sabtu selama 2 bulan dan mendampingi siswa mengisi formulir. Tahun itu, 14 siswa mendaftar beasiswa afirmasi. Dari Kelas Kebun Cibeureum, aku belajar bahwa anak paling cepat paham lewat praktik.',
+  kontribusi:
+    'Setelah lulus S2, aku ingin membuka kelas info beasiswa di 3 SMA di daerahku selama 1 tahun pertama, dibantu 5 alumni penerima beasiswa. Targetnya, 60 siswa mendaftar dan setiap yang lolos ikut membimbing angkatan berikutnya.',
+  penutup:
+    'Aku pernah hampir berhenti karena tidak tahu jalannya. Beasiswa ini akan memberiku ilmu, dan aku akan memakainya untuk membuka jalan yang sama bagi adik-adikku.',
 }
 
 export const TES_PLAN = [
@@ -92,9 +100,9 @@ export const TES_PLAN = [
   { week: 'Minggu 9', task: 'Tes resmi, sisakan 4 minggu sampai hasil keluar' },
 ]
 
-/** Kakak estafet: alumni penerima KIP Kuliah yang sudah lolos dan membimbing. Data contoh. */
+/** Kakak estafet: alumni dari keluarga terbatas yang sudah lolos dan membimbing. Data contoh. */
 export const KAKAK_ESTAFET = [
-  { initials: 'DA', name: 'Dimas Aditya', story: 'KIP Kuliah 2019 · awardee beasiswa S2 2024', focus: 'Esai dan wawancara' },
-  { initials: 'NF', name: 'Nur Fadilah', story: 'KIP Kuliah 2020 · awardee beasiswa S2 2025', focus: 'Rencana kontribusi' },
-  { initials: 'YP', name: 'Yoga Pratama', story: 'KIP Kuliah 2018 · awardee beasiswa luar negeri 2023', focus: 'Tes bahasa' },
+  { initials: 'DA', name: 'Dimas Aditya', story: 'Jalur afirmasi 2019 · awardee beasiswa S2 2024', focus: 'Esai dan wawancara' },
+  { initials: 'NF', name: 'Nur Fadilah', story: 'Jalur afirmasi 2020 · awardee beasiswa S2 2025', focus: 'Rencana kontribusi' },
+  { initials: 'YP', name: 'Yoga Pratama', story: 'Jalur afirmasi 2018 · awardee beasiswa luar negeri 2023', focus: 'Tes bahasa' },
 ]

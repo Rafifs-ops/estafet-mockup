@@ -1,4 +1,5 @@
 <script setup>
+import { play } from '@/sfx/sfx'
 import { computed, ref, watch } from 'vue'
 import AppIcon from '@/components/ui/AppIcon.vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
@@ -44,6 +45,10 @@ const tidyDraft = ref('')
 const usedMode = ref('self')
 
 function resetState() {
+  if (DEMO_MODE && !props.modelValue && !props.hideInput) {
+    const pre = props.ai?.draft && !props.ai.noNumbers ? props.ai.draft : props.example
+    if (pre) emit('update:modelValue', pre)
+  }
   answerMode.value = props.mode === 'M4' && !props.modelValue ? 'ai' : 'self'
   aiState.value = 'idle'
   tidyState.value = 'idle'
@@ -53,6 +58,7 @@ watch(() => props.title, resetState, { immediate: true })
 watch(answerMode, (m) => m === 'ai' && props.prereq.ok && aiState.value === 'idle' && requestDraft(), { immediate: true })
 
 function requestDraft() {
+  play('ai')
   aiState.value = 'loading'
   setTimeout(() => (aiState.value = 'shown'), 900)
 }
@@ -65,6 +71,7 @@ function useDraft() {
 const chars = computed(() => value.value.trim().length)
 const canTidy = computed(() => chars.value >= (props.minChars || 1))
 function tidy() {
+  play('ai')
   tidyState.value = 'loading'
   setTimeout(() => {
     tidyDraft.value = tidyText(value.value)
@@ -113,6 +120,7 @@ function save() {
             :aria-checked="answerMode === opt.k"
             class="inline-flex h-12 items-center justify-center gap-2 rounded-2xl text-[15px] font-bold transition-[background-color,color,box-shadow] duration-200"
             :class="answerMode === opt.k ? 'bg-white text-ink shadow-[0_3px_0_0_#e6d9c5]' : 'text-muted hover:text-ink'"
+            data-sfx="toggle"
             @click="answerMode = opt.k"
           >
             <AppIcon :name="opt.i" :size="18" :stroke-width="2" /> {{ opt.l }}
@@ -226,7 +234,7 @@ function save() {
       <BaseButton v-if="mode === 'M2' && !hideInput" variant="outline" size="lg" icon-left="sparkles" :disabled="!canTidy" @click="tidy">
         <span class="hidden sm:inline">Rapikan AI</span><span class="sm:hidden">AI</span>
       </BaseButton>
-      <BaseButton size="lg" block icon-right="arrow-right" :disabled="!canSave" @click="save">{{ saveLabel }}</BaseButton>
+      <BaseButton size="lg" block icon-right="arrow-right" :disabled="!canSave" data-sfx="next" @click="save">{{ saveLabel }}</BaseButton>
     </CtaBar>
   </div>
 </template>

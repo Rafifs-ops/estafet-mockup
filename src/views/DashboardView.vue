@@ -28,7 +28,7 @@ const tracks = computed(() =>
     .map((s) => ({
       ...s,
       weeks: Math.max(0, Math.round(s.days / 7)),
-      progress: journey.profilLengkap ? journey.trackProgress(s.id) : 0,
+      progress: journey.trackProgress(s.id),
       submitted: journey.peek(s.id).submitted,
       primary: s.id === scholarship.primary?.id,
     })),

@@ -10,7 +10,7 @@ import { useJourneyStore } from '@/stores/journey'
 
 const journey = useJourneyStore()
 const loop = [
-  { title: 'Penerima KIP Kuliah', icon: 'graduation-cap', color: '#2F7FA8', x: 160, y: 34 },
+  { title: 'Pejuang jalur afirmasi', icon: 'graduation-cap', color: '#2F7FA8', x: 160, y: 34 },
   { title: 'Dibimbing kakak', icon: 'users', color: '#E2725B', x: 286, y: 160 },
   { title: 'Lolos beasiswa', icon: 'award', color: '#2F8F6B', x: 160, y: 286 },
   { title: 'Bimbing adik', icon: 'send', color: '#F8B638', x: 34, y: 160 },
