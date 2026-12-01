@@ -2,10 +2,10 @@ import { computed, ref, watch } from 'vue'
 import { defineStore } from 'pinia'
 import { DEMO_MODE } from '@/data/user'
 import { ALL_QUESTIONS, DEMO_EXPERIENCES, STEPS, findQuestion } from '@/data/kenaliDiri'
-import { BERKAS, ESSAY } from '@/data/jalur'
+import { BERKAS, DEMO_ESSAY, ESSAY } from '@/data/jalur'
 import { useScholarshipStore } from './scholarship'
 
-const STORAGE_KEY = 'estafet.journey.v1'
+const STORAGE_KEY = 'estafet.journey.v2'
 const MIN_EXPERIENCES = 5
 const JAGOAN_MIN = 3
 const JAGOAN_MAX = 6
@@ -39,14 +39,65 @@ export function completenessOf(exp) {
   return ['situasi', 'tugas', 'aksi', 'hasil', 'pelajaran'].filter((k) => filled(exp[k])).length
 }
 
-function freshState() {
+const DEMO_E5 = {
+  id: 'e5',
+  kategori: 'lomba',
+  nama: 'Lomba Inovasi Pembelajaran Sains',
+  peran: 'Ketua tim',
+  tingkat: 'Provinsi',
+  tahun: '2026',
+  status: 'Selesai',
+  situasi: 'Guru di SD mitra kesulitan menjelaskan fotosintesis tanpa alat peraga.',
+  tugas: 'Aku memimpin tim 3 orang membuat media belajar yang murah.',
+  aksi: 'Merancang kit fotosintesis dari botol bekas. Mengujinya di 2 kelas dan merevisi panduannya.',
+  hasil: 'Juara 2 tingkat provinsi dan kit dipakai di 2 SD mitra.',
+  pelajaran: 'Ide terbaik datang dari menguji langsung di kelas.',
+  labels: ['inovasi', 'pendidikan'],
+}
+
+function demoAnswer(q) {
+  return { value: q.ai?.draft && !q.ai.noNumbers ? q.ai.draft : q.example, mode: 'demo', savedAt: '2026-11-28T09:00:00.000Z' }
+}
+
+/**
+ * Akun demo sudah berjalan setengah jalan: Langkah 1 dan 2 selesai, Langkah 3 sebagian,
+ * berkas dan esai Beasiswa Unggulan mulai terisi. Supaya juri langsung melihat fitur yang terbuka.
+ */
+function demoSeed() {
+  const answers = {}
+  STEPS.forEach((step) => {
+    const qs = step.questions
+    const take = step.key === 'l2' ? qs.length : step.key === 'l3a' ? Math.ceil(qs.length / 2) : 0
+    qs.slice(0, take).forEach((q) => (answers[q.key] = demoAnswer(q)))
+  })
   return {
-    experiences: DEMO_MODE ? DEMO_EXPERIENCES.map((e) => ({ ...e })) : [],
+    experiences: [...DEMO_EXPERIENCES.map((e) => ({ ...e })), { ...DEMO_E5 }],
+    jagoanIds: ['e1', 'e2', 'e5'],
+    answers,
+    tracks: {
+      'beasiswa-unggulan': {
+        berkas: ['transkrip', 'ijazah'],
+        essay: { hook: DEMO_ESSAY.hook, perkenalan: DEMO_ESSAY.perkenalan },
+        essayDone: ['hook', 'perkenalan'],
+        tes: '',
+        submitted: false,
+        results: [],
+      },
+    },
+    estafet: { optIn: false, topics: [] },
+    xp: 640,
+  }
+}
+
+function freshState() {
+  if (DEMO_MODE) return demoSeed()
+  return {
+    experiences: [],
     jagoanIds: [],
     answers: {},
     tracks: {},
     estafet: { optIn: false, topics: [] },
-    xp: DEMO_MODE ? 180 : 0,
+    xp: 0,
   }
 }
 
@@ -283,13 +334,13 @@ export const useJourneyStore = defineStore('journey', () => {
       { key: 'profil', title: 'Profil sekali', progress: profilPct, to: completeExperiences.value.length < MIN_EXPERIENCES ? '/kenali-diri' : '/rekomendasi' },
       { key: 'peta', title: 'Peta persiapan', progress: kenaliDiriProgress.value, to: '/roadmap' },
       { key: 'ai', title: 'Bareng AI', progress: journey_ai(essayPct), to: id ? `/jalur/${id}/esai` : '/roadmap' },
-      { key: 'daftar', title: 'Daftar lagi', progress: t?.submitted ? 100 : id && profilLengkap.value ? trackProgress(id) : 0, to: id ? `/jalur/${id}` : '/rekomendasi' },
+      { key: 'daftar', title: 'Daftar lagi', progress: t?.submitted ? 100 : id ? trackProgress(id) : 0, to: id ? `/jalur/${id}` : '/rekomendasi' },
       { key: 'estafet', title: 'Teruskan', progress: state.value.estafet.optIn ? 100 : anyPassed.value ? 50 : 0, to: '/estafet' },
     ]
   })
 
   function journey_ai(essayPct) {
-    return profilLengkap.value ? Math.max(20, essayPct) : 0
+    return Math.max(profilLengkap.value ? 20 : 0, essayPct)
   }
 
   const currentLeg = computed(() => {
@@ -331,23 +382,7 @@ export const useJourneyStore = defineStore('journey', () => {
     ALL_QUESTIONS.forEach((q) => {
       if (!filled(answerOf(q.key))) saveAnswer(q.key, q.ai?.draft && !q.ai.noNumbers ? q.ai.draft : q.example, 'demo')
     })
-    if (completeExperiences.value.length < MIN_EXPERIENCES) {
-      state.value.experiences.push({
-        id: 'e5',
-        kategori: 'lomba',
-        nama: 'Lomba Inovasi Pembelajaran Sains',
-        peran: 'Ketua tim',
-        tingkat: 'Provinsi',
-        tahun: '2026',
-        status: 'Selesai',
-        situasi: 'Guru di SD mitra kesulitan menjelaskan fotosintesis tanpa alat peraga.',
-        tugas: 'Aku memimpin tim 3 orang membuat media belajar yang murah.',
-        aksi: 'Merancang kit fotosintesis dari botol bekas. Mengujinya di 2 kelas dan merevisi panduannya.',
-        hasil: 'Juara 2 tingkat provinsi dan kit dipakai di 2 SD mitra.',
-        pelajaran: 'Ide terbaik datang dari menguji langsung di kelas.',
-        labels: ['inovasi', 'pendidikan'],
-      })
-    }
+    if (completeExperiences.value.length < MIN_EXPERIENCES && !getExperience('e5')) state.value.experiences.push({ ...DEMO_E5 })
     if (jagoan.value.length < JAGOAN_MIN) state.value.jagoanIds = suggestedJagoan.value.slice(0, 3)
     state.value.xp = Math.max(state.value.xp, 640)
   }

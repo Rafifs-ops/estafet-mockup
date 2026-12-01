@@ -212,8 +212,8 @@ export const STEPS = [
         prereq: { answers: ['ikigai.titik_temu', 'swot.s'] },
         ai: {
           draft:
-            'Akar: aku anak pertama di keluargaku yang kuliah, dengan KIP Kuliah. Sekarang: aku pengajar yang membuat sains terasa dekat lewat praktik. Arah: aku ingin anak desa lain tidak berhenti di SMA.',
-          facts: ['Profil · KIP Kuliah', 'Ikigai · titik temu', 'SWOT · kekuatan'],
+            'Akar: aku anak pertama di keluargaku yang kuliah, lewat jalur afirmasi. Sekarang: aku pengajar yang membuat sains terasa dekat lewat praktik. Arah: aku ingin anak desa lain tidak berhenti di SMA.',
+          facts: ['Profil · jalur afirmasi', 'Ikigai · titik temu', 'SWOT · kekuatan'],
         },
       },
     ],
@@ -241,7 +241,7 @@ export const STEPS = [
         title: 'Kenapa ini penting buatmu?',
         help: 'Hubungan masalah ini dengan hidupmu.',
         placeholder: 'Ini penting karena',
-        example: 'Aku sendiri bisa kuliah karena KIP Kuliah. Kalau tidak tahu jalannya, aku juga mungkin berhenti.',
+        example: 'Aku sendiri bisa kuliah karena beasiswa afirmasi. Kalau tidak tahu jalannya, aku juga mungkin berhenti.',
       },
       {
         key: 'arah.masa_depan',
@@ -336,7 +336,7 @@ export const STEPS = [
         placeholder: 'Yang sudah ada',
         example: 'Pameran beasiswa di kota besar dan akun info beasiswa di media sosial.',
         ai: {
-          draft: 'Pameran kampus di kota besar, akun info beasiswa di media sosial, dan sosialisasi KIP Kuliah dari sekolah.',
+          draft: 'Pameran kampus di kota besar, akun info beasiswa di media sosial, dan sosialisasi beasiswa dari sekolah.',
           facts: ['Kontribusi · masalah'],
         },
       },
@@ -365,7 +365,7 @@ export const STEPS = [
           'S: kelas info beasiswa. M: [jumlah] siswa dari 3 SMA. A: bersama 5 teman fasilitator. R: menjawab keresahanku soal akses informasi. T: semester pertama setelah diterima.',
         ai: {
           draft:
-            'S: kelas info beasiswa oleh alumni. M: [jumlah] siswa dari 3 SMA di Kuningan. A: bersama 5 alumni penerima KIP Kuliah. R: menjawab keresahanku soal akses informasi. T: semester pertama setelah diterima.',
+            'S: kelas info beasiswa oleh alumni. M: [jumlah] siswa dari 3 SMA di Kuningan. A: bersama 5 alumni penerima beasiswa. R: menjawab keresahanku soal akses informasi. T: semester pertama setelah diterima.',
           facts: ['Kontribusi · solusi', 'Arah · langkah terdekat'],
           noNumbers: true,
         },
@@ -418,10 +418,10 @@ export const DEMO_EXPERIENCES = [
     tingkat: 'Kota/Kabupaten',
     tahun: '2024',
     status: 'Selesai',
-    situasi: 'Hanya 6 dari 120 lulusan SMA-ku yang melanjutkan kuliah, kebanyakan karena tidak tahu soal KIP Kuliah.',
+    situasi: 'Hanya 6 dari 120 lulusan SMA-ku yang melanjutkan kuliah, kebanyakan karena tidak tahu soal beasiswa afirmasi.',
     tugas: 'Aku diminta guru BK membantu sosialisasi pendaftaran kuliah untuk kelas 12.',
-    aksi: 'Menyusun panduan daftar KIP Kuliah satu halaman. Membuka sesi tanya jawab tiap Sabtu selama 2 bulan. Mendampingi siswa mengisi formulir.',
-    hasil: '14 siswa mendaftar KIP Kuliah tahun itu.',
+    aksi: 'Menyusun panduan daftar beasiswa afirmasi satu halaman. Membuka sesi tanya jawab tiap Sabtu selama 2 bulan. Mendampingi siswa mengisi formulir.',
+    hasil: '14 siswa mendaftar beasiswa afirmasi tahun itu.',
     pelajaran: 'Informasi yang sederhana dan didampingi lebih menggerakkan daripada brosur.',
     labels: ['pengabdian', 'komunikasi', 'pendidikan'],
   },

@@ -5,7 +5,9 @@ import AppLayout from '@/layouts/AppLayout.vue'
 import PublicLayout from '@/layouts/PublicLayout.vue'
 
 const route = useRoute()
-const layout = computed(() => (route.meta.layout === 'public' ? PublicLayout : AppLayout))
+const layout = computed(() =>
+  route.meta.layout === 'public' ? PublicLayout : route.meta.layout === 'focus' ? 'div' : AppLayout,
+)
 </script>
 
 <template>

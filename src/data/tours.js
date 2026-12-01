@@ -52,7 +52,7 @@ export const TOURS = {
     { target: 'source', title: 'Bahan sudah tersedia', text: 'Setiap blok menunjukkan bahan dari Profil Diri. AI hanya merapikan, tidak menulis esai sekali klik.' },
   ],
   estafet: [
-    { target: 'loop', title: 'Inti gagasan ESTAFET', text: 'Penerima KIP Kuliah yang lolos membimbing adik dari latar yang sama. Tongkatnya terus berpindah tangan.' },
+    { target: 'loop', title: 'Inti gagasan ESTAFET', text: 'Anak muda yang lolos membimbing adik dari latar yang sama. Tongkatnya terus berpindah tangan.' },
     { target: 'join', title: 'Jadi kakak estafet', text: 'Setelah lolos, user memilih bagian yang ingin dibimbing. Satu yang lolos membuka jalan untuk berikutnya.' },
   ],
   recommendation: [

@@ -1,4 +1,6 @@
 <script setup>
+import { onMounted } from 'vue'
+import { play } from '@/sfx/sfx'
 /** Hujan konfeti sekali saat menang. Warna dari palet langkah, bukan acak. */
 const colors = ['#F8B638', '#E2725B', '#2F7FA8', '#2F8F6B', '#1E3658', '#D9A21B']
 const bits = Array.from({ length: 28 }, (_, i) => ({
@@ -10,6 +12,7 @@ const bits = Array.from({ length: 28 }, (_, i) => ({
   w: i % 3 === 0 ? 10 : 6,
   h: i % 3 === 0 ? 4 : 8,
 }))
+onMounted(() => play('success'))
 </script>
 
 <template>

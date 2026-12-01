@@ -90,7 +90,7 @@ onMounted(() => window.addEventListener('keydown', onKey))
                 <span class="baton" style="width: 44px; height: 12px; border-radius: 6px" />
                 <p class="mt-5 text-[30px] leading-[1.1] font-bold text-ink">{{ MESSAGE }}</p>
                 <p class="mt-4 text-[16px] leading-relaxed text-body">
-                  Mahasiswa KIP Kuliah bukan kurang mampu. Mereka <b class="text-ink">kalah waktu dan kalah akses</b>.
+                  Anak muda dari keluarga terbatas bukan kurang mampu. Mereka <b class="text-ink">kalah waktu dan kalah akses</b>.
                   ESTAFET menyetarakannya dalam 5 langkah.
                 </p>
               </div>

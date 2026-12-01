@@ -1,4 +1,5 @@
 <script setup>
+import { play } from '@/sfx/sfx'
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import AppIcon from '@/components/ui/AppIcon.vue'
@@ -36,13 +37,17 @@ function askAi() {
   }, 900)
 }
 function toggle(id) {
-  if (!journey.toggleJagoan(id)) {
+  const was = selected.value.includes(id)
+  const ok = journey.toggleJagoan(id)
+  play(!ok ? 'uncheck' : was ? 'uncheck' : 'star')
+  if (!ok) {
     shake.value = id
     setTimeout(() => (shake.value = ''), 400)
   }
 }
 function save() {
   if (selected.value.length < JAGOAN_MIN) return
+  play('success')
   journey.addXp(30)
   router.push('/kenali-diri')
 }

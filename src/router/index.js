@@ -30,8 +30,8 @@ const routes = [
     component: LandingView,
     meta: { layout: 'public', title: 'ESTAFET · Sekali Siap untuk Banyak Beasiswa' },
   },
-  { path: '/profiling', redirect: '/profiling/1' },
-  { path: '/profiling/:step', name: 'profiling', component: ProfilingView, meta: t('Profiling') },
+  { path: '/profiling', redirect: '/profiling/mulai' },
+  { path: '/profiling/:step', name: 'profiling', component: ProfilingView, meta: { ...t('Profiling beasiswa'), layout: 'focus' } },
   { path: '/rekomendasi', name: 'recommendation', component: RecommendationView, meta: t('Rekomendasi beasiswa') },
   { path: '/dashboard', name: 'dashboard', component: DashboardView, meta: t('Beranda') },
 
@@ -69,7 +69,7 @@ const routes = [
       description: 'Kelola data akun dan ulangi profiling kapan saja dari halaman ini.',
       icon: 'user',
       ctaLabel: 'Ulangi profiling',
-      ctaTo: '/profiling/1',
+      ctaTo: '/profiling/mulai',
     },
     meta: t('Akun'),
   },
@@ -94,7 +94,7 @@ router.beforeEach((to) => {
   const open = ['landing', 'profiling', 'all-scholarships', 'profile']
   if (!open.includes(to.name)) {
     const profile = useProfileStore()
-    if (!profile.isComplete) return { name: 'profiling', params: { step: 1 } }
+    if (!profile.isComplete) return { name: 'profiling', params: { step: 'mulai' } }
   }
   return true
 })

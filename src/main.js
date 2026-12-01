@@ -1,4 +1,5 @@
-import { magnet, parallax, reveal, tilt } from './motion/directives'
+import { autoReveal, magnet, parallax, reveal, scrub, tilt } from './motion/directives'
+import { installGlobalSfx } from './sfx/sfx'
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 
@@ -15,5 +16,9 @@ app.directive('reveal', reveal)
 app.directive('tilt', tilt)
 app.directive('parallax', parallax)
 app.directive('magnet', magnet)
+app.directive('auto-reveal', autoReveal)
+app.directive('scrub', scrub)
+
+installGlobalSfx(router)
 
 app.mount('#app')

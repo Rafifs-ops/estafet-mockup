@@ -2,7 +2,7 @@ export const DEMO_MODE = true
 
 /**
  * Akun demo ESTAFET atas nama Farhan. Cerita di dalamnya contoh persona
- * mahasiswa KIP Kuliah tingkat akhir yang menyiapkan beasiswa lanjutan.
+ * mahasiswa jalur afirmasi tingkat akhir yang menyiapkan beasiswa lanjutan.
  */
 export const user = {
   name: 'Farhan Ar-Raziq',
@@ -11,9 +11,9 @@ export const user = {
   email: 'farhan.demo@estafet.id',
   phone: '0812 3456 7890',
   city: 'Jakarta',
-  campus: 'Akun demo · mahasiswa KIP Kuliah tingkat akhir',
-  badge: 'Akun demo KIP Kuliah',
-  tagline: 'Sekali Siap untuk Banyak Beasiswa, Gratis bagi KIP Kuliah',
+  campus: 'Akun demo · mahasiswa tingkat akhir jalur afirmasi',
+  badge: 'Akun demo',
+  tagline: 'Sekali Siap untuk Banyak Beasiswa, Gratis bagi yang Membutuhkan',
 }
 
 /**

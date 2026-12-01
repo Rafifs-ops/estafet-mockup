@@ -8,7 +8,7 @@ export const PROFILE_STEPS = [
   { n: 1, key: 'level', name: 'Jenjang', title: 'Jenjang pendidikanmu sekarang' },
   { n: 2, key: 'age', name: 'Usia', title: 'Berapa usiamu saat ini?' },
   { n: 3, key: 'gpa', name: 'IPK', title: 'Bagaimana performa akademikmu?' },
-  { n: 4, key: 'sktm', name: 'KIP-K', title: 'Apakah kamu penerima KIP Kuliah atau punya SKTM?' },
+  { n: 4, key: 'sktm', name: 'Afirmasi', title: 'Apakah kamu dari jalur afirmasi atau punya SKTM?' },
   { n: 5, key: 'target', name: 'Target', title: 'Jenjang apa yang ingin kamu kejar?' },
   { n: 6, key: 'location', name: 'Lokasi', title: 'Di mana kamu ingin belajar?' },
   { n: 7, key: 'field', name: 'Bidang', title: 'Bidang apa yang paling kamu minati?' },

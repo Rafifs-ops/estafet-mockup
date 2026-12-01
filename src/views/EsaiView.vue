@@ -1,4 +1,5 @@
 <script setup>
+import { play } from '@/sfx/sfx'
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import AppIcon from '@/components/ui/AppIcon.vue'
@@ -25,7 +26,7 @@ const sentences = (text) => (text || '').split(/[.!?]+\s/).filter((x) => x.trim(
 const activeKey = ref(ESSAY.blocks.find((b) => !t.value.essayDone.includes(b.key))?.key || ESSAY.blocks[0].key)
 const active = computed(() => ESSAY.blocks.find((b) => b.key === activeKey.value))
 const draft = ref('')
-watch(activeKey, () => (draft.value = t.value.essay[activeKey.value] || ''), { immediate: true })
+watch(activeKey, () => loadDraft())
 
 const totalWords = computed(() =>
   ESSAY.blocks.reduce((sum, b) => sum + words(b.key === activeKey.value ? draft.value : t.value.essay[b.key]), 0),
@@ -65,6 +66,7 @@ const checks = computed(() => {
 const tidyState = ref('idle')
 const tidyDraft = ref('')
 function tidy() {
+  play('ai')
   tidyState.value = 'loading'
   setTimeout(() => {
     tidyDraft.value = tidyText(draft.value)
@@ -74,6 +76,7 @@ function tidy() {
 
 function save(done) {
   journey.saveEssayBlock(id, activeKey.value, draft.value, done)
+  play(done ? 'check' : 'tap')
   if (done) {
     journey.addXp(20)
     const next = ESSAY.blocks.find((b) => !t.value.essayDone.includes(b.key))
@@ -87,6 +90,12 @@ const colorOf = (k) => COLORS[ESSAY.blocks.findIndex((b) => b.key === k)]
 function fillDemo() {
   draft.value = DEMO_ESSAY[activeKey.value] || sourceText.value.join('\n\n')
 }
+/** Demo: blok kosong langsung terisi contoh supaya bisa lanjut tanpa mengetik. */
+function loadDraft() {
+  draft.value = t.value.essay[activeKey.value] || ''
+  if (DEMO_MODE && !draft.value) fillDemo()
+}
+loadDraft()
 </script>
 
 <template>
@@ -170,8 +179,8 @@ function fillDemo() {
 
     <CtaBar>
       <BaseButton variant="outline" size="lg" icon-left="sparkles" :disabled="sentences(draft) < 3" @click="tidy"><span class="hidden sm:inline">Rapikan AI</span><span class="sm:hidden">AI</span></BaseButton>
-      <BaseButton variant="outline" size="lg" @click="save(false)">Simpan</BaseButton>
-      <BaseButton size="lg" block icon-right="check" :disabled="!draft.trim()" @click="save(true)">Blok {{ active.title }} selesai</BaseButton>
+      <BaseButton variant="outline" size="lg" data-sfx="none" @click="save(false)">Simpan</BaseButton>
+      <BaseButton size="lg" block icon-right="check" :disabled="!draft.trim()" data-sfx="none" @click="save(true)">Blok {{ active.title }} selesai</BaseButton>
     </CtaBar>
   </div>
 </template>

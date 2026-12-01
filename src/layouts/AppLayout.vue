@@ -7,6 +7,7 @@ import AppSidebar from '@/components/layout/AppSidebar.vue'
 import BrandLogo from '@/components/ui/BrandLogo.vue'
 import AppIcon from '@/components/ui/AppIcon.vue'
 import { user } from '@/data/user'
+import SoundToggle from '@/components/ui/SoundToggle.vue'
 import { useRoute } from 'vue-router'
 
 const route = useRoute()
@@ -33,6 +34,7 @@ watch(mobileOpen, (open) => {
       <span class="absolute -top-32 -left-24 size-[420px] rounded-full bg-gold/25 blur-3xl" />
       <span class="absolute top-1/3 -left-40 size-[380px] rounded-full bg-sky/15 blur-3xl" />
       <span class="absolute -bottom-24 left-24 size-[360px] rounded-full bg-coral/15 blur-3xl" />
+      <span class="absolute top-2/3 right-[-120px] size-[320px] rounded-full bg-leaf/10 blur-3xl" />
     </div>
     <div class="relative flex min-h-screen">
       <div class="sticky top-0 hidden h-screen p-3 pr-0 lg:block">
@@ -52,16 +54,16 @@ watch(mobileOpen, (open) => {
             <AppIcon name="menu" :size="19" />
           </button>
           <RouterLink to="/" aria-label="ESTAFET, beranda"><BrandLogo /></RouterLink>
-          <RouterLink
+          <div class="flex items-center gap-2"><SoundToggle compact /><RouterLink
             to="/profil-diri"
             class="grid size-9 place-items-center rounded-full bg-navy-soft text-[12px] font-medium text-navy"
             aria-label="Profil"
           >
             {{ user.initials }}
-          </RouterLink>
+          </RouterLink></div>
         </header>
 
-        <main class="flex-1 pb-24 lg:pb-0">
+        <main v-auto-reveal class="flex-1 pb-24 lg:pb-0">
           <div class="mx-auto w-full max-w-[1200px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
             <slot />
           </div>

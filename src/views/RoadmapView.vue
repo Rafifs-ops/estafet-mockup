@@ -98,7 +98,7 @@ const jalurModules = computed(() => {
 const estafetModules = computed(() =>
   chain([
     { id: 'lapor', title: 'Lapor hasil seleksi', meta: 'Lolos atau belum, tetap lapor', minutes: '2 menit', done: journey.anyPassed, to: jalurId.value ? `/jalur/${jalurId.value}` : '/dashboard' },
-    { id: 'kakak', title: 'Jadi kakak estafet', meta: 'Bimbing satu adik KIP Kuliah', minutes: '1 siklus', done: journey.state.estafet.optIn, to: '/estafet' },
+    { id: 'kakak', title: 'Jadi kakak estafet', meta: 'Bimbing satu adik tingkat', minutes: '1 siklus', done: journey.state.estafet.optIn, to: '/estafet' },
   ]),
 )
 

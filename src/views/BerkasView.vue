@@ -1,4 +1,5 @@
 <script setup>
+import { play } from '@/sfx/sfx'
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import AppIcon from '@/components/ui/AppIcon.vue'
@@ -22,6 +23,7 @@ const groups = computed(() => BERKAS_GROUPS.map((g) => ({ ...g, items: items.val
 const others = computed(() => scholarship.selectedMatches.filter((m) => m.id !== id).length)
 
 function upload(b) {
+  play('upload')
   journey.uploadBerkas(id, b.id)
   journey.addXp(5)
 }
