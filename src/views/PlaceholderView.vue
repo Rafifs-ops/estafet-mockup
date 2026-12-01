@@ -22,7 +22,7 @@ defineProps({
         <BaseBadge variant="navy" size="sm">Segera</BaseBadge>
       </span>
     </div>
-    <h1 class="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+    <h1 class="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
       {{ title }}
     </h1>
     <p class="mt-3 max-w-md text-sm leading-relaxed text-body">{{ description }}</p>
@@ -34,8 +34,8 @@ defineProps({
       </BaseButton>
     </div>
 
-    <p class="mt-8 text-[11px] tracking-[0.12em] text-muted uppercase">
-      Skular · prototype demo
+    <p class="mt-8 text-[12px] text-muted">
+      ESTAFET · prototype demo
     </p>
   </div>
 </template>

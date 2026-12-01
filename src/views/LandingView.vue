@@ -1,118 +1,104 @@
 <script setup>
 import { computed, ref } from 'vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
-import BaseBadge from '@/components/ui/BaseBadge.vue'
 import AppIcon from '@/components/ui/AppIcon.vue'
-import ProgressBar from '@/components/ui/ProgressBar.vue'
-import ProgressRing from '@/components/ui/ProgressRing.vue'
 import BrandLogo from '@/components/ui/BrandLogo.vue'
-import { user } from '@/data/user'
+import RelayLane from '@/components/journey/RelayLane.vue'
+import StarlStrip from '@/components/journey/StarlStrip.vue'
+import { DISCLAIMER } from '@/data/scholarships'
 
 const mobileNav = ref(false)
 
 const navLinks = [
-  { label: 'Manfaat', href: '#manfaat' },
-  { label: 'Cara Kerja', href: '#cara-kerja' },
-  { label: 'Cek Kesiapan', href: '#cek-kesiapan' },
-  { label: 'Persiapan', href: '#persiapan' },
+  { label: 'Cara kerja', href: '#cara-kerja' },
+  { label: 'Siklus estafet', href: '#siklus' },
+  { label: 'Cek kesiapan', href: '#cek-kesiapan' },
 ]
 
-const heroStats = [
-  { value: '8', label: 'Langkah Profiling' },
-  { value: '3', label: 'Fase Roadmap Belajar' },
-  { value: '24/7', label: 'Feedback Latihan' },
+/** Data contoh untuk pratinjau produk di hero. */
+const previewLegs = [
+  { key: 'kenali', title: 'Kenali diri', note: 'Langkah 1-3', progress: 100, to: '/profiling/1' },
+  { key: 'profil', title: 'Profil diri', note: 'Satu profil', progress: 100, to: '/profiling/1' },
+  { key: 'jalur', title: 'Jalur beasiswa', note: 'Sampai submit', progress: 62, to: '/profiling/1' },
+  { key: 'estafet', title: 'Teruskan estafet', note: 'Bimbing adik', progress: 0, to: '/profiling/1' },
+]
+const previewTracks = [
+  { name: 'Beasiswa Unggulan', label: 'Sangat cocok', weeks: 15, progress: 75 },
+  { name: 'LPDP Reguler', label: 'Cocok', weeks: 19, progress: 62 },
+]
+const previewExp = { situasi: 'x', tugas: 'x', aksi: 'x', hasil: 'x', pelajaran: '' }
+
+const problems = [
+  { title: 'Tidak tahu mulai dari mana', text: 'Tidak ada orang di rumah yang pernah mendaftar beasiswa, jadi tidak tahu beasiswa mana yang cocok.' },
+  { title: 'Daftar satu per satu', text: 'Setiap beasiswa minta esai dan berkas yang mirip, tapi semuanya disiapkan ulang dari nol.' },
+  { title: 'Gagal sekali, lalu berhenti', text: 'Semua harapan ditaruh di satu beasiswa. Saat belum lolos, tidak ada jalur berikutnya.' },
 ]
 
-const matchingChips = ['Jenjang', 'Usia', 'IPK', 'Bidang minat', 'Lokasi tujuan', 'Deadline']
-
-const roadmapPhases = [
-  { n: '01', title: 'Fondasi Diri', done: true },
-  { n: '02', title: 'Menulis Dokumen', done: true },
-  { n: '03', title: 'Persiapan Pendaftaran', done: false },
-]
-
-const workSteps = [
+const legs = [
   {
-    n: '01',
-    title: 'Kenali dirimu',
-    text: 'Jawab 8 pertanyaan singkat tentang jenjang, IPK, bidang, dan target studi.',
-    progress: 1,
+    n: '1',
+    title: 'Kenali diri',
+    text: 'Ceritakan pengalamanmu satu pertanyaan per layar, pilih 3-6 jagoan, temukan peta diri dan arahmu. AI membantu hanya dari ceritamu sendiri.',
   },
   {
-    n: '02',
-    title: 'Temukan beasiswa',
-    text: 'Lihat beasiswa yang paling cocok, lengkap dengan alasan kecocokannya.',
-    progress: 2,
+    n: '2',
+    title: 'Profil diri',
+    text: 'Semua jawaban menjadi satu profil yang bisa diatur per beasiswa dan diekspor. Tidak perlu menulis ulang.',
   },
   {
-    n: '03',
-    title: 'Belajar terarah',
-    text: 'Ikuti roadmap 11 modul dari motivasi sampai berkas pendaftaran.',
-    progress: 3,
+    n: '3',
+    title: 'Jalur beasiswa',
+    text: 'Sampai 5 jalur sekaligus. Berkas terisi otomatis, esai ditulis per blok, tes dijadwalkan mundur dari tanggal tutup.',
   },
   {
-    n: '04',
-    title: 'Latih & kunci',
-    text: 'Kirim latihan, baca feedback AI, lalu kunci progres modulmu.',
-    progress: 4,
+    n: '4',
+    title: 'Teruskan estafet',
+    text: 'Setelah lolos, kamu membimbing satu adik penerima KIP Kuliah sampai ia mendaftar.',
   },
 ]
 
-const dailyCards = [
-  {
-    title: 'Roadmap yang menuntun',
-    text: 'Setiap modul punya tujuan, materi, latihan, dan checkpoint yang jelas.',
-  },
-  {
-    title: 'Feedback yang spesifik',
-    text: 'Bukan sekadar skor. Kamu tahu bagian mana yang kuat dan mana yang perlu diperbaiki.',
-  },
+const cycle = [
+  { title: 'Penerima KIP Kuliah', note: 'Generasi pertama yang kuliah' },
+  { title: 'Dibimbing kakak estafet', note: 'Alumni yang sudah lolos' },
+  { title: 'Lolos beasiswa lanjutan', note: 'BU, LPDP, dan lainnya' },
+  { title: 'Membimbing adik', note: 'Tongkat berpindah tangan' },
 ]
 
 const quizQuestions = [
   {
-    q: 'Saat ini kamu berada di posisi...',
+    q: 'Saat ini kamu berada di posisi',
     options: [
-      { label: 'Siswa SMA / SMK', score: 1 },
-      { label: 'Mahasiswa S1 aktif', score: 2 },
+      { label: 'Mahasiswa semester 1-4', score: 2 },
+      { label: 'Mahasiswa semester 5 ke atas', score: 3 },
       { label: 'Fresh graduate', score: 3 },
       { label: 'Sudah bekerja', score: 2 },
     ],
   },
   {
-    q: 'Sudah punya draf esai motivasi beasiswa?',
+    q: 'Sudah punya daftar pengalaman yang bisa diceritakan?',
     options: [
       { label: 'Belum terpikir', score: 1 },
-      { label: 'Baru kerangka', score: 2 },
-      { label: 'Sudah ada draf', score: 3 },
-      { label: 'Sudah ditinjau orang lain', score: 4 },
+      { label: 'Ada di kepala saja', score: 2 },
+      { label: 'Sudah ditulis', score: 3 },
+      { label: 'Sudah ditulis dengan STAR', score: 4 },
     ],
   },
   {
-    q: 'Bagaimana kondisi CV-mu sekarang?',
+    q: 'Kamu tahu masalah apa yang ingin kamu bantu selesaikan?',
     options: [
-      { label: 'Belum punya', score: 1 },
-      { label: 'Ada, tapi belum dirapikan', score: 2 },
-      { label: 'Sudah rapi satu halaman', score: 3 },
-      { label: 'Sudah disesuaikan per beasiswa', score: 4 },
+      { label: 'Belum', score: 1 },
+      { label: 'Samar-samar', score: 2 },
+      { label: 'Tahu, belum ada rencana', score: 3 },
+      { label: 'Tahu dan ada rencananya', score: 4 },
     ],
   },
   {
-    q: 'Seberapa tahu kamu tentang deadline beasiswa incaran?',
+    q: 'Seberapa tahu kamu tentang beasiswa lanjutan yang cocok?',
     options: [
       { label: 'Belum tahu sama sekali', score: 1 },
       { label: 'Tahu nama beasiswanya saja', score: 2 },
-      { label: 'Tahu deadline-nya', score: 3 },
-      { label: 'Sudah mencatat syarat lengkapnya', score: 4 },
-    ],
-  },
-  {
-    q: 'Persiapan wawancara seleksi beasiswamu?',
-    options: [
-      { label: 'Belum terpikir', score: 1 },
-      { label: 'Pernah baca contoh pertanyaan', score: 2 },
-      { label: 'Sudah latihan sendiri', score: 3 },
-      { label: 'Sudah simulasi dengan orang lain', score: 4 },
+      { label: 'Tahu syarat dan tanggalnya', score: 3 },
+      { label: 'Sudah mencatat semua berkasnya', score: 4 },
     ],
   },
 ]
@@ -126,23 +112,19 @@ const quizScore = computed(() => {
   return Math.round((total / (quizQuestions.length * 4)) * 100)
 })
 const quizVerdict = computed(() => {
-  if (quizScore.value >= 80) return 'Kamu sudah siap melangkah.'
-  if (quizScore.value >= 60) return 'Kamu hampir siap.'
-  return 'Masih ada ruang untuk bersiap.'
+  if (quizScore.value >= 80) return 'Tinggal merapikan'
+  if (quizScore.value >= 55) return 'Sudah di jalur'
+  return 'Mulai dari mengenal diri'
 })
 const quizNote = computed(() => {
-  if (quizScore.value >= 80)
-    return 'Pertahankan ritmemu. Rapikan dokumen dan kunci target beasiswa dalam 2 minggu ke depan.'
-  if (quizScore.value >= 60)
-    return 'Beberapa bagian sudah kuat. Susun roadmap belajar agar persiapanmu lebih terarah.'
-  return 'Tidak perlu buru-buru. Mulai dari mengenal tujuan dan motivasimu lewat profiling.'
+  if (quizScore.value >= 80) return 'Bahanmu sudah banyak. ESTAFET membantu menyatukannya jadi satu Profil Diri dan menyiapkan beberapa jalur sekaligus.'
+  if (quizScore.value >= 55) return 'Beberapa bagian sudah ada. Lengkapi jejak pengalaman dan arahmu, lalu pilih jalur beasiswa.'
+  return 'Tidak apa-apa. Langkah pertamanya hanya menceritakan pengalamanmu, satu pertanyaan per layar.'
 })
 
 function answerQuestion(score) {
   answers.value = [...answers.value, score]
-  if (quizIndex.value < quizQuestions.length - 1) {
-    quizIndex.value += 1
-  }
+  if (quizIndex.value < quizQuestions.length - 1) quizIndex.value += 1
 }
 
 function restartQuiz() {
@@ -152,757 +134,212 @@ function restartQuiz() {
 </script>
 
 <template>
-  <div class="overflow-x-hidden">
+  <div class="overflow-x-hidden bg-background">
     <!-- NAVBAR -->
-    <header class="sticky top-0 z-50 border-b border-line/70 bg-background/85 backdrop-blur-md">
-      <div class="mx-auto flex max-w-[1240px] items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
-        <RouterLink to="/" aria-label="Skular - beranda"><BrandLogo /></RouterLink>
-
-        <nav class="hidden items-center gap-7 lg:flex" aria-label="Navigasi utama">
-          <a
-            v-for="link in navLinks"
-            :key="link.href"
-            :href="link.href"
-            class="text-[13.5px] font-medium text-body transition-colors hover:text-navy"
-          >
-            {{ link.label }}
-          </a>
+    <header class="sticky top-0 z-40 border-b border-line bg-background/95">
+      <div class="mx-auto flex h-16 max-w-[1200px] items-center gap-6 px-4 sm:px-6 lg:px-8">
+        <RouterLink to="/" aria-label="ESTAFET"><BrandLogo /></RouterLink>
+        <nav class="hidden flex-1 items-center gap-1 md:flex">
+          <a v-for="l in navLinks" :key="l.href" :href="l.href" class="h-9 rounded-lg px-3 text-[14px] leading-9 text-body transition-colors hover:text-ink">{{ l.label }}</a>
         </nav>
-
-        <div class="flex items-center gap-2">
-          <BaseButton
-            to="/dashboard"
-            variant="dark"
-            size="sm"
-            icon-right="arrow-right"
-            class="hidden sm:inline-flex"
-          >
-            Dashboard
-          </BaseButton>
-          <button
-            type="button"
-            class="grid size-9 place-items-center rounded-xl border border-line bg-white text-ink lg:hidden"
-            :aria-expanded="mobileNav"
-            aria-label="Buka navigasi"
-            @click="mobileNav = !mobileNav"
-          >
-            <AppIcon :name="mobileNav ? 'x' : 'menu'" :size="19" />
-          </button>
+        <div class="ml-auto hidden items-center gap-2 md:flex">
+          <RouterLink to="/dashboard" class="h-9 rounded-lg px-3 text-[14px] leading-9 text-body transition-colors hover:text-ink">Masuk</RouterLink>
+          <BaseButton to="/profiling/1" size="sm">Mulai profiling</BaseButton>
         </div>
+        <button
+          type="button"
+          class="ml-auto grid size-9 place-items-center rounded-lg border border-line bg-white text-ink md:hidden"
+          :aria-expanded="mobileNav"
+          aria-label="Menu"
+          @click="mobileNav = !mobileNav"
+        >
+          <AppIcon :name="mobileNav ? 'x' : 'menu'" :size="18" />
+        </button>
       </div>
-
-      <Transition name="pop">
-        <div v-if="mobileNav" class="border-t border-line bg-background px-4 pt-3 pb-4 lg:hidden">
-          <a
-            v-for="link in navLinks"
-            :key="link.href"
-            :href="link.href"
-            class="block rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-surface-alt"
-            @click="mobileNav = false"
-          >
-            {{ link.label }}
-          </a>
-          <BaseButton to="/dashboard" variant="dark" size="sm" block class="mt-2">
-            Buka Dashboard
-          </BaseButton>
-        </div>
-      </Transition>
+      <div v-if="mobileNav" class="border-t border-line bg-white px-4 py-3 md:hidden">
+        <a v-for="l in navLinks" :key="l.href" :href="l.href" class="block h-10 text-[15px] leading-10 text-ink" @click="mobileNav = false">{{ l.label }}</a>
+        <BaseButton to="/profiling/1" block class="mt-2">Mulai profiling</BaseButton>
+      </div>
     </header>
 
     <!-- HERO -->
-    <section class="relative">
-      <div class="mx-auto max-w-[1240px] px-4 pt-10 pb-14 sm:px-6 sm:pt-14 lg:px-8 lg:pt-20 lg:pb-20">
-        <div class="grid items-center gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14">
-          <div>
-            <span
-              class="inline-flex items-center gap-2 rounded-full border border-line bg-white/80 px-3.5 py-1.5 text-[10px] font-semibold tracking-[0.18em] text-navy uppercase"
-            >
-              <AppIcon name="sparkles" :size="13" />
-              Perjalanan beasiswamu dimulai di sini
-            </span>
+    <section class="mx-auto grid max-w-[1200px] items-center gap-12 px-4 pt-14 pb-16 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:px-8 lg:pt-20 lg:pb-24">
+      <div>
+        <p class="inline-flex items-center gap-2 text-[14px] text-gold-deep"><span class="baton" /> Untuk penerima KIP Kuliah</p>
+        <h1 class="font-display mt-5 text-[40px] leading-[1.05] font-medium tracking-[-0.02em] text-ink sm:text-[56px]">
+          Dari KIP Kuliah ke beasiswa lanjutan, tanpa jalan sendirian
+        </h1>
+        <p class="mt-5 max-w-[36rem] text-[18px] leading-[1.6] text-body">
+          Kenali dirimu sekali. ESTAFET mencocokkan dengan beasiswa yang paling cocok, menyiapkan berkas
+          sampai kamu submit, lalu kamu meneruskan jalannya ke adik tingkat.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <BaseButton to="/profiling/1" size="lg" icon-right="arrow-right">Mulai profiling</BaseButton>
+          <BaseButton href="#cara-kerja" size="lg" variant="outline">Lihat cara kerja</BaseButton>
+        </div>
+      </div>
 
-            <h1
-              class="font-display mt-5 text-[46px] leading-[0.94] font-extrabold tracking-[-0.035em] text-ink sm:text-[62px] lg:text-[70px]"
-            >
-              <span class="block">Siapkan Dirimu.</span>
-              <span class="block">Kejar</span>
-              <span class="text-grad block">Beasiswamu.</span>
-            </h1>
-
-            <p class="mt-6 max-w-[30rem] text-[15px] leading-relaxed text-body sm:text-base">
-              Skular membantumu menemukan beasiswa yang tepat, menyusun dokumen yang meyakinkan,
-              dan berlatih dengan feedback AI — semuanya dalam satu ruang belajar.
-            </p>
-
-            <div class="mt-7 flex flex-wrap items-center gap-3">
-              <BaseButton to="/profiling/1" size="lg" icon-right="arrow-right">
-                Mulai Perjalananmu
-              </BaseButton>
-              <BaseButton href="#cek-kesiapan" variant="outline" size="lg" icon-left="target">
-                Tes Kesiapan Beasiswa
-              </BaseButton>
+      <!-- Pratinjau produk -->
+      <div class="rounded-2xl border border-line bg-white p-2 shadow-[0_8px_24px_rgba(23,43,70,0.06)]">
+        <div class="flex items-center gap-1.5 px-3 py-2">
+          <span class="size-2.5 rounded-full bg-line" /><span class="size-2.5 rounded-full bg-line" /><span class="size-2.5 rounded-full bg-line" />
+          <span class="ml-3 text-[12px] text-muted">ESTAFET · Beranda</span>
+        </div>
+        <div class="rounded-xl bg-background p-5 sm:p-6">
+          <p class="text-[12px] text-muted">Senin, 1 Desember 2026</p>
+          <p class="font-display mt-1 text-[22px] font-medium text-ink">Lintasan Rani</p>
+          <div class="mt-4 rounded-xl border border-line bg-white p-4">
+            <RelayLane :legs="previewLegs" :current="2" compact />
+            <div class="mt-3 grid grid-cols-4 gap-3 text-[12px] text-muted">
+              <span v-for="l in previewLegs" :key="l.key" class="truncate">{{ l.title }}</span>
             </div>
-
-            <dl class="mt-10 flex flex-wrap gap-x-8 gap-y-4 border-t border-line pt-6">
-              <div v-for="stat in heroStats" :key="stat.label">
-                <dt class="sr-only">{{ stat.label }}</dt>
-                <dd class="font-display text-2xl font-extrabold tracking-tight text-ink">
-                  {{ stat.value }}
-                </dd>
-                <dd class="text-[11px] font-medium tracking-[0.08em] text-muted uppercase">
-                  {{ stat.label }}
-                </dd>
-              </div>
-            </dl>
           </div>
-
-          <!-- Hero illustration -->
-          <div class="relative mx-auto w-full max-w-[520px]">
-            <div class="grad-hero rounded-[34px] border border-line p-4 shadow-[var(--shadow-soft)] sm:p-6">
-              <div class="grid grid-cols-2 gap-3 sm:gap-4">
-                <!-- Matching card -->
-                <div class="col-span-2 rounded-2xl border border-line bg-white p-4 shadow-sm">
-                  <div class="flex items-center justify-between">
-                    <span class="label-xs">Rekomendasi beasiswa</span>
-                    <BaseBadge variant="success" size="sm" icon="check">96% match</BaseBadge>
-                  </div>
-                  <p class="mt-2.5 text-[15px] font-semibold text-ink">Beasiswa Agro Masa Depan</p>
-                  <p class="text-[11.5px] text-muted">Konsorsium Agribisnis · D4 · Bogor</p>
-                  <div class="mt-3.5 flex items-center gap-2">
-                    <ProgressBar :value="88" :height="6" />
-                    <span class="text-[11px] font-semibold text-navy">88</span>
-                  </div>
-                  <div class="mt-3 flex flex-wrap gap-1.5">
-                    <span
-                      v-for="chip in ['D4', 'Dalam Negeri', 'Kuota 45', '18 Nov 2026']"
-                      :key="chip"
-                      class="rounded-full border border-line bg-background px-2 py-0.5 text-[10px] text-body"
-                    >
-                      {{ chip }}
-                    </span>
-                  </div>
-                </div>
-
-                <!-- Progress ring -->
-                <div class="rounded-2xl border border-line bg-white p-3.5">
-                  <span class="label-xs text-[9px]">Progres belajar</span>
-                  <div class="mt-2 flex items-center gap-3">
-                    <ProgressRing :value="62" :size="66" :stroke="7">
-                      <span class="text-[13px] font-bold text-ink">62%</span>
-                    </ProgressRing>
-                    <div class="text-[10.5px] leading-tight text-muted">
-                      <p class="font-semibold text-ink">7 dari 11</p>
-                      <p>modul selesai</p>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Feedback dark -->
-                <div class="grad-dark rounded-2xl border border-navy-dark p-3.5 text-white">
-                  <span class="text-[9px] font-semibold tracking-[0.16em] text-white/60 uppercase">
-                    Feedback latihan
-                  </span>
-                  <div class="mt-2 flex items-end gap-2">
-                    <span class="font-display text-4xl leading-none font-extrabold">88</span>
-                    <span class="pb-1 text-[10px] text-white/60">/100</span>
-                  </div>
-                  <p class="mt-2 text-[10px] leading-snug text-white/70">
-                    “Pengalamanmu konkret. Pertegas bagian kontribusi.”
-                  </p>
-                </div>
-
-                <!-- Roadmap -->
-                <div class="col-span-2 rounded-2xl border border-line bg-white p-4">
-                  <div class="flex items-center justify-between">
-                    <span class="label-xs">Roadmap belajar</span>
-                    <span class="text-[10px] font-semibold text-navy">3 fase</span>
-                  </div>
-                  <ul class="mt-2.5 space-y-1.5">
-                    <li
-                      v-for="phase in roadmapPhases"
-                      :key="phase.n"
-                      class="flex items-center gap-2 text-[11px]"
-                    >
-                      <span
-                        class="grid size-5 place-items-center rounded-full text-[9px] font-semibold"
-                        :class="
-                          phase.done
-                            ? 'grad-primary text-ink'
-                            : 'border border-line bg-background text-muted'
-                        "
-                      >
-                        <AppIcon v-if="phase.done" name="check" :size="10" :stroke-width="3" />
-                        <template v-else>{{ phase.n }}</template>
-                      </span>
-                      <span :class="phase.done ? 'text-ink' : 'text-muted'">{{ phase.title }}</span>
-                    </li>
-                  </ul>
-                </div>
+          <div class="mt-3 grid gap-3 sm:grid-cols-[1.1fr_1fr]">
+            <div class="rounded-xl bg-navy p-4 text-white">
+              <p class="text-[12px] text-white/60">Langkah berikutnya</p>
+              <p class="mt-1 text-[16px] font-medium text-white">Tulis blok Kontribusi</p>
+              <p class="mt-1 text-[13px] text-white/70">Bahan dari rencana SMART-mu</p>
+              <div class="mt-3 flex h-6 gap-0.5 overflow-hidden rounded-md">
+                <span v-for="(w, i) in [7, 13, 22, 22, 28, 8]" :key="i" class="h-full" :class="i < 4 ? 'bg-white/80' : i === 4 ? 'bg-gold' : 'bg-white/20'" :style="{ flexGrow: w }" />
               </div>
             </div>
-
-            <div
-              class="absolute -right-3 -bottom-4 hidden items-center gap-2 rounded-full border border-line bg-white px-3.5 py-2 text-[11px] font-medium text-ink shadow-[var(--shadow-soft)] sm:flex"
-            >
-              <AppIcon name="sparkles" :size="14" class="text-gold-deep" />
-              AI Mentor siap 24/7
-            </div>
+            <ul class="divide-y divide-line rounded-xl border border-line bg-white">
+              <li v-for="t in previewTracks" :key="t.name" class="px-4 py-3">
+                <p class="flex items-center justify-between gap-2 text-[14px] font-medium text-ink">
+                  {{ t.name }} <span class="text-[12px] font-normal text-navy">{{ t.label }}</span>
+                </p>
+                <div class="mt-2 h-1.5 rounded-full bg-surface-alt"><div class="h-full rounded-full bg-navy" :style="{ width: `${t.progress}%` }" /></div>
+                <p class="num mt-1 text-[12px] text-muted">{{ t.weeks }} minggu lagi</p>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- MARQUEE 1 -->
-    <div class="marquee grad-primary border-y border-gold-deep/30 py-3.5">
-      <div class="marquee-track">
-        <div v-for="copy in 2" :key="copy" class="flex shrink-0 items-center gap-7 pr-7">
-          <template v-for="(item, index) in ['Temukan Beasiswamu', 'Bangun Kemampuanmu', 'Persiapan yang Terarah']" :key="item">
-            <span class="font-display text-[17px] font-extrabold tracking-tight text-ink uppercase sm:text-xl">
-              {{ item }}
-            </span>
-            <span v-if="index < 2" class="text-ink/70">✦</span>
-          </template>
-        </div>
-      </div>
-    </div>
-
-    <!-- MANFAAT -->
-    <section id="manfaat" class="scroll-mt-24 py-16 sm:py-20">
-      <div class="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl">
-          <span class="label-xs">Manfaat</span>
-          <h2
-            class="font-display mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-[42px] sm:leading-[1.05]"
-          >
-            Bukan sekadar daftar beasiswa. <span class="text-grad">Ini ruang latihanmu.</span>
-          </h2>
-          <p class="mt-4 max-w-xl text-sm leading-relaxed text-body sm:text-[15px]">
-            Dari mencari beasiswa sampai mengunci persiapan, semua langkah punya tempatnya.
-          </p>
-        </div>
-
-        <div class="mt-9 grid gap-4 lg:grid-cols-3">
-          <!-- Matching -->
-          <div class="card-surface p-6 lg:col-span-2">
-            <div class="flex flex-wrap items-start justify-between gap-3">
-              <div class="flex items-start gap-3">
-                <span class="grad-primary grid size-11 shrink-0 place-items-center rounded-xl text-ink">
-                  <AppIcon name="compass" :size="21" />
-                </span>
-                <div>
-                  <h3 class="text-lg font-semibold text-ink">Scholarship matching</h3>
-                  <p class="mt-1 max-w-md text-[13px] leading-relaxed text-body">
-                    Beasiswa disaring dari profilmu: jenjang, usia, IPK, bidang, lokasi, dan
-                    deadline. Lengkap dengan alasan kenapa cocok.
-                  </p>
-                </div>
-              </div>
-              <BaseBadge variant="navy" size="sm">Skor kecocokan</BaseBadge>
-            </div>
-            <div class="mt-5 flex flex-wrap gap-2">
-              <span
-                v-for="chip in matchingChips"
-                :key="chip"
-                class="rounded-full border border-line bg-background px-3 py-1.5 text-[11.5px] font-medium text-body"
-              >
-                {{ chip }}
-              </span>
-            </div>
-            <div class="mt-5 flex items-center gap-3 rounded-2xl border border-line bg-background/70 p-3">
-              <div class="grid size-9 shrink-0 place-items-center rounded-lg bg-white text-navy">
-                <AppIcon name="graduation-cap" :size="18" />
-              </div>
-              <div class="min-w-0 flex-1">
-                <p class="truncate text-[12.5px] font-semibold text-ink">
-                  Beasiswa Agro Masa Depan
-                </p>
-                <p class="text-[11px] text-muted">D4 · Dalam Negeri · Bogor</p>
-              </div>
-              <BaseBadge variant="success" size="sm">Sangat cocok</BaseBadge>
-            </div>
-          </div>
-
-          <!-- Roadmap -->
-          <div class="card-surface p-6">
-            <span class="grad-primary grid size-11 place-items-center rounded-xl text-ink">
-              <AppIcon name="layers" :size="21" />
-            </span>
-            <h3 class="mt-4 text-lg font-semibold text-ink">Learning roadmap</h3>
-            <p class="mt-1 text-[13px] leading-relaxed text-body">
-              3 fase, 11 modul. Modul Inti dipakai bersama, modul Template mengikuti beasiswamu.
-            </p>
-            <ul class="mt-4 space-y-2.5">
-              <li v-for="phase in roadmapPhases" :key="phase.n" class="flex items-center gap-2.5">
-                <span
-                  class="grid size-6 place-items-center rounded-full border text-[10px] font-semibold"
-                  :class="
-                    phase.done
-                      ? 'border-transparent bg-success-soft text-success'
-                      : 'border-line text-muted'
-                  "
-                >
-                  <AppIcon v-if="phase.done" name="check" :size="12" :stroke-width="2.6" />
-                  <template v-else>{{ phase.n }}</template>
-                </span>
-                <span class="text-[12.5px]" :class="phase.done ? 'text-ink' : 'text-muted'">
-                  {{ phase.title }}
-                </span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Latihan -->
-          <div class="card-surface p-6">
-            <span class="grid size-11 place-items-center rounded-xl bg-navy-soft text-navy">
-              <AppIcon name="pen" :size="21" />
-            </span>
-            <h3 class="mt-4 text-lg font-semibold text-ink">Latihan terarah</h3>
-            <p class="mt-1 text-[13px] leading-relaxed text-body">
-              Satu latihan kecil per modul, bukan tugas menumpuk di akhir.
-            </p>
-            <ul class="mt-4 space-y-2 text-[12.5px] text-body">
-              <li class="flex gap-2">
-                <AppIcon name="check" :size="15" class="mt-0.5 text-success" /> Rumusan motivasi
-              </li>
-              <li class="flex gap-2">
-                <AppIcon name="check" :size="15" class="mt-0.5 text-success" /> Kerangka esai
-              </li>
-              <li class="flex gap-2">
-                <AppIcon name="check" :size="15" class="mt-0.5 text-success" /> Jawaban wawancara
-              </li>
-            </ul>
-          </div>
-
-          <!-- Feedback dark -->
-          <div class="grad-dark relative overflow-hidden rounded-3xl border border-navy-dark p-6 text-white">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-semibold tracking-[0.18em] text-white/60 uppercase">
-                Feedback dari AI
-              </span>
-              <AppIcon name="sparkles" :size="18" class="text-gold" />
-            </div>
-            <div class="mt-4 flex items-end gap-2">
-              <span class="font-display text-5xl leading-none font-extrabold">88</span>
-              <span class="pb-1 text-xs text-white/70">/100</span>
-            </div>
-            <p class="mt-3 text-[13px] leading-relaxed text-white/75">
-              “Ceritamu kuat dan spesifik. Tinggal pertegas kontribusi setelah lulus.”
-            </p>
-            <div class="mt-4 h-px bg-white/10" />
-            <p class="mt-3 text-[10.5px] tracking-wide text-white/70 uppercase">
-              Kekuatan · Perbaikan · Langkah berikutnya
-            </p>
-          </div>
-
-          <!-- Progress -->
-          <div class="card-surface p-6">
-            <div class="flex items-center justify-between">
-              <span class="grid size-11 place-items-center rounded-xl bg-gold-light text-navy-dark">
-                <AppIcon name="trending-up" :size="21" />
-              </span>
-              <BaseBadge variant="success" size="sm" dot>On track</BaseBadge>
-            </div>
-            <h3 class="mt-4 text-lg font-semibold text-ink">Progress tracking</h3>
-            <p class="mt-1 text-[13px] leading-relaxed text-body">
-              Setiap modul yang selesai membuka modul berikutnya. Tidak ada langkah yang terlewat.
-            </p>
-            <div class="mt-4 space-y-2.5">
-              <div>
-                <div class="mb-1 flex justify-between text-[10.5px] text-muted">
-                  <span>Fase 1</span><span>2/3</span>
-                </div>
-                <ProgressBar :value="66" :height="6" />
-              </div>
-              <div>
-                <div class="mb-1 flex justify-between text-[10.5px] text-muted">
-                  <span>Fase 2</span><span>0/4</span>
-                </div>
-                <ProgressBar :value="0" :height="6" />
-              </div>
-            </div>
-          </div>
+    <!-- MASALAH -->
+    <section class="border-y border-line bg-white">
+      <div class="mx-auto grid max-w-[1200px] gap-8 px-4 py-14 sm:px-6 md:grid-cols-3 lg:px-8">
+        <div v-for="(p, i) in problems" :key="p.title">
+          <p class="num text-[13px] text-muted">0{{ i + 1 }}</p>
+          <h2 class="mt-2 text-[18px] font-medium text-ink">{{ p.title }}</h2>
+          <p class="mt-2 text-[15px] leading-relaxed text-body">{{ p.text }}</p>
         </div>
       </div>
     </section>
 
     <!-- CARA KERJA -->
-    <section id="cara-kerja" class="scroll-mt-24 border-y border-line bg-surface-alt/40 py-16 sm:py-20">
-      <div class="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <span class="label-xs">Cara kerja</span>
-            <h2 class="font-display mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-[42px]">
-              Empat tahap, satu perjalanan.
-            </h2>
+    <section id="cara-kerja" class="mx-auto max-w-[1200px] scroll-mt-20 px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+      <div class="max-w-2xl">
+        <h2 class="font-display text-[32px] leading-[1.1] font-medium text-ink sm:text-[40px]">Empat etape, satu persiapan</h2>
+        <p class="mt-4 text-[17px] leading-relaxed text-body">
+          Kamu tidak perlu paham semua seluk-beluk beasiswa. Cukup kenali dirimu, ESTAFET yang membaca apa yang
+          dicari tiap beasiswa dan mencocokkannya.
+        </p>
+      </div>
+      <ol class="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <li v-for="(l, i) in legs" :key="l.n" class="card-surface flex flex-col p-5">
+          <div class="flex items-center justify-between">
+            <span class="num text-[14px] text-muted">Etape {{ l.n }}</span>
+            <span v-if="i === 0" class="baton" />
           </div>
-          <p class="max-w-sm text-[13px] leading-relaxed text-body">
-            Kamu tidak perlu menyelesaikan semuanya sekaligus. Satu tahap sehari sudah cukup.
+          <h3 class="mt-3 text-[18px] font-medium text-ink">{{ l.title }}</h3>
+          <p class="mt-2 flex-1 text-[14px] leading-relaxed text-body">{{ l.text }}</p>
+          <div class="mt-5 border-t border-line pt-4">
+            <div v-if="i === 0" class="flex items-center justify-between">
+              <span class="text-[13px] text-muted">Kelas Kebun Cibeureum</span>
+              <StarlStrip :exp="previewExp" size="sm" />
+            </div>
+            <p v-else-if="i === 1" class="text-[13px] text-muted">
+              <span class="text-ink">Kalimat arah.</span> Aku ingin anak desa tidak berhenti di SMA.
+            </p>
+            <div v-else-if="i === 2" class="flex h-5 gap-0.5 overflow-hidden rounded-md">
+              <span v-for="(w, k) in [7, 13, 22, 22, 28, 8]" :key="k" :class="k < 3 ? 'bg-navy' : 'bg-surface-alt'" :style="{ flexGrow: w }" />
+            </div>
+            <p v-else class="flex items-center gap-2 text-[13px] text-muted"><AppIcon name="users" :size="15" /> 1 kakak, 1 adik per siklus</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- SIKLUS ESTAFET -->
+    <section id="siklus" class="scroll-mt-20 bg-navy">
+      <div class="mx-auto grid max-w-[1200px] gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.4fr] lg:px-8 lg:py-24">
+        <div>
+          <span class="baton" />
+          <h2 class="font-display mt-5 text-[32px] leading-[1.1] font-medium text-white sm:text-[40px]">Satu yang lolos membuka jalan untuk yang berikutnya</h2>
+          <p class="mt-4 text-[17px] leading-relaxed text-white/75">
+            Penerima KIP Kuliah sering jadi yang pertama di keluarganya. ESTAFET menjadikan setiap kelulusan
+            beasiswa sebagai bimbingan untuk adik tingkat dari latar yang sama.
           </p>
         </div>
-
-        <div class="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div
-            v-for="(step, index) in workSteps"
-            :key="step.n"
-            class="card-surface flex flex-col p-5"
-            :class="index % 2 === 1 ? 'lg:mt-8' : ''"
-          >
-            <div class="flex items-start justify-between">
-              <span class="font-display text-3xl leading-none font-extrabold text-ink/20">
-                {{ step.n }}
-              </span>
-              <span class="grid size-7 place-items-center rounded-full bg-gold-light text-navy-dark">
-                <AppIcon :name="['compass', 'award', 'book-open', 'check-circle'][index]" :size="14" />
-              </span>
-            </div>
-            <h3 class="mt-4 text-[15px] font-semibold text-ink">{{ step.title }}</h3>
-            <p class="mt-1.5 flex-1 text-[12.5px] leading-relaxed text-body">{{ step.text }}</p>
-            <div class="mt-4">
-              <div class="mb-1.5 flex justify-between text-[10px] font-medium text-muted">
-                <span>TAHAP {{ step.n }}</span>
-                <span>{{ step.progress }}/4</span>
-              </div>
-              <ProgressBar :value="(step.progress / 4) * 100" :height="5" />
-            </div>
-          </div>
-        </div>
+        <ol class="grid gap-3 sm:grid-cols-2">
+          <li v-for="(c, i) in cycle" :key="c.title" class="rounded-xl border border-white/10 bg-white/5 p-5">
+            <span
+              class="num grid size-8 place-items-center rounded-full text-[13px] font-medium"
+              :class="i === cycle.length - 1 ? 'bg-gold text-ink' : 'bg-white text-navy'"
+              >{{ i + 1 }}</span
+            >
+            <p class="mt-4 text-[16px] font-medium text-white">{{ c.title }}</p>
+            <p class="mt-1 text-[14px] text-white/65">{{ c.note }}</p>
+          </li>
+        </ol>
       </div>
     </section>
 
     <!-- CEK KESIAPAN -->
-    <section id="cek-kesiapan" class="scroll-mt-24 py-16 sm:py-20">
-      <div class="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-        <div class="grad-dark relative overflow-hidden rounded-[32px] p-6 sm:p-10 lg:p-12">
-          <div
-            class="pointer-events-none absolute -top-24 -right-16 size-72 rounded-full bg-gold/10 blur-2xl"
-          />
-          <div class="relative grid gap-9 lg:grid-cols-[1fr_0.92fr] lg:items-center lg:gap-14">
-            <div class="text-white">
-              <span class="inline-flex items-center gap-2 text-[10px] font-semibold tracking-[0.18em] text-gold uppercase">
-                <AppIcon name="target" :size="13" /> Cek kesiapan
-              </span>
-              <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-[40px] sm:leading-[1.08]">
-                Seberapa siap kamu mengejar beasiswa?
-              </h2>
-              <p class="mt-4 max-w-md text-[13.5px] leading-relaxed text-white/70">
-                Lima pertanyaan singkat untuk melihat posisi persiapanmu hari ini. Hasilnya
-                langsung memberi rekomendasi langkah pertama.
-              </p>
-              <ul class="mt-6 space-y-2.5">
-                <li
-                  v-for="item in [
-                    'Tahu beasiswa yang cocok dengan profilmu',
-                    'Punya rencana belajar yang jelas',
-                    'Dokumen tidak disiapkan mendadak',
-                    'Latihan dengan feedback yang spesifik',
-                  ]"
-                  :key="item"
-                  class="flex items-start gap-2.5 text-[13px] text-white/80"
-                >
-                  <span class="mt-0.5 grid size-4.5 shrink-0 place-items-center rounded-full bg-white/10 text-gold">
-                    <AppIcon name="check" :size="10" :stroke-width="3" />
-                  </span>
-                  {{ item }}
-                </li>
-              </ul>
-            </div>
-
-            <div class="rounded-3xl bg-white p-5 shadow-[0_24px_60px_-30px_rgba(23,43,70,0.45)] sm:p-6">
-              <Transition name="page" mode="out-in">
-                <div v-if="!quizDone" :key="`q-${quizIndex}`">
-                  <div class="flex items-center justify-between">
-                    <span class="label-xs">Kuis kesiapan</span>
-                    <span class="text-[11px] font-semibold text-navy">
-                      {{ quizIndex + 1 }} / {{ quizQuestions.length }}
-                    </span>
-                  </div>
-                  <ProgressBar
-                    class="mt-2.5"
-                    :value="(quizIndex / quizQuestions.length) * 100"
-                    :height="5"
-                  />
-                  <h3 class="mt-4 text-[17px] leading-snug font-semibold text-ink">
-                    {{ currentQuestion.q }}
-                  </h3>
-                  <div class="mt-4 space-y-2">
-                    <button
-                      v-for="option in currentQuestion.options"
-                      :key="option.label"
-                      type="button"
-                      class="flex w-full items-center gap-2.5 rounded-xl border border-line bg-background/60 px-3.5 py-2.5 text-left text-[12.5px] font-medium text-ink transition hover:border-gold-deep hover:bg-background"
-                      @click="answerQuestion(option.score)"
-                    >
-                      <span class="grid size-5 shrink-0 place-items-center rounded-full border border-line bg-white text-[9px] text-muted">
-                        <AppIcon name="chevron-right" :size="10" />
-                      </span>
-                      {{ option.label }}
-                    </button>
-                  </div>
-                  <p class="mt-3 text-[10.5px] text-muted">Tidak ada jawaban benar atau salah.</p>
-                </div>
-
-                <div v-else key="result" class="text-center">
-                  <span class="label-xs">Hasil kesiapanmu</span>
-                  <div class="mt-3 flex items-center justify-center gap-5">
-                    <ProgressRing :value="quizScore" :size="112" :stroke="9">
-                      <div class="text-center">
-                        <span class="font-display block text-2xl leading-none font-extrabold text-ink">
-                          {{ quizScore }}%
-                        </span>
-                        <span class="text-[9px] tracking-wide text-muted uppercase">siap</span>
-                      </div>
-                    </ProgressRing>
-                    <div class="text-left">
-                      <p class="text-[15px] font-semibold text-ink">{{ quizVerdict }}</p>
-                      <p class="mt-1 max-w-[11rem] text-[11.5px] leading-relaxed text-body">
-                        {{ quizNote }}
-                      </p>
-                    </div>
-                  </div>
-                  <div class="mt-6 space-y-2">
-                    <BaseButton to="/profiling/1" block icon-right="arrow-right">
-                      Mulai profiling 8 langkah
-                    </BaseButton>
-                    <BaseButton variant="ghost" size="sm" block @click="restartQuiz">
-                      Ulangi kuis
-                    </BaseButton>
-                  </div>
-                </div>
-              </Transition>
-            </div>
+    <section id="cek-kesiapan" class="mx-auto grid max-w-[1200px] scroll-mt-20 gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.2fr] lg:px-8 lg:py-24">
+      <div>
+        <h2 class="font-display text-[32px] leading-[1.1] font-medium text-ink sm:text-[40px]">Cek kesiapanmu</h2>
+        <p class="mt-4 text-[17px] leading-relaxed text-body">Empat pertanyaan, kurang dari satu menit. Hasilnya menunjukkan dari mana kamu sebaiknya mulai.</p>
+      </div>
+      <div class="card-surface p-6 sm:p-7">
+        <template v-if="!quizDone && currentQuestion">
+          <p class="num text-[13px] text-muted">{{ quizIndex + 1 }} dari {{ quizQuestions.length }}</p>
+          <p class="mt-2 text-[20px] font-medium text-ink">{{ currentQuestion.q }}</p>
+          <div class="mt-5 grid gap-2 sm:grid-cols-2">
+            <button
+              v-for="opt in currentQuestion.options"
+              :key="opt.label"
+              type="button"
+              class="h-12 rounded-[10px] border border-line bg-white px-4 text-left text-[15px] text-ink transition-colors hover:border-navy/40 hover:bg-background"
+              @click="answerQuestion(opt.score)"
+            >
+              {{ opt.label }}
+            </button>
           </div>
-        </div>
+        </template>
+        <template v-else>
+          <p class="text-[13px] text-muted">Hasil</p>
+          <p class="font-display mt-2 text-[28px] font-medium text-ink">{{ quizVerdict }}</p>
+          <p class="mt-3 text-[15px] leading-relaxed text-body">{{ quizNote }}</p>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <BaseButton to="/profiling/1" icon-right="arrow-right">Mulai profiling</BaseButton>
+            <BaseButton variant="ghost" @click="restartQuiz">Ulangi</BaseButton>
+          </div>
+        </template>
       </div>
     </section>
 
-    <!-- PERSIAPAN -->
-    <section id="persiapan" class="scroll-mt-24 border-t border-line py-16 sm:py-20">
-      <div class="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-        <div class="mx-auto max-w-2xl text-center">
-          <span class="label-xs">Persiapan</span>
-          <h2 class="font-display mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-[42px]">
-            Yang kamu kerjakan setiap hari di Skular.
-          </h2>
-          <p class="mt-3 text-sm leading-relaxed text-body">
-            Bukan baca teori lalu lupa. Setiap sesi menghasilkan sesuatu yang bisa langsung
-            dipakai di pendaftaran.
-          </p>
+    <!-- CTA -->
+    <section class="border-t border-line bg-white">
+      <div class="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-6 px-4 py-14 sm:px-6 lg:px-8">
+        <div class="max-w-xl">
+          <h2 class="font-display text-[28px] leading-tight font-medium text-ink">Tongkatnya sudah menunggu di garis start</h2>
+          <p class="mt-2 text-[15px] text-body">Profiling 8 pertanyaan, lalu langsung lihat beasiswa yang cocok.</p>
         </div>
-
-        <div class="mt-10 grid gap-4 lg:grid-cols-3">
-          <!-- roadmap visual -->
-          <div class="card-surface p-5 sm:p-6">
-            <div class="flex items-center justify-between">
-              <span class="label-xs">Roadmap belajar</span>
-              <span class="text-[11px] font-semibold text-navy">67%</span>
-            </div>
-            <div class="mt-3 space-y-2">
-              <div
-                v-for="(item, index) in [
-                  { title: 'Mengenal Tujuan dan Motivasi', state: 'done' },
-                  { title: 'Menyusun Personal Branding', state: 'done' },
-                  { title: 'Anatomi Esai Motivasi', state: 'active' },
-                  { title: 'CV yang ATS-Friendly', state: 'lock' },
-                  { title: 'Simulasi Wawancara', state: 'lock' },
-                ]"
-                :key="item.title"
-                class="flex items-center gap-2.5 rounded-xl border p-2.5"
-                :class="
-                  item.state === 'active'
-                    ? 'border-gold-deep/50 bg-background'
-                    : 'border-line bg-white'
-                "
-              >
-                <span
-                  class="grid size-7 shrink-0 place-items-center rounded-full text-[10px] font-semibold"
-                  :class="{
-                    'bg-success-soft text-success': item.state === 'done',
-                    'grad-primary text-ink': item.state === 'active',
-                    'bg-surface-alt text-muted': item.state === 'lock',
-                  }"
-                >
-                  <AppIcon
-                    :name="item.state === 'done' ? 'check' : item.state === 'active' ? 'play' : 'lock'"
-                    :size="12"
-                    :stroke-width="2"
-                  />
-                </span>
-                <span
-                  class="flex-1 truncate text-[12px]"
-                  :class="item.state === 'lock' ? 'text-muted' : 'text-ink'"
-                >
-                  {{ index + 1 }}. {{ item.title }}
-                </span>
-              </div>
-            </div>
-            <p class="mt-3 text-[10.5px] text-muted">Fase 1 · Fondasi Diri · 2/3 modul</p>
-          </div>
-
-          <!-- feedback visual -->
-          <div class="card-surface flex flex-col p-5 sm:p-6">
-            <div class="flex items-center justify-between">
-              <span class="label-xs">Latihan & feedback</span>
-              <BaseBadge variant="success" size="sm">Selesai</BaseBadge>
-            </div>
-            <div class="mt-3 rounded-xl border border-line bg-background/60 p-3">
-              <p class="text-[11px] font-medium text-muted">Rumusan motivasi beasiswa</p>
-              <p class="mt-1 text-[12px] leading-relaxed text-ink">
-                “Saya pernah membantu kelompok tani mencatat hasil panen secara digital...”
-              </p>
-            </div>
-            <div class="mt-3 flex items-center gap-3 rounded-xl bg-success-soft p-3">
-              <span class="grid size-9 shrink-0 place-items-center rounded-full bg-white text-[12px] font-bold text-success">
-                88
-              </span>
-              <div>
-                <p class="text-[11.5px] font-semibold text-ink">Kekuatanmu</p>
-                <p class="text-[10.5px] leading-snug text-body">
-                  Pengalaman konkret dan alasan yang jelas.
-                </p>
-              </div>
-            </div>
-            <div class="mt-2.5 flex items-center gap-3 rounded-xl bg-warning-soft p-3">
-              <span class="grid size-9 shrink-0 place-items-center rounded-full bg-white text-warning">
-                <AppIcon name="pen" :size="15" />
-              </span>
-              <div>
-                <p class="text-[11.5px] font-semibold text-ink">Yang perlu diperbaiki</p>
-                <p class="text-[10.5px] leading-snug text-body">
-                  Pertegas kontribusi setelah lulus.
-                </p>
-              </div>
-            </div>
-            <div class="mt-auto pt-3">
-              <ProgressBar :value="67" :height="5" />
-              <p class="mt-1.5 text-[10.5px] text-muted">Satu latihan lagi menuju checkpoint.</p>
-            </div>
-          </div>
-
-          <!-- dark progress -->
-          <div class="grad-dark flex flex-col justify-between rounded-3xl border border-navy-dark p-5 text-white sm:p-6">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-semibold tracking-[0.18em] text-white/60 uppercase">
-                Progres hari ini
-              </span>
-              <AppIcon name="sparkles" :size="17" class="text-gold" />
-            </div>
-            <div class="my-5 flex items-center gap-4">
-              <ProgressRing :value="67" :size="104" :stroke="9" tone="white">
-                <span class="font-display text-2xl font-extrabold text-white">67%</span>
-              </ProgressRing>
-              <div class="space-y-2 text-[11.5px]">
-                <p class="font-semibold text-white">Langkah kecil yang konsisten</p>
-                <p class="leading-relaxed text-white/65">
-                  15 menit sehari cukup untuk menyiapkan dokumen yang biasanya terasa berat.
-                </p>
-              </div>
-            </div>
-            <div class="rounded-2xl border border-white/10 bg-white/5 p-3.5">
-              <p class="text-[10.5px] tracking-wide text-white/70 uppercase">Modul aktif</p>
-              <p class="mt-1 text-[12.5px] font-medium text-white">
-                Modul 3 · Anatomi Esai Motivasi
-              </p>
-              <div class="mt-2.5 flex items-center gap-2">
-                <ProgressBar :value="50" :height="4" track="dark" />
-                <span class="text-[10px] text-white/60">50%</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="mt-8 grid gap-4 sm:grid-cols-2">
-          <div
-            v-for="card in dailyCards"
-            :key="card.title"
-            class="flex items-start gap-3 rounded-2xl border border-line bg-white/60 p-4"
-          >
-            <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-gold-light text-navy-dark">
-              <AppIcon name="sparkles" :size="16" />
-            </span>
-            <div>
-              <p class="text-[13px] font-semibold text-ink">{{ card.title }}</p>
-              <p class="mt-0.5 text-[12px] leading-relaxed text-body">{{ card.text }}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- MARQUEE 2 -->
-    <div class="marquee bg-navy-dark py-3.5">
-      <div class="marquee-track marquee-track--reverse">
-        <div v-for="copy in 2" :key="copy" class="flex shrink-0 items-center gap-7 pr-7">
-          <template v-for="(word, index) in ['Belajar', 'Bersiap', 'Bertumbuh', 'Berprestasi']" :key="word">
-            <span class="font-display text-[17px] font-extrabold tracking-tight text-white uppercase sm:text-xl">
-              {{ word }}
-            </span>
-            <span v-if="index < 3" class="text-gold">✦</span>
-          </template>
-        </div>
-      </div>
-    </div>
-
-    <!-- CTA FINAL -->
-    <section class="px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-      <div class="relative mx-auto max-w-[1240px] overflow-hidden rounded-[32px] bg-navy px-6 py-12 sm:px-12 sm:py-16">
-        <div class="pointer-events-none absolute -top-20 -right-10 size-64 rounded-full bg-gold/30 blur-3xl" />
-        <div class="pointer-events-none absolute -bottom-24 left-10 size-72 rounded-full bg-navy/30 blur-3xl" />
-        <div class="relative max-w-2xl">
-          <span class="inline-flex items-center gap-2 text-[10px] font-semibold tracking-[0.18em] text-gold uppercase">
-            <AppIcon name="sparkles" :size="13" /> Mulai sekarang
-          </span>
-          <h2 class="font-display mt-4 text-[32px] leading-[1.02] font-extrabold tracking-tight text-white sm:text-[52px]">
-            Kesempatan Tidak Harus Ditunggu. <span class="text-grad">Persiapkan Dirimu.</span>
-          </h2>
-          <p class="mt-4 max-w-lg text-[13.5px] leading-relaxed text-white/60">
-            Profiling 8 langkah, rekomendasi beasiswa, dan roadmap belajar sudah menunggu. Gratis
-            untuk dicoba.
-          </p>
-          <div class="mt-7 flex flex-wrap gap-3">
-            <BaseButton to="/dashboard" size="lg" icon-right="arrow-right">Buka Dashboard</BaseButton>
-            <BaseButton to="/profiling/1" variant="outline" size="lg" class="border-white/20 bg-white/5 text-white hover:bg-white/10">
-              Mulai dari profiling
-            </BaseButton>
-          </div>
-        </div>
+        <BaseButton to="/profiling/1" size="lg" icon-right="arrow-right">Mulai profiling</BaseButton>
       </div>
     </section>
 
     <!-- FOOTER -->
-    <footer class="bg-navy-dark px-4 pt-14 pb-8 text-white/60 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-[1240px]">
-        <div class="grid gap-10 border-b border-white/10 pb-10 lg:grid-cols-[1.4fr_1fr_1fr]">
-          <div>
-            <img src="/estafet_horizontal_putih.png" alt="" class="h-12 w-auto">
-            <p class="mt-4 max-w-xs text-[12.5px] leading-relaxed text-white/70">
-              Ruang belajar beasiswa berbasis AI. Temukan beasiswa yang cocok, susun dokumen yang
-              meyakinkan, dan siapkan dirimu dengan latihan terarah.
-            </p>
-            <p class="mt-5 text-[10px] tracking-[0.16em] text-white/70 uppercase">
-              {{ user.tagline }}
-            </p>
-          </div>
-          <div>
-            <p class="text-[10px] font-semibold tracking-[0.18em] text-white/70 uppercase">Belajar</p>
-            <ul class="mt-3 space-y-2 text-[12.5px]">
-              <li><RouterLink to="/rekomendasi" class="hover:text-white">Rekomendasi</RouterLink></li>
-              <li><RouterLink to="/modul/1" class="hover:text-white">Modul 1 · Tujuan & Motivasi</RouterLink></li>
-              <li><RouterLink to="/perpustakaan" class="hover:text-white">Perpustakaan</RouterLink></li>
-            </ul>
-          </div>
-          <div>
-            <p class="text-[10px] font-semibold tracking-[0.18em] text-white/70 uppercase">Akun</p>
-            <ul class="mt-3 space-y-2 text-[12.5px]">
-              <li><RouterLink to="/dashboard" class="hover:text-white">Dashboard</RouterLink></li>
-              <li><RouterLink to="/profil" class="hover:text-white">Profil & Profiling</RouterLink></li>
-              <li><RouterLink to="/cv" class="hover:text-white">CV Saya</RouterLink></li>
-            </ul>
-          </div>
+    <footer class="bg-navy-dark">
+      <div class="mx-auto flex max-w-[1200px] flex-wrap items-start justify-between gap-6 px-4 py-10 sm:px-6 lg:px-8">
+        <div class="max-w-md">
+          <BrandLogo dark />
+          <p class="mt-3 text-[13px] leading-relaxed text-white/60">{{ DISCLAIMER }}</p>
         </div>
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-6 text-[11px] text-white/70">
-          <p>© 2026 Skular. Prototype demo — seluruh data bersifat dummy.</p>
-          <p class="tracking-[0.14em] uppercase">Belajar beasiswa dengan AI</p>
-        </div>
+        <p class="text-[13px] text-white/60">Gagasan Kreatif Pilmapres · prototype</p>
       </div>
     </footer>
   </div>

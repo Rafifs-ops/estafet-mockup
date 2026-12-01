@@ -22,14 +22,14 @@ const fields = [
   { name: 'Kesehatan', icon: 'shield', description: 'Kedokteran, keperawatan, gizi, farmasi.' },
   { name: 'Engineering', icon: 'target', description: 'Mesin, sipil, elektro, dan manufaktur.' },
   { name: 'Seni & Desain', icon: 'pen', description: 'Desain visual, film, musik, sastra.' },
-  { name: 'Pertanian', icon: 'sparkles', description: 'Agribisnis, agroteknologi, kehutanan.' },
+  { name: 'Pertanian', icon: 'map-pin', description: 'Agribisnis, agroteknologi, kehutanan.' },
 ]
 
 const subtitles = {
   1: 'Pilih jenjang pendidikan yang sedang kamu tempuh saat ini.',
   2: 'Usia dipakai untuk menyaring beasiswa yang punya batas maksimal.',
   3: 'Gunakan skala 0–4, contoh 3.45. Kalau belum ada IPK, isi rata-rata rapor terakhirmu.',
-  4: 'Beasiswa tertentu mensyaratkan SKTM. Jawabanmu tidak mempengaruhi statusmu.',
+  4: 'ESTAFET dibuat untuk penerima KIP Kuliah. Beberapa beasiswa juga mensyaratkan SKTM.',
   5: 'Target jenjang dipakai untuk mencocokkan program beasiswa.',
   6: 'Lokasi tujuan studi mempengaruhi daftar beasiswa yang muncul.',
   7: 'Pilih satu bidang yang paling dekat dengan rencana studimu.',
@@ -102,7 +102,7 @@ function goBack() {
           <h2 class="mt-1.5 text-xl font-semibold tracking-tight text-ink sm:text-[22px]">
             {{ stepInfo.title }}
           </h2>
-          <p class="mt-1.5 max-w-lg text-[12.5px] leading-relaxed text-body">
+          <p class="mt-1.5 max-w-lg text-[13px] leading-relaxed text-body">
             {{ subtitles[current] }}
           </p>
         </div>
@@ -144,10 +144,10 @@ function goBack() {
                 autocomplete="off"
                 @input="profile.setAnswer('age', $event.target.value)"
               />
-              <span class="absolute top-1/2 right-4 -translate-y-1/2 text-[11px] text-muted">tahun</span>
+              <span class="absolute top-1/2 right-4 -translate-y-1/2 text-[12px] text-muted">tahun</span>
             </div>
             <p
-              class="mt-2 flex items-start gap-1.5 text-[11px] leading-relaxed"
+              class="mt-2 flex items-start gap-1.5 text-[12px] leading-relaxed"
               :class="ageValid ? 'text-muted' : 'text-danger'"
             >
               <AppIcon :name="ageValid ? 'info' : 'alert-triangle'" :size="13" class="mt-px" />
@@ -173,12 +173,12 @@ function goBack() {
                 autocomplete="off"
                 @input="profile.setAnswer('gpa', $event.target.value)"
               />
-              <span class="absolute top-1/2 right-4 -translate-y-1/2 text-[11px] text-muted">
+              <span class="absolute top-1/2 right-4 -translate-y-1/2 text-[12px] text-muted">
                 dari 4.00
               </span>
             </div>
             <p
-              class="mt-2 flex items-start gap-1.5 text-[11px] leading-relaxed"
+              class="mt-2 flex items-start gap-1.5 text-[12px] leading-relaxed"
               :class="gpaValid ? 'text-muted' : 'text-danger'"
             >
               <AppIcon :name="gpaValid ? 'info' : 'alert-triangle'" :size="13" class="mt-px" />
@@ -194,19 +194,19 @@ function goBack() {
           <div v-else-if="current === 4" key="step-4" class="grid gap-2.5 sm:grid-cols-2">
             <OptionCard
               title="Ya, saya punya"
-              description="SKTM dari kelurahan atau desa masih berlaku."
+              description="Kartu KIP Kuliah aktif atau SKTM dari kelurahan yang masih berlaku."
               icon="file-text"
               :selected="form.sktm === 'ya'"
               @select="profile.setAnswer('sktm', 'ya')"
             />
             <OptionCard
-              title="Belum / tidak ada"
-              description="Tetap bisa lanjut. Beasiswa tanpa SKTM akan tetap muncul."
+              title="Belum atau tidak ada"
+              description="Tetap bisa lanjut. Beasiswa tanpa syarat ini tetap muncul."
               icon="x"
               :selected="form.sktm === 'tidak'"
               @select="profile.setAnswer('sktm', 'tidak')"
             />
-            <p class="sm:col-span-2 mt-1 flex items-start gap-2 rounded-xl bg-surface-alt/60 p-3 text-[11.5px] leading-relaxed text-body">
+            <p class="sm:col-span-2 mt-1 flex items-start gap-2 rounded-xl bg-surface-alt/60 p-3 text-[13px] leading-relaxed text-body">
               <AppIcon name="shield" :size="15" class="mt-0.5 shrink-0 text-navy" />
               Jawabanmu tidak mempengaruhi statusmu. Data ini hanya dipakai untuk menyaring
               beasiswa yang mensyaratkan SKTM.
@@ -280,7 +280,7 @@ function goBack() {
               />
             </div>
             <p
-              class="mt-2 flex items-start gap-1.5 text-[11px] leading-relaxed"
+              class="mt-2 flex items-start gap-1.5 text-[12px] leading-relaxed"
               :class="phoneValid ? 'text-muted' : 'text-danger'"
             >
               <AppIcon :name="phoneValid ? 'shield' : 'alert-triangle'" :size="13" class="mt-px" />
@@ -292,12 +292,12 @@ function goBack() {
             </p>
 
             <div class="mt-5 rounded-2xl border border-line bg-background p-4">
-              <div class="flex items-center gap-2 text-[12.5px] font-medium text-ink">
+              <div class="flex items-center gap-2 text-[13px] font-medium text-ink">
                 <AppIcon name="check-circle" :size="16" class="text-success" />
                 Profilmu hampir lengkap
               </div>
-              <p class="mt-1 text-[11.5px] leading-relaxed text-body">
-                Setelah ini Skular akan menghitung kecocokan beasiswa dari jawabanmu. Kamu bisa
+              <p class="mt-1 text-[13px] leading-relaxed text-body">
+                Setelah ini ESTAFET akan menghitung kecocokan beasiswa dari jawabanmu. Kamu bisa
                 mengubahnya kapan saja.
               </p>
             </div>
@@ -328,7 +328,7 @@ function goBack() {
       </form>
     </section>
 
-    <p class="mt-4 text-center text-[11px] text-muted">
+    <p class="mt-4 text-center text-[12px] text-muted">
       Jawaban tersimpan otomatis di perangkat ini. Tidak ada data yang dikirim ke server.
     </p>
   </div>

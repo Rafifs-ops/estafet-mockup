@@ -15,19 +15,19 @@ const variants = {
   success: 'bg-success-soft text-success border-success/20',
   warning: 'bg-warning-soft text-warning border-warning/20',
   danger: 'bg-danger-soft text-danger border-danger/15',
-  gradient: 'grad-primary text-ink border-transparent',
+  gradient: 'bg-gold-light text-gold-deep border-gold/30',
   dark: 'bg-white/10 text-white border-white/15',
   outline: 'bg-white text-ink border-line',
 }
 
 const sizes = {
-  sm: 'text-[10.5px] px-2 py-0.5 gap-1',
-  md: 'text-[11.5px] px-2.5 py-1 gap-1.5',
-  lg: 'text-[13px] px-3.5 py-1.5 gap-2',
+  sm: 'text-[12px] h-5 px-2 gap-1',
+  md: 'text-[12px] h-6 px-2.5 gap-1.5',
+  lg: 'text-[13px] h-7 px-3 gap-1.5',
 }
 
 const classes = computed(() => [
-  'inline-flex items-center rounded-full border font-medium leading-tight',
+  'inline-flex items-center rounded-md border font-medium leading-none whitespace-nowrap',
   variants[props.variant] || variants.neutral,
   sizes[props.size] || sizes.md,
 ])

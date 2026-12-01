@@ -30,10 +30,10 @@ watch(mobileOpen, (open) => {
           >
             <AppIcon name="menu" :size="19" />
           </button>
-          <RouterLink to="/" aria-label="Skular - beranda"><BrandLogo /></RouterLink>
+          <RouterLink to="/" aria-label="ESTAFET, beranda"><BrandLogo /></RouterLink>
           <RouterLink
-            to="/dashboard"
-            class="grid size-9 place-items-center rounded-full bg-navy-soft text-[11px] font-semibold text-navy"
+            to="/profil-diri"
+            class="grid size-9 place-items-center rounded-full bg-navy-soft text-[12px] font-medium text-navy"
             aria-label="Profil"
           >
             RS
@@ -41,7 +41,7 @@ watch(mobileOpen, (open) => {
         </header>
 
         <main class="flex-1">
-          <div class="mx-auto w-full max-w-[1140px] px-4 py-6 sm:px-6 lg:px-8 lg:py-9">
+          <div class="mx-auto w-full max-w-[1200px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
             <slot />
           </div>
         </main>
@@ -51,12 +51,12 @@ watch(mobileOpen, (open) => {
     <Transition name="fade">
       <div
         v-if="mobileOpen"
-        class="fixed inset-0 z-40 bg-ink/35 backdrop-blur-[2px] lg:hidden"
+        class="fixed inset-0 z-40 bg-ink/35 lg:hidden"
         @click="mobileOpen = false"
       />
     </Transition>
     <Transition name="slide">
-      <div v-if="mobileOpen" class="fixed inset-y-0 left-0 z-50 max-w-[86vw] shadow-2xl lg:hidden">
+      <div v-if="mobileOpen" class="fixed inset-y-0 left-0 z-50 max-w-[86vw] shadow-[0_8px_24px_rgba(23,43,70,0.12)] lg:hidden">
         <AppSidebar @close="mobileOpen = false" />
       </div>
     </Transition>
