@@ -1,4 +1,5 @@
 <script setup>
+import WavyLine from '@/components/kit/WavyLine.vue'
 import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import AppIcon from '@/components/ui/AppIcon.vue'
@@ -29,7 +30,7 @@ function save() {
     <PageHero tone="leaf" :back="`/jalur/${id}`" :center="s?.name" :xp="10" :title="s?.tes?.nama" :sub="`Mundur dari ${s ? formatDate(s.deadline) : ''}`" />
 
     <ol class="relative space-y-3 pl-8">
-      <span class="absolute top-4 bottom-4 left-[15px] w-[3px] rounded-full bg-line" aria-hidden="true" />
+      <div class="absolute top-4 bottom-4 left-[9px]"><WavyLine vertical :progress="saved ? 100 : 30" color="#2F8F6B" :waves="4" :amp="4" /></div>
       <li v-for="(p, i) in TES_PLAN" :key="p.week" class="rise relative" :class="`rise-${i + 1}`">
         <span class="absolute top-4 -left-8 grid size-8 place-items-center rounded-full text-[13px] font-bold text-white" :class="tone[i]">{{ i + 1 }}</span>
         <div class="rounded-[22px] border border-line bg-white p-4">

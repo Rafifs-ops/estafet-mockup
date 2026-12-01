@@ -3,14 +3,8 @@
  * target = atribut data-tour di halaman. Tanpa target = kartu di tengah.
  */
 export const TOURS = {
-  landing: [
-    { target: 'hero', title: 'ESTAFET dalam satu kalimat', text: 'Penerima KIP Kuliah mengenal dirinya sekali, lalu bisa mendaftar banyak beasiswa lanjutan dari satu tempat.' },
-    { target: 'preview', title: 'Seperti ini aplikasinya', text: 'Lintasan 4 etape, satu langkah berikutnya, dan tiket untuk setiap beasiswa.' },
-    { target: 'cycle', title: 'Yang membuatnya berbeda', text: 'Setiap yang lolos membimbing adik dari latar yang sama. Satu keberhasilan menular ke berikutnya.' },
-  ],
   dashboard: [
-    { title: 'Selamat datang di ESTAFET', text: 'Ini ruang persiapan beasiswa untuk penerima KIP Kuliah. Sekali kenal diri, bisa daftar banyak beasiswa.' },
-    { target: 'lane', title: 'Lintasan 4 etape', text: 'Perjalanan dibagi 4 etape seperti lari estafet. Tongkat emas menunjukkan posisimu sekarang.' },
+    { target: 'lane', title: 'Lintasan 5 langkah', text: 'Lima langkah yang sama dengan poster: profil sekali, peta persiapan, bareng AI, daftar lagi, teruskan. Lingkaran emas menunjukkan posisi sekarang.' },
     { target: 'next', title: 'Satu langkah berikutnya', text: 'User tidak perlu bingung. Sistem selalu menunjukkan satu hal yang harus dikerjakan sekarang.' },
     { target: 'tracks', title: 'Banyak beasiswa sekaligus', text: 'Sampai 5 beasiswa dikejar bersamaan dari satu persiapan. Gagal satu, masih ada jalur lain.' },
   ],

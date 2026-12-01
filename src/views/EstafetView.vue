@@ -29,7 +29,7 @@ function optIn() {
 
 <template>
   <div class="mx-auto max-w-[980px] space-y-5">
-    <PageHero tone="navy" eyebrow="Etape 4" title="Teruskan estafet" badge="Awardee loop">
+    <PageHero tone="navy" eyebrow="Langkah 5" title="Lolos, teruskan tongkatnya" badge="Awardee loop">
       <template #decor><span class="absolute -bottom-20 -left-10 size-56 rounded-full bg-white/5" aria-hidden="true" /></template>
       <div class="mt-2 grid items-center gap-6 md:grid-cols-[340px_1fr]" data-tour="loop">
         <!-- Siklus estafet -->

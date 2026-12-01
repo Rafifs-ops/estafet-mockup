@@ -69,11 +69,18 @@ watch(
     open.value = false
     clearTimeout(timer)
     if (tourState.off || tourState.seen[route.name] || !steps.value.length) return
-    timer = setTimeout(start, 650)
+    timer = setTimeout(() => !tourState.introOpen && start(), 650)
   },
   { immediate: true },
 )
 watch(() => tourState.replay, () => { tourState.off = false; start() })
+// Setelah intro ditutup, tur halaman dimulai
+watch(
+  () => tourState.introOpen,
+  (open) => {
+    if (!open && !tourState.off && !tourState.seen[route.name] && steps.value.length) setTimeout(start, 450)
+  },
+)
 
 const card = computed(() => {
   const vw = window.innerWidth

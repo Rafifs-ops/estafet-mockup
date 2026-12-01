@@ -1,10 +1,12 @@
 <script setup>
 import TourGuide from '@/components/tour/TourGuide.vue'
 import TourButton from '@/components/tour/TourButton.vue'
+import IntroStory from '@/components/tour/IntroStory.vue'
 import { ref, watch } from 'vue'
 import AppSidebar from '@/components/layout/AppSidebar.vue'
 import BrandLogo from '@/components/ui/BrandLogo.vue'
 import AppIcon from '@/components/ui/AppIcon.vue'
+import { user } from '@/data/user'
 import { useRoute } from 'vue-router'
 
 const route = useRoute()
@@ -49,7 +51,7 @@ watch(mobileOpen, (open) => {
             class="grid size-9 place-items-center rounded-full bg-navy-soft text-[12px] font-medium text-navy"
             aria-label="Profil"
           >
-            RS
+            {{ user.initials }}
           </RouterLink>
         </header>
 
@@ -84,6 +86,7 @@ watch(mobileOpen, (open) => {
         <AppSidebar @close="mobileOpen = false" />
       </div>
     </Transition>
+    <IntroStory />
     <TourGuide />
     <TourButton />
   </div>

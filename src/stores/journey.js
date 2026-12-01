@@ -259,7 +259,7 @@ export const useJourneyStore = defineStore('journey', () => {
     Object.assign(state.value.estafet, patch)
   }
 
-  /* ---------- Lintasan (4 etape) ---------- */
+  /* ---------- Lintasan (5 langkah poster) ---------- */
   const kenaliDiriProgress = computed(() => {
     const parts = [
       Math.min(completeExperiences.value.length, MIN_EXPERIENCES) / MIN_EXPERIENCES,
@@ -270,22 +270,27 @@ export const useJourneyStore = defineStore('journey', () => {
     return Math.round((parts.reduce((a, b) => a + b, 0) / parts.length) * 100)
   })
 
+  /** Lima langkah, sama dengan poster: profil sekali, peta persiapan, bareng AI, daftar lagi, teruskan. */
   const legs = computed(() => {
-    const primaryId = scholarship.primary?.id
-    const submitted = Object.values(state.value.tracks).some((t) => t.submitted)
+    const p = scholarship.primary
+    const id = p?.id
+    const t = id ? peek(id) : null
+    const essayPct = id ? Math.round((t.essayDone.length / ESSAY.blocks.length) * 100) : 0
+    const profilPct = Math.round(
+      ((scholarship.selectedCount > 0 ? 1 : 0) + Math.min(completeExperiences.value.length, MIN_EXPERIENCES) / MIN_EXPERIENCES) * 50,
+    )
     return [
-      { key: 'kenali', title: 'Kenali diri', note: 'Langkah 1-3', progress: kenaliDiriProgress.value, to: '/kenali-diri' },
-      { key: 'profil', title: 'Profil diri', note: 'Satu profil, banyak beasiswa', progress: profilLengkap.value ? 100 : 0, to: '/profil-diri' },
-      {
-        key: 'jalur',
-        title: 'Jalur beasiswa',
-        note: 'Sampai submit',
-        progress: submitted ? 100 : primaryId && profilLengkap.value ? trackProgress(primaryId) : 0,
-        to: primaryId ? `/jalur/${primaryId}` : '/rekomendasi',
-      },
-      { key: 'estafet', title: 'Teruskan estafet', note: 'Bimbing adik tingkat', progress: state.value.estafet.optIn ? 100 : anyPassed.value ? 50 : 0, to: '/estafet' },
+      { key: 'profil', title: 'Profil sekali', progress: profilPct, to: completeExperiences.value.length < MIN_EXPERIENCES ? '/kenali-diri' : '/rekomendasi' },
+      { key: 'peta', title: 'Peta persiapan', progress: kenaliDiriProgress.value, to: '/roadmap' },
+      { key: 'ai', title: 'Bareng AI', progress: journey_ai(essayPct), to: id ? `/jalur/${id}/esai` : '/roadmap' },
+      { key: 'daftar', title: 'Daftar lagi', progress: t?.submitted ? 100 : id && profilLengkap.value ? trackProgress(id) : 0, to: id ? `/jalur/${id}` : '/rekomendasi' },
+      { key: 'estafet', title: 'Teruskan', progress: state.value.estafet.optIn ? 100 : anyPassed.value ? 50 : 0, to: '/estafet' },
     ]
   })
+
+  function journey_ai(essayPct) {
+    return profilLengkap.value ? Math.max(20, essayPct) : 0
+  }
 
   const currentLeg = computed(() => {
     const idx = legs.value.findIndex((l) => l.progress < 100)

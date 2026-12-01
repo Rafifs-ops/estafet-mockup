@@ -1,6 +1,7 @@
 <script setup>
+import WavyLine from '@/components/kit/WavyLine.vue'
 /**
- * Lintasan estafet 4 etape. Node bulat seperti stepper mockup, garis antar node,
+ * Lintasan estafet 5 langkah. Node bulat seperti stepper mockup, garis antar node,
  * tongkat emas di node aktif.
  */
 defineProps({
@@ -14,7 +15,7 @@ defineProps({
 <template>
   <ol class="flex items-start">
     <li v-for="(leg, i) in legs" :key="leg.key" class="flex min-w-0 flex-1 items-start last:flex-none">
-      <RouterLink :to="leg.to" class="group flex w-[84px] shrink-0 flex-col items-center text-center sm:w-[110px]">
+      <RouterLink :to="leg.to" class="group flex w-[60px] shrink-0 flex-col items-center text-center sm:w-[92px]">
         <span class="relative grid size-12 place-items-center">
           <span v-if="i === current" class="absolute inset-0 -m-1.5 rounded-full" :class="dark ? 'bg-gold/30' : 'bg-gold/25'" />
           <svg class="absolute inset-0 -rotate-90" viewBox="0 0 48 48" aria-hidden="true">
@@ -29,10 +30,12 @@ defineProps({
             <template v-else>{{ i + 1 }}</template>
           </span>
         </span>
-        <span v-if="!compact" class="mt-2 text-[13px] leading-tight font-semibold" :class="dark ? 'text-white' : 'text-ink'">{{ leg.title }}</span>
+        <span v-if="!compact" class="mt-2 text-[11px] leading-tight font-semibold sm:text-[13px]" :class="dark ? 'text-white' : 'text-ink'">{{ leg.title }}</span>
         <span v-if="!compact && i === current" class="baton mt-1.5" />
       </RouterLink>
-      <span v-if="i < legs.length - 1" class="mt-6 h-[3px] flex-1 rounded-full" :class="leg.progress >= 100 ? 'bg-gold' : dark ? 'bg-white/15' : 'bg-line'" />
+      <div v-if="i < legs.length - 1" class="mt-[17px] min-w-0 flex-1 px-0.5">
+        <WavyLine :progress="leg.progress >= 100 ? 100 : 0" :track="dark ? 'rgba(255,255,255,0.22)' : '#E6D9C5'" :waves="1" :amp="5" />
+      </div>
     </li>
   </ol>
 </template>

@@ -1,4 +1,5 @@
 <script setup>
+import WavyLine from '@/components/kit/WavyLine.vue'
 import { computed, ref } from 'vue'
 import AppIcon from '@/components/ui/AppIcon.vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
@@ -57,6 +58,7 @@ const smartTone = ['bg-coral', 'bg-tangerine', 'bg-sky', 'bg-leaf', 'bg-honey']
   <div class="mx-auto max-w-[920px] space-y-5">
     <!-- Kartu identitas -->
     <section class="rise relative overflow-hidden rounded-[32px] bg-white p-6 sm:p-8" data-tour="hero">
+      <p class="relative mb-4 text-[13px] font-bold text-gold-deep">Satu profil, dipakai ulang untuk semua beasiswa</p>
       <span class="absolute -top-20 -right-16 size-64 rounded-full bg-gold-light" aria-hidden="true" />
       <span class="absolute top-16 -right-6 size-24 rounded-full bg-sky-soft" aria-hidden="true" />
       <div class="relative flex flex-wrap items-start gap-5">
@@ -76,7 +78,7 @@ const smartTone = ['bg-coral', 'bg-tangerine', 'bg-sky', 'bg-leaf', 'bg-honey']
 
       <!-- Garis benang merah -->
       <div class="relative mt-6" data-tour="thread">
-        <div class="absolute top-[13px] right-6 left-6 h-[3px] rounded-full bg-navy/15" />
+        <div class="absolute top-[6px] right-[16%] left-[16%]"><WavyLine :progress="100" color="#1E3658" :waves="2" :amp="5" /></div>
         <div class="relative grid grid-cols-3 gap-3">
           <div v-for="(t, i) in thread" :key="t.label" class="text-center">
             <span class="mx-auto block size-7 rounded-full border-[5px]" :class="i === 2 ? 'border-gold bg-white' : 'border-navy bg-white'" />

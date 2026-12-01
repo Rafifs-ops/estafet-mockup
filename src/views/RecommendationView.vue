@@ -58,7 +58,7 @@ onBeforeUnmount(() => clearTimeout(noticeTimer))
 
 <template>
   <div class="mx-auto max-w-[920px]">
-    <PageHero tone="sky" eyebrow="Etape 0" title="Beasiswa yang cocok" :badge="`${scholarship.selectedCount}/${scholarship.maxSelected} jalur`">
+    <PageHero tone="sky" eyebrow="Langkah 1 · Isi profil sekali" title="Beasiswa yang cocok" :badge="`${scholarship.selectedCount}/${scholarship.maxSelected} jalur`">
       <template #decor>
         <span class="absolute -top-10 right-10 size-28 rounded-full bg-sky/25" aria-hidden="true" />
         <span class="absolute top-6 -right-8 size-24 rounded-full bg-gold/50" aria-hidden="true" />

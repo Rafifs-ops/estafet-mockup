@@ -91,7 +91,7 @@ function fillDemo() {
 
 <template>
   <div class="mx-auto max-w-[980px] space-y-5">
-    <PageHero tone="sky" :back="`/jalur/${id}`" :center="`${s?.name} · Esai`" :xp="40" title="Esaimu, per blok">
+    <PageHero tone="sky" :back="`/jalur/${id}`" :center="`Langkah 3 · Belajar bareng AI`" :xp="40" title="Esaimu, per blok">
       <p class="num mt-1 text-[14px] font-semibold text-sky-ink/80">
         <span class="text-[22px] font-bold text-sky-ink">{{ totalWords.toLocaleString('id-ID') }}</span> / target ±{{ ESSAY.target.toLocaleString('id-ID') }} kata · kontribusi porsi terbesar
       </p>

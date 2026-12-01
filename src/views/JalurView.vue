@@ -1,4 +1,5 @@
 <script setup>
+import WavyLine from '@/components/kit/WavyLine.vue'
 import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import AppIcon from '@/components/ui/AppIcon.vue'
@@ -60,14 +61,14 @@ const stageIndex = computed(() => {
   <div v-if="!s" class="py-16 text-center"><BaseButton to="/rekomendasi" variant="outline">Pilih beasiswa</BaseButton></div>
 
   <div v-else class="mx-auto max-w-[920px] space-y-5">
-    <section class="rise overflow-hidden rounded-[32px] bg-white" data-tour="ticket">
+    <section v-tilt="2" class="rise overflow-hidden rounded-[32px] bg-white" data-tour="ticket">
       <div class="relative overflow-hidden bg-tangerine px-6 pt-5 pb-6 sm:px-7">
         <span class="absolute -right-10 -bottom-16 size-48 rounded-full bg-white/15" aria-hidden="true" />
         <div class="relative flex items-center justify-between gap-3">
           <RouterLink to="/dashboard" class="grid size-10 place-items-center rounded-xl bg-white/80 text-ink hover:bg-white" aria-label="Kembali"><AppIcon name="chevron-left" :size="20" :stroke-width="2.2" /></RouterLink>
           <Pill tone="navy">{{ s.label }}</Pill>
         </div>
-        <p class="relative mt-4 text-[13px] font-bold text-tangerine-ink">Langkah dinamis</p>
+        <p class="relative mt-4 text-[13px] font-bold text-tangerine-ink">Langkah 4 · Pakai ulang, daftar lagi</p>
         <h1 class="relative mt-1 text-[30px] leading-tight font-bold text-ink">{{ s.name }}</h1>
         <p class="num relative mt-1 text-[14px] font-semibold text-tangerine-ink">{{ s.level }} · tutup {{ formatDate(s.deadline) }} · {{ weeks }} minggu lagi</p>
       </div>
@@ -86,7 +87,7 @@ const stageIndex = computed(() => {
               </span>
               <span class="mt-2 text-[12px] leading-tight font-semibold text-body">{{ tahap }}</span>
             </div>
-            <span v-if="i < s.tahap.length - 1" class="mt-[18px] h-[3px] flex-1 rounded-full" :class="resultOf(tahap) === 'lolos' ? 'bg-leaf' : 'bg-line'" />
+            <div v-if="i < s.tahap.length - 1" class="mt-[12px] min-w-0 flex-1"><WavyLine :progress="resultOf(tahap) === 'lolos' ? 100 : 0" color="#2F8F6B" :waves="2" :amp="5" /></div>
           </li>
         </ol>
       </div>

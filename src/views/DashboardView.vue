@@ -33,7 +33,7 @@ const tracks = computed(() =>
       primary: s.id === scholarship.primary?.id,
     })),
 )
-const legIcon = ['compass', 'file-text', 'layers', 'users']
+const legIcon = ['user', 'map', 'sparkles', 'layers', 'users']
 </script>
 
 <template>
@@ -53,7 +53,7 @@ const legIcon = ['compass', 'file-text', 'layers', 'users']
     </PageHero>
 
     <div class="grid gap-5 lg:grid-cols-[1.25fr_1fr]">
-      <section class="rise rise-1 relative overflow-hidden rounded-[28px] bg-gold p-6 sm:p-7" data-tour="next">
+      <section v-tilt="3" class="rise rise-1 relative overflow-hidden rounded-[28px] bg-gold p-6 sm:p-7" data-tour="next">
         <span class="absolute -right-10 -bottom-10 size-44 rounded-full bg-white/25" aria-hidden="true" />
         <span class="absolute right-10 bottom-10 size-16 rounded-full bg-white/30" aria-hidden="true" />
         <div class="relative flex items-start gap-4">
@@ -69,7 +69,7 @@ const legIcon = ['compass', 'file-text', 'layers', 'users']
       </section>
 
       <section class="grid grid-cols-2 gap-3">
-        <div v-for="(t, i) in tiles" :key="t.label" class="rise flex flex-col justify-between rounded-[22px] p-4" :class="[t.cls, `rise-${i + 1}`]">
+        <div v-for="(t, i) in tiles" :key="t.label" v-tilt="5" class="rise flex flex-col justify-between rounded-[22px] p-4" :class="[t.cls, `rise-${i + 1}`]">
           <span class="grid size-9 place-items-center rounded-xl text-white" :class="t.chip"><AppIcon :name="t.icon" :size="18" :stroke-width="2" /></span>
           <div class="mt-4">
             <p class="num text-[30px] leading-none font-bold">{{ t.value }}</p>
@@ -89,7 +89,7 @@ const legIcon = ['compass', 'file-text', 'layers', 'users']
           v-for="(tr, i) in tracks"
           :key="tr.id"
           :to="`/jalur/${tr.id}`"
-          class="rise group overflow-hidden rounded-[24px] border border-line bg-white transition-transform duration-200 hover:-translate-y-0.5"
+          v-tilt="3" class="rise group overflow-hidden rounded-[24px] border border-line bg-white"
           :class="`rise-${i + 1}`"
         >
           <div class="flex items-start justify-between gap-3 px-5 py-4" :class="tr.primary ? 'bg-tangerine' : 'bg-sky-soft'">

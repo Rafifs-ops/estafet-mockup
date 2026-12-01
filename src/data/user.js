@@ -1,19 +1,19 @@
 export const DEMO_MODE = true
 
 /**
- * Persona demo ESTAFET: penerima KIP Kuliah, generasi pertama di keluarganya
- * yang kuliah, sedang menyiapkan beasiswa lanjutan.
+ * Akun demo ESTAFET atas nama Farhan. Cerita di dalamnya contoh persona
+ * mahasiswa KIP Kuliah tingkat akhir yang menyiapkan beasiswa lanjutan.
  */
 export const user = {
-  name: 'Rani Saputri',
-  shortName: 'Rani',
-  initials: 'RS',
-  email: 'rani.saputri@mail.com',
+  name: 'Farhan Ar-Raziq',
+  shortName: 'Farhan',
+  initials: 'FA',
+  email: 'farhan.demo@estafet.id',
   phone: '0812 3456 7890',
-  city: 'Kuningan',
-  campus: 'Pendidikan Biologi, semester 5',
-  badge: 'Penerima KIP Kuliah',
-  tagline: 'ESTAFET · dari KIP Kuliah ke beasiswa lanjutan',
+  city: 'Jakarta',
+  campus: 'Akun demo · mahasiswa KIP Kuliah tingkat akhir',
+  badge: 'Akun demo KIP Kuliah',
+  tagline: 'Siapkan Sekali, Teruskan Tongkatnya',
 }
 
 /**

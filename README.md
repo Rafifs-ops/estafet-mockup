@@ -1,5 +1,7 @@
 # ESTAFET · Prototype
 
+**Siapkan Sekali, Teruskan Tongkatnya.**
+
 Prototype klikabel **ESTAFET**: platform yang membantu penerima KIP Kuliah generasi pertama
 mengenal diri sekali, menemukan beasiswa lanjutan yang cocok (BU, LPDP, dan lainnya), menyiapkan
 berkas sampai submit, lalu meneruskan bimbingan ke adik tingkat (Awardee Loop).
@@ -43,6 +45,13 @@ src/data/scholarships.js daftar beasiswa (BU dan LPDP memakai tautan resmi; tang
 src/stores/journey.js    state perjalanan: pengalaman, jagoan, jawaban, jalur, estafet, lintasan 4 etape
 src/components/journey/  RelayLane (lintasan + tongkat), QuestionScreen (layar satu pertanyaan), StarlStrip
 ```
+
+## Untuk juri
+
+Landing (`/`) adalah penjelasan gagasan: masalah dengan angka dari poster, 5 langkah di jalur berkelok
+(tongkat bergerak mengikuti scroll), perbedaan, dan visi. Tombol **Coba prototype** masuk langsung sebagai
+akun demo Farhan. Saat pertama masuk, cerita pembuka menjelaskan 5 langkah yang sama dengan poster,
+lalu tur singkat di tiap halaman.
 
 ## Tur produk
 

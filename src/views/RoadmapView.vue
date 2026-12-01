@@ -78,15 +78,20 @@ const kenaliModules = computed(() =>
 
 const jalurId = computed(() => primary.value?.id)
 const t = computed(() => (jalurId.value ? journey.peek(jalurId.value) : null))
+const aiModules = computed(() => {
+  const id = jalurId.value
+  return chain([
+    { id: 'profil', title: 'Profil diri', meta: 'Satu profil untuk semua jalur', minutes: '5 menit', done: journey.profilLengkap, to: '/profil-diri' },
+    { id: 'esai', title: 'Esai per blok, dirapikan AI', meta: `${id ? journey.essayDoneCount(id) : 0}/${ESSAY.blocks.length} blok`, minutes: '60 menit', done: id ? journey.essayDoneCount(id) === ESSAY.blocks.length : false, to: `/jalur/${id}/esai` },
+  ])
+})
 const jalurModules = computed(() => {
   const id = jalurId.value
   const list = [
-    { id: 'profil', title: 'Profil diri', meta: 'Atur untuk beasiswa ini', minutes: '5 menit', done: journey.profilLengkap, to: '/profil-diri' },
-    { id: 'berkas', title: 'Checklist berkas', meta: 'Sebagian terisi otomatis', minutes: '15 menit', done: id ? journey.trackProgress(id) === 100 : false, to: `/jalur/${id}/berkas` },
-    { id: 'esai', title: 'Esai per blok', meta: `${id ? journey.essayDoneCount(id) : 0}/${ESSAY.blocks.length} blok`, minutes: '60 menit', done: id ? journey.essayDoneCount(id) === ESSAY.blocks.length : false, to: `/jalur/${id}/esai` },
+    { id: 'berkas', title: 'Checklist berkas', meta: 'Sekali unggah, dipakai ulang', minutes: '15 menit', done: id ? journey.trackProgress(id) === 100 : false, to: `/jalur/${id}/berkas` },
   ]
   if (primary.value?.tes) list.push({ id: 'tes', title: primary.value.tes.nama, meta: 'Rencana belajar mundur', minutes: '9 minggu', done: Boolean(t.value?.tes), to: `/jalur/${id}/tes` })
-  list.push({ id: 'submit', title: 'Submit dan lapor hasil', meta: 'Di situs resmi', minutes: '10 menit', done: Boolean(t.value?.submitted), to: `/jalur/${id}` })
+  list.push({ id: 'submit', title: 'Daftar di laman resmi', meta: 'Lalu lapor hasilnya', minutes: '10 menit', done: Boolean(t.value?.submitted), to: `/jalur/${id}` })
   return chain(list)
 })
 
@@ -99,11 +104,11 @@ const estafetModules = computed(() =>
 
 const phases = computed(() => {
   const list = [
-    { n: 0, title: 'Mulai di ESTAFET', subtitle: 'Profiling 8 pertanyaan', modules: chain([{ id: 'p', title: 'Profiling', done: true, to: '/profiling/1' }]) },
-    { n: 1, title: 'Pilih jalur beasiswa', subtitle: 'Sampai 5 beasiswa sekaligus', modules: chain([{ id: 'r', title: 'Rekomendasi', done: scholarship.selectedCount > 0, to: '/rekomendasi' }]) },
-    { n: 2, title: 'Kenali diri', subtitle: 'Kenali dirimu lebih dalam', modules: kenaliModules.value },
-    { n: 3, title: 'Jalur beasiswa', subtitle: primary.value ? `Berkas sampai submit · ${primary.value.name}` : 'Berkas sampai submit', modules: jalurModules.value },
-    { n: 4, title: 'Teruskan estafet', subtitle: 'Satu yang lolos membuka jalan', modules: estafetModules.value },
+    { n: 1, title: 'Isi profil sekali', subtitle: 'AI mencarikan beasiswa yang cocok', modules: chain([{ id: 'p', title: 'Profiling', done: true, to: '/profiling/1' }, { id: 'r', title: 'Rekomendasi 3-5 beasiswa', done: scholarship.selectedCount > 0, to: '/rekomendasi' }]) },
+    { n: 2, title: 'Ikuti peta persiapan', subtitle: 'Kenali dirimu, langkah demi langkah', modules: kenaliModules.value },
+    { n: 3, title: 'Belajar bareng AI', subtitle: 'AI merapikan, kamu yang menulis', modules: aiModules.value },
+    { n: 4, title: 'Pakai ulang, daftar lagi', subtitle: primary.value ? `Mulai dari ${primary.value.name}` : 'Berkas sampai submit', modules: jalurModules.value },
+    { n: 5, title: 'Lolos, teruskan tongkatnya', subtitle: 'Satu yang lolos membuka jalan', modules: estafetModules.value },
   ]
   return list.map((p) => ({ ...p, doneCount: p.modules.filter((m) => m.status === 'done').length, complete: p.modules.every((m) => m.status === 'done') }))
 })

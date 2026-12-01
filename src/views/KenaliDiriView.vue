@@ -1,4 +1,5 @@
 <script setup>
+import WavyLine from '@/components/kit/WavyLine.vue'
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import AppIcon from '@/components/ui/AppIcon.vue'
@@ -43,7 +44,7 @@ function openExperience(exp) {
 
 <template>
   <div class="space-y-5">
-    <PageHero tone="navy" eyebrow="Etape 1 · Langkah 1" title="Peta pengalamanku" :badge="`${journey.state.xp} XP`" data-tour="hero">
+    <PageHero tone="navy" eyebrow="Langkah 1-2 · Profil sekali, peta persiapan" title="Peta pengalamanku" :badge="`${journey.state.xp} XP`" data-tour="hero">
       <template #decor><span class="absolute -top-20 -right-16 size-60 rounded-full bg-white/5" aria-hidden="true" /></template>
       <!-- Stepper pengalaman, seperti mockup -->
       <div class="mt-6 flex items-center">
@@ -55,7 +56,7 @@ function openExperience(exp) {
             <AppIcon v-if="n === 'done'" name="check" :size="16" :stroke-width="3" />
             <template v-else>{{ i + 1 }}</template>
           </span>
-          <span class="h-[3px] flex-1 rounded-full" :class="n === 'done' ? 'bg-gold' : 'bg-white/15'" />
+          <div class="min-w-0 flex-1 px-0.5"><WavyLine :progress="n === 'done' ? 100 : 0" track="rgba(255,255,255,0.22)" :waves="1" :amp="5" /></div>
         </template>
         <span class="grid size-11 shrink-0 place-items-center rounded-2xl" :class="journey.canPickJagoan ? 'bg-gold text-ink' : 'bg-tangerine text-white'">
           <AppIcon name="award" :size="20" :stroke-width="2.2" />
