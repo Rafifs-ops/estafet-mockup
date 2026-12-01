@@ -15,9 +15,9 @@
   --color-gold-deep: #9a6a08;
   --color-gold-light: #fff3d6;
 
-  /* ===== Surfaces ===== */
-  --color-background: #f4f6fa;
-  --color-surface-alt: #eaeef6;
+  /* ===== Surfaces (krem hangat, seperti mockup) ===== */
+  --color-background: #fbf7f0;
+  --color-surface-alt: #f4ede2;
   --color-surface: #ffffff;
 
   /* ===== Text ===== */
@@ -26,7 +26,8 @@
   --color-muted: #64748b;
 
   /* ===== Lines & semantic states ===== */
-  --color-line: #e2e8f0;
+  --color-line: #efe6d8;
+  --color-sand: #e6d9c5;
   --color-success: #15803d;
   --color-success-light: #86efac;
   --color-success-soft: #ecfdf5;
@@ -36,6 +37,23 @@
   --color-danger-soft: #fef2f2;
   --color-info: #2563eb;
   --color-info-soft: #eff6ff;
+
+  /* ===== Warna langkah STAR+L dan fitur ===== */
+  --color-coral: #e2725b;
+  --color-coral-soft: #fbe3dc;
+  --color-coral-ink: #7a2a16;
+  --color-sky: #2f7fa8;
+  --color-sky-soft: #ddeef6;
+  --color-sky-ink: #134a66;
+  --color-leaf: #2f8f6b;
+  --color-leaf-soft: #ddf2e8;
+  --color-leaf-ink: #14513a;
+  --color-honey: #d9a21b;
+  --color-honey-soft: #fbf0c9;
+  --color-honey-ink: #5a3d00;
+  --color-tangerine: #f2994a;
+  --color-tangerine-soft: #fde6d2;
+  --color-tangerine-ink: #6b3305;
 
   --radius-4xl: 2rem;
   --shadow-soft: 0 18px 40px -26px rgba(23, 43, 70, 0.35);
@@ -97,8 +115,17 @@
   .card-surface {
     background: var(--color-surface);
     border: 1px solid var(--color-line);
-    border-radius: 16px;
-    box-shadow: 0 1px 2px rgba(23, 43, 70, 0.04);
+    border-radius: 22px;
+    box-shadow: 0 1px 2px rgba(90, 61, 0, 0.04);
+  }
+
+  /* Tombol 3D: tekan turun 2px */
+  .btn-3d {
+    transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, background-color 0.15s ease;
+  }
+  .btn-3d:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 0 var(--btn-edge, #c98a12) !important;
   }
 
   /* Label kecil: sentence case, tanpa tracking lebar */
@@ -209,7 +236,31 @@
   transform: translateY(10px) scale(0.985);
 }
 
+/* Masuk halus: dipakai sekali per kelompok konten */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: rise 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.rise-1 { animation-delay: 0.06s; }
+.rise-2 { animation-delay: 0.12s; }
+.rise-3 { animation-delay: 0.18s; }
+.rise-4 { animation-delay: 0.24s; }
+
+@keyframes pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  70% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.pop { animation: pop 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+@keyframes confetti-fall {
+  0% { transform: translate3d(0, -20px, 0) rotate(0); opacity: 1; }
+  100% { transform: translate3d(var(--dx, 0), 260px, 0) rotate(var(--rot, 180deg)); opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .rise, .pop { animation: none; }
   html {
     scroll-behavior: auto;
   }

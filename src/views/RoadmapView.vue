@@ -185,7 +185,7 @@ const progress = computed(() => {
     </section>
 
     <!-- Fase aktif -->
-    <section class="overflow-hidden rounded-3xl border border-navy/15 bg-white shadow-[0_24px_60px_-28px_rgba(23,43,70,0.35)]">
+    <section class="overflow-hidden rounded-3xl border border-navy/15 bg-white shadow-[0_24px_60px_-28px_rgba(23,43,70,0.35)]" data-tour="active-phase">
       <div class="flex flex-wrap items-end justify-between gap-3 bg-gradient-to-r from-navy-soft to-gold-light px-5 py-5 sm:px-6">
         <div>
           <span class="inline-flex h-6 items-center gap-1 rounded-md bg-white/80 px-2 text-[12px] font-semibold text-navy"><AppIcon name="play" :size="11" /> Fase aktif</span>
@@ -251,7 +251,7 @@ const progress = computed(() => {
     </section>
 
     <!-- Tertutup awan -->
-    <section v-if="clouded.length" class="relative overflow-hidden rounded-3xl border border-navy/10 bg-gradient-to-b from-navy-soft to-white px-5 py-10 text-center">
+    <section v-if="clouded.length" data-tour="clouds" class="relative overflow-hidden rounded-3xl border border-navy/10 bg-gradient-to-b from-navy-soft to-white px-5 py-10 text-center">
       <span class="absolute top-6 -left-6 h-14 w-32 rounded-full bg-white/90" aria-hidden="true" />
       <span class="absolute top-2 left-10 h-12 w-16 rounded-full bg-white/90" aria-hidden="true" />
       <span class="absolute top-16 -right-8 h-16 w-36 rounded-full bg-white/90" aria-hidden="true" />

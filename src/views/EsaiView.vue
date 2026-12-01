@@ -8,6 +8,9 @@ import { tidyText } from '@/data/kenaliDiri'
 import { DEMO_MODE } from '@/data/user'
 import { useJourneyStore } from '@/stores/journey'
 import { useScholarshipStore } from '@/stores/scholarship'
+import PageHero from '@/components/kit/PageHero.vue'
+import CtaBar from '@/components/kit/CtaBar.vue'
+import Pill from '@/components/kit/Pill.vue'
 
 const route = useRoute()
 const journey = useJourneyStore()
@@ -78,101 +81,97 @@ function save(done) {
   }
 }
 
+const COLORS = ['#F2994A', '#E2725B', '#D9A21B', '#2F8F6B', '#2F7FA8', '#1E3658']
+const colorOf = (k) => COLORS[ESSAY.blocks.findIndex((b) => b.key === k)]
+
 function fillDemo() {
   draft.value = DEMO_ESSAY[activeKey.value] || sourceText.value.join('\n\n')
 }
 </script>
 
 <template>
-  <div class="space-y-6">
-    <header class="flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <RouterLink :to="`/jalur/${id}`" class="inline-flex h-8 items-center gap-1.5 text-[14px] text-body hover:text-ink">
-          <AppIcon name="arrow-left" :size="16" /> {{ s?.name }}
-        </RouterLink>
-        <h1 class="font-display mt-3 text-[32px] leading-[1.1] font-medium text-ink">Esaimu, per blok</h1>
-      </div>
-      <p class="num text-right text-[14px] text-body">
-        <span class="text-[24px] font-medium text-ink">{{ totalWords.toLocaleString('id-ID') }}</span>
-        / {{ ESSAY.min.toLocaleString('id-ID') }}-{{ ESSAY.max.toLocaleString('id-ID') }} kata
+  <div class="mx-auto max-w-[980px] space-y-5">
+    <PageHero tone="sky" :back="`/jalur/${id}`" :center="`${s?.name} · Esai`" :xp="40" title="Esaimu, per blok">
+      <p class="num mt-1 text-[14px] font-semibold text-sky-ink/80">
+        <span class="text-[22px] font-bold text-sky-ink">{{ totalWords.toLocaleString('id-ID') }}</span> / target ±{{ ESSAY.target.toLocaleString('id-ID') }} kata · kontribusi porsi terbesar
       </p>
-    </header>
-
-    <!-- Bar proporsi: momen utama layar ini -->
-    <section class="card-surface p-5">
-      <div class="flex h-12 gap-1 overflow-hidden rounded-xl">
-        <button
+      <!-- Bar proporsi berwarna -->
+      <div class="mt-4 flex h-4 gap-1 overflow-hidden rounded-full" data-tour="bar">
+        <span
           v-for="b in ESSAY.blocks"
           :key="b.key"
-          type="button"
-          class="relative flex flex-col justify-end overflow-hidden rounded-lg px-2 pb-1.5 text-left transition-colors"
-          :class="b.key === activeKey ? 'bg-navy text-white' : 'bg-surface-alt text-body hover:bg-line'"
-          :style="{ flexGrow: (b.share[0] + b.share[1]) / 2, flexBasis: 0 }"
-          @click="activeKey = b.key"
-        >
-          <span
-            class="absolute inset-x-0 bottom-0 h-1"
-            :class="t.essayDone.includes(b.key) ? 'bg-success' : inRange(b) ? 'bg-gold' : ''"
-          />
-          <span class="truncate text-[12px] font-medium">{{ b.title }}</span>
-        </button>
+          class="h-full rounded-full transition-opacity"
+          :style="{ flexGrow: (b.share[0] + b.share[1]) / 2, flexBasis: 0, background: colorOf(b.key), opacity: t.essayDone.includes(b.key) || b.key === activeKey ? 1 : 0.35 }"
+        />
       </div>
-      <p class="mt-3 text-[13px] leading-relaxed text-muted">{{ ESSAY.insight }}</p>
-    </section>
+    </PageHero>
 
-    <div class="grid gap-6 lg:grid-cols-[1fr_300px]">
-      <section class="card-surface p-5 sm:p-6">
-        <div class="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 class="text-[20px] font-medium text-ink">{{ active.title }}</h2>
-          <p class="num text-[13px]" :class="inRange(active) ? 'text-success' : 'text-muted'">
-            {{ blockWords(active) }} kata · target {{ range(active)[0] }}-{{ range(active)[1] }}
-          </p>
-        </div>
-        <p class="mt-1 text-[14px] text-body">{{ active.tip }}</p>
-        <textarea v-model="draft" rows="11" class="field-base mt-4 resize-y text-[15px] leading-relaxed" :placeholder="`Tulis blok ${active.title.toLowerCase()} dengan suaramu sendiri`" />
-        <ul v-if="checks.length" class="mt-3 space-y-1">
-          <li v-for="c in checks" :key="c" class="flex gap-2 text-[13px] text-warning"><AppIcon name="info" :size="15" class="mt-0.5" />{{ c }}</li>
-        </ul>
+    <div class="grid gap-5 lg:grid-cols-[300px_1fr]">
+      <!-- Daftar blok -->
+      <ol class="rise space-y-2">
+        <li v-for="(b, i) in ESSAY.blocks" :key="b.key">
+          <button
+            type="button"
+            class="flex w-full items-center gap-3 rounded-[18px] border-2 px-3.5 py-3 text-left transition-colors"
+            :class="b.key === activeKey ? 'border-gold bg-gold-light' : 'border-line bg-white hover:border-sand'"
+            @click="activeKey = b.key"
+          >
+            <span class="size-3 shrink-0 rounded-full" :style="{ background: colorOf(b.key) }" />
+            <span class="min-w-0 flex-1 truncate text-[14px] font-bold text-ink">{{ i + 1 }}. {{ b.title }}</span>
+            <span class="num text-[12px] text-muted">{{ Math.round((b.share[0] + b.share[1]) / 2) }}%</span>
+            <span v-if="t.essayDone.includes(b.key)" class="grid size-5 place-items-center rounded-full bg-leaf text-white"><AppIcon name="check" :size="11" :stroke-width="3" /></span>
+            <span v-else-if="t.essay[b.key]" class="size-5 rounded-full border-[3px] border-honey" />
+          </button>
+        </li>
+      </ol>
 
-        <div v-if="tidyState !== 'idle'" class="mt-3 rounded-xl border border-line bg-background p-4">
-          <p v-if="tidyState === 'loading'" class="flex items-center gap-2 text-[14px] text-muted"><AppIcon name="loader" :size="16" class="animate-spin" /> Merapikan tanpa menambah fakta</p>
-          <template v-else>
-            <p class="text-[15px] leading-relaxed text-ink">{{ tidyDraft }}</p>
-            <div class="mt-3 flex gap-2">
-              <BaseButton size="sm" variant="navy" @click="draft = tidyDraft; tidyState = 'idle'">Pakai versi ini</BaseButton>
-              <BaseButton size="sm" variant="ghost" @click="tidyState = 'idle'">Tetap versiku</BaseButton>
-            </div>
-          </template>
-        </div>
-
-        <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-          <div class="flex items-center gap-2">
-            <BaseButton size="sm" variant="outline" icon-left="sparkles" :disabled="sentences(draft) < 3" @click="tidy">Rapikan dengan AI</BaseButton>
-            <span v-if="sentences(draft) < 3" class="hidden text-[12px] text-muted sm:inline">Terbuka setelah 3 kalimat</span>
-            <button v-if="DEMO_MODE && !draft" type="button" class="h-8 rounded-lg px-2 text-[13px] text-muted hover:bg-surface-alt" @click="fillDemo">Pakai contoh</button>
+      <!-- Editor blok aktif -->
+      <section class="rise rise-1 space-y-4">
+        <div class="overflow-hidden rounded-[26px] border-2 bg-white" :style="{ borderColor: colorOf(activeKey) }">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3" :style="{ background: `${colorOf(activeKey)}22` }">
+            <p class="text-[13px] font-bold text-ink">Blok {{ ESSAY.blocks.findIndex((b) => b.key === activeKey) + 1 }} · {{ active.title }}</p>
+            <Pill :tone="inRange(active) ? 'leaf' : 'white'" class="num">{{ blockWords(active) }} / {{ range(active)[0] }}-{{ range(active)[1] }} kata</Pill>
           </div>
-          <div class="flex gap-2">
-            <BaseButton size="sm" variant="ghost" @click="save(false)">Simpan</BaseButton>
-            <BaseButton size="sm" :disabled="!draft.trim()" icon-right="check" @click="save(true)">Tandai selesai</BaseButton>
+          <div class="p-5">
+            <p class="text-[15px] font-semibold text-ink">{{ active.tip }}</p>
+            <textarea v-model="draft" rows="10" class="mt-3 w-full resize-y rounded-2xl border-2 border-line px-4 py-3 text-[16px] leading-relaxed text-ink outline-none focus:border-gold" :placeholder="`Tulis blok ${active.title.toLowerCase()}`" />
+            <div class="mt-2 flex flex-wrap items-center gap-2">
+              <button v-if="DEMO_MODE && !draft" type="button" class="h-8 rounded-lg bg-surface-alt px-3 text-[12px] font-bold text-body" @click="fillDemo">Pakai contoh</button>
+              <p v-for="c in checks" :key="c" class="flex items-center gap-1.5 rounded-full bg-honey-soft px-3 py-1 text-[12px] font-semibold text-honey-ink"><AppIcon name="info" :size="13" />{{ c }}</p>
+            </div>
+            <div v-if="tidyState !== 'idle'" class="mt-3 rounded-2xl bg-sky-soft p-4">
+              <p v-if="tidyState === 'loading'" class="text-[13px] font-semibold text-sky-ink">Merapikan tanpa menambah fakta</p>
+              <template v-else>
+                <p class="text-[15px] leading-relaxed text-ink">{{ tidyDraft }}</p>
+                <div class="mt-3 flex gap-2">
+                  <BaseButton size="xs" variant="navy" @click="draft = tidyDraft; tidyState = 'idle'">Pakai</BaseButton>
+                  <BaseButton size="xs" variant="ghost" @click="tidyState = 'idle'">Tetap versiku</BaseButton>
+                </div>
+              </template>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid gap-3 sm:grid-cols-2" data-tour="source">
+          <div class="rounded-[22px] bg-navy p-4 text-white">
+            <p class="text-[13px] font-bold text-white/60">Bahan dari Profil Diri</p>
+            <div class="mt-2 flex flex-wrap gap-1.5">
+              <span v-for="src in active.sources" :key="src" class="inline-flex h-7 items-center rounded-full bg-white/10 px-2.5 text-[12px] font-semibold">{{ src }}</span>
+            </div>
+            <p v-for="(txt, i) in sourceText.slice(0, 2)" :key="i" class="mt-2 line-clamp-2 text-[13px] text-white/75">{{ txt }}</p>
+          </div>
+          <div class="flex gap-3 rounded-[22px] bg-gold-light p-4">
+            <AppIcon name="lightbulb" :size="20" class="shrink-0 text-gold-deep" />
+            <p class="text-[13px] leading-relaxed font-semibold text-honey-ink">{{ ESSAY.insight }}</p>
           </div>
         </div>
       </section>
-
-      <aside class="space-y-4">
-        <section class="card-surface p-5">
-          <h3 class="text-[15px] font-medium text-ink">Bahan dari Profil Diri</h3>
-          <div class="mt-2 flex flex-wrap gap-1.5">
-            <span v-for="src in active.sources" :key="src" class="inline-flex h-6 items-center rounded-md bg-navy-soft px-2 text-[12px] text-navy">{{ src }}</span>
-          </div>
-          <ul v-if="sourceText.length" class="mt-3 space-y-2">
-            <li v-for="(txt, i) in sourceText" :key="i" class="rounded-lg bg-background p-3 text-[13px] leading-relaxed text-body">{{ txt }}</li>
-          </ul>
-          <p v-else class="mt-3 text-[13px] text-muted">Blok ini kamu tulis bebas.</p>
-        </section>
-        <p class="px-1 text-[12px] leading-relaxed text-muted">
-          AI tidak menulis esai sekali klik. Kamu menulis per blok, AI hanya merapikan.
-        </p>
-      </aside>
     </div>
+
+    <CtaBar>
+      <BaseButton variant="outline" size="lg" icon-left="sparkles" :disabled="sentences(draft) < 3" @click="tidy"><span class="hidden sm:inline">Rapikan AI</span><span class="sm:hidden">AI</span></BaseButton>
+      <BaseButton variant="outline" size="lg" @click="save(false)">Simpan</BaseButton>
+      <BaseButton size="lg" block icon-right="check" :disabled="!draft.trim()" @click="save(true)">Blok {{ active.title }} selesai</BaseButton>
+    </CtaBar>
   </div>
 </template>

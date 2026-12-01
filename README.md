@@ -44,8 +44,15 @@ src/stores/journey.js    state perjalanan: pengalaman, jagoan, jawaban, jalur, e
 src/components/journey/  RelayLane (lintasan + tongkat), QuestionScreen (layar satu pertanyaan), StarlStrip
 ```
 
+## Tur produk
+
+Setiap halaman punya tur singkat (sorotan + kartu penjelasan) yang muncul otomatis saat pertama dibuka,
+dengan tombol **Lewati tur**. Putar ulang lewat tombol "Tur halaman ini" di sidebar (desktop) atau ikon
+play di header (HP). Isi tur ada di `src/data/tours.js`.
+
 ## Arah desain
 
-Navy dan gold dari logo, permukaan netral, satu aksen. Tanda tangan visual: **tongkat estafet** (bar gold kecil)
+Mengikuti mockup Kenali Diri: panel atas berwarna per langkah, huruf STAR+L berwarna, tombol 3D gold,
+kartu membulat besar, latar krem, layar menang dengan konfeti, cincin progres. Navy dan gold dari logo. Tanda tangan visual: **tongkat estafet** (bar gold kecil)
 yang hanya menandai posisi user dan jagoan. Pass desain mengikuti prinsip [unslop](https://github.com/heydamir/unslop)
 oleh Damir Sokolovsky (CC BY 4.0): tanpa gradasi warna, emoji, label huruf kapital, atau animasi berulang.

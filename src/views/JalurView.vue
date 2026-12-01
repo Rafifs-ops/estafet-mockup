@@ -3,6 +3,10 @@ import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import AppIcon from '@/components/ui/AppIcon.vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
+import Pill from '@/components/kit/Pill.vue'
+import Ring from '@/components/kit/Ring.vue'
+import CtaBar from '@/components/kit/CtaBar.vue'
+import Confetti from '@/components/kit/Confetti.vue'
 import { BERKAS, ESSAY } from '@/data/jalur'
 import { DISCLAIMER, formatDate } from '@/data/scholarships'
 import { useJourneyStore } from '@/stores/journey'
@@ -11,213 +15,153 @@ import { useScholarshipStore } from '@/stores/scholarship'
 const route = useRoute()
 const journey = useJourneyStore()
 const scholarship = useScholarshipStore()
-
-const s = computed(() => scholarship.matches.find((m) => m.id === route.params.id))
-const t = computed(() => journey.peek(route.params.id))
+const id = computed(() => route.params.id)
+const s = computed(() => scholarship.matches.find((m) => m.id === id.value))
+const t = computed(() => journey.peek(id.value))
 const weeks = computed(() => (s.value ? Math.max(0, Math.round(s.value.days / 7)) : 0))
 
 const berkasList = computed(() => BERKAS.filter((b) => b.id !== 'tes' || s.value?.tes))
-const berkasReady = computed(() => berkasList.value.filter((b) => journey.berkasStatus(route.params.id, b) === 'siap').length)
-const essayDone = computed(() => journey.essayDoneCount(route.params.id))
+const berkasReady = computed(() => berkasList.value.filter((b) => journey.berkasStatus(id.value, b) === 'siap').length)
+const essayDone = computed(() => journey.essayDoneCount(id.value))
+const essayFull = computed(() => essayDone.value === ESSAY.blocks.length)
 
 const steps = computed(() => {
-  const id = route.params.id
   const list = [
-    {
-      key: 'berkas',
-      title: 'Checklist berkas',
-      note: `${berkasReady.value} dari ${berkasList.value.length} siap · sebagian terisi otomatis`,
-      progress: berkasReady.value / berkasList.value.length,
-      to: `/jalur/${id}/berkas`,
-      icon: 'layers',
-    },
-    {
-      key: 'esai',
-      title: 'Esai',
-      note: `${essayDone.value} dari ${ESSAY.blocks.length} blok · bahan dari Profil Diri`,
-      progress: essayDone.value / ESSAY.blocks.length,
-      to: `/jalur/${id}/esai`,
-      icon: 'pen',
-    },
+    { key: 'berkas', title: 'Checklist berkas', note: 'Sebagian terisi otomatis', value: (berkasReady.value / berkasList.value.length) * 100, label: `${berkasReady.value}/${berkasList.value.length}`, color: '#F2994A', to: `/jalur/${id.value}/berkas` },
+    { key: 'esai', title: 'Esai', note: 'Bahan dari Profil Diri', value: (essayDone.value / ESSAY.blocks.length) * 100, label: `${essayDone.value}/${ESSAY.blocks.length}`, color: '#2F7FA8', to: `/jalur/${id.value}/esai` },
   ]
-  if (s.value?.tes) {
-    list.push({
-      key: 'tes',
-      title: s.value.tes.nama,
-      note: t.value.tes ? `Skor tercatat: ${t.value.tes}` : 'Rencana belajar mundur dari tanggal tutup',
-      progress: t.value.tes ? 1 : 0,
-      to: `/jalur/${id}/tes`,
-      icon: 'clock',
-    })
-  }
-  list.push({
-    key: 'wawancara',
-    title: 'Latihan wawancara',
-    note: essayDone.value === ESSAY.blocks.length ? 'Jawaban memakai cerita jagoanmu' : 'Terbuka setelah esai selesai',
-    progress: 0,
-    to: null,
-    icon: 'chat',
-    locked: essayDone.value < ESSAY.blocks.length,
-  })
+  if (s.value?.tes) list.push({ key: 'tes', title: s.value.tes.nama, note: 'Jadwal mundur dari tenggat', value: t.value.tes ? 100 : 15, label: t.value.tes ? 'OK' : '', color: '#2F8F6B', to: `/jalur/${id.value}/tes`, icon: 'clock' })
+  list.push({ key: 'wawancara', title: 'Latihan wawancara', note: essayFull.value ? 'Pakai cerita jagoanmu' : 'Terbuka setelah esai', value: 0, label: '', color: '#D9A21B', to: null, icon: 'lock' })
   return list
 })
 
 const readyToSubmit = computed(() => berkasReady.value === berkasList.value.length)
-const confirmSubmit = ref(false)
-
+const confirm = ref(false)
 function submit() {
-  journey.markSubmitted(route.params.id)
+  journey.markSubmitted(id.value)
   journey.addXp(50)
-  confirmSubmit.value = false
+  confirm.value = false
 }
-
-const reportStages = computed(() => s.value?.tahap || [])
-function resultOf(tahap) {
-  return t.value.results.find((r) => r.tahap === tahap)?.hasil || ''
-}
+const resultOf = (tahap) => t.value.results.find((r) => r.tahap === tahap)?.hasil || ''
 function report(tahap, hasil) {
-  journey.reportResult(route.params.id, tahap, hasil)
+  journey.reportResult(id.value, tahap, hasil)
   journey.addXp(50)
 }
-const passedFinal = computed(() => resultOf('Pengumuman') === 'lolos')
-const failedAny = computed(() => t.value.results.some((r) => r.hasil === 'tidak'))
+const passed = computed(() => resultOf('Pengumuman') === 'lolos')
+const failed = computed(() => t.value.results.some((r) => r.hasil === 'tidak'))
+const stageIndex = computed(() => {
+  if (!t.value.submitted) return 0
+  const i = (s.value?.tahap || []).findIndex((x) => resultOf(x) !== 'lolos')
+  return i === -1 ? s.value.tahap.length : i
+})
 </script>
 
 <template>
-  <div v-if="!s" class="py-16 text-center">
-    <p class="text-[15px] text-body">Jalur tidak ditemukan.</p>
-    <BaseButton class="mt-4" to="/rekomendasi" variant="outline">Pilih beasiswa</BaseButton>
-  </div>
+  <div v-if="!s" class="py-16 text-center"><BaseButton to="/rekomendasi" variant="outline">Pilih beasiswa</BaseButton></div>
 
-  <div v-else class="space-y-6">
-    <!-- TIKET -->
-    <section class="card-surface overflow-hidden lg:grid lg:grid-cols-[1fr_1.3fr]">
-      <div class="p-6 sm:p-7">
-        <p class="text-[13px] font-medium text-gold-deep">Etape 3 · Jalur beasiswa</p>
-        <h1 class="font-display mt-2 text-[30px] leading-[1.1] font-medium text-ink">{{ s.name }}</h1>
-        <p class="mt-1 text-[14px] text-muted">{{ s.organizer }} · {{ s.level }}</p>
-        <div class="mt-5 flex flex-wrap items-center gap-2">
-          <span class="inline-flex h-6 items-center rounded-md bg-navy-soft px-2 text-[12px] text-navy">{{ s.label }}</span>
-          <span class="num text-[14px] text-ink">Tutup {{ formatDate(s.deadline) }}</span>
-          <span class="num text-[14px] text-muted">· {{ weeks }} minggu lagi</span>
+  <div v-else class="mx-auto max-w-[920px] space-y-5">
+    <section class="rise overflow-hidden rounded-[32px] bg-white" data-tour="ticket">
+      <div class="relative overflow-hidden bg-tangerine px-6 pt-5 pb-6 sm:px-7">
+        <span class="absolute -right-10 -bottom-16 size-48 rounded-full bg-white/15" aria-hidden="true" />
+        <div class="relative flex items-center justify-between gap-3">
+          <RouterLink to="/dashboard" class="grid size-10 place-items-center rounded-xl bg-white/80 text-ink hover:bg-white" aria-label="Kembali"><AppIcon name="chevron-left" :size="20" :stroke-width="2.2" /></RouterLink>
+          <Pill tone="navy">{{ s.label }}</Pill>
         </div>
+        <p class="relative mt-4 text-[13px] font-bold text-tangerine-ink">Langkah dinamis</p>
+        <h1 class="relative mt-1 text-[30px] leading-tight font-bold text-ink">{{ s.name }}</h1>
+        <p class="num relative mt-1 text-[14px] font-semibold text-tangerine-ink">{{ s.level }} · tutup {{ formatDate(s.deadline) }} · {{ weeks }} minggu lagi</p>
       </div>
-      <div class="relative border-t border-dashed border-line p-6 sm:p-7 lg:border-t-0 lg:border-l">
-        <span class="absolute -top-2.5 -left-2.5 hidden size-5 rounded-full bg-background lg:block" aria-hidden="true" />
-        <span class="absolute -bottom-2.5 -left-2.5 hidden size-5 rounded-full bg-background lg:block" aria-hidden="true" />
-        <p class="text-[13px] text-muted">Tahap seleksi</p>
-        <ol class="mt-4 flex items-start">
+      <div class="relative border-t-2 border-dashed border-line px-6 py-5 sm:px-7">
+        <span class="absolute -top-3 -left-3 size-6 rounded-full bg-background" aria-hidden="true" />
+        <span class="absolute -top-3 -right-3 size-6 rounded-full bg-background" aria-hidden="true" />
+        <ol class="flex items-start">
           <li v-for="(tahap, i) in s.tahap" :key="tahap" class="flex flex-1 items-start last:flex-none">
             <div class="flex w-20 flex-col items-center text-center">
               <span
-                class="num grid size-8 place-items-center rounded-full text-[13px] font-medium"
-                :class="
-                  resultOf(tahap) === 'lolos'
-                    ? 'bg-success text-white'
-                    : i === 0 && !t.submitted
-                      ? 'bg-gold text-ink'
-                      : 'border border-line bg-white text-muted'
-                "
+                class="grid size-9 place-items-center rounded-full text-[13px] font-bold transition-colors"
+                :class="resultOf(tahap) === 'lolos' ? 'bg-leaf text-white' : i === stageIndex ? 'bg-tangerine text-white ring-4 ring-tangerine/25' : 'border-2 border-line bg-white text-muted'"
               >
-                <AppIcon v-if="resultOf(tahap) === 'lolos'" name="check" :size="15" :stroke-width="2.2" />
+                <AppIcon v-if="resultOf(tahap) === 'lolos'" name="check" :size="16" :stroke-width="3" />
                 <template v-else>{{ i + 1 }}</template>
               </span>
-              <span class="mt-2 text-[12px] leading-tight text-body">{{ tahap }}</span>
+              <span class="mt-2 text-[12px] leading-tight font-semibold text-body">{{ tahap }}</span>
             </div>
-            <span v-if="i < s.tahap.length - 1" class="mt-4 h-px flex-1 bg-line" aria-hidden="true" />
+            <span v-if="i < s.tahap.length - 1" class="mt-[18px] h-[3px] flex-1 rounded-full" :class="resultOf(tahap) === 'lolos' ? 'bg-leaf' : 'bg-line'" />
           </li>
         </ol>
       </div>
     </section>
 
-    <div v-if="!journey.profilLengkap" class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-warning/30 bg-warning-soft p-4">
-      <p class="text-[14px] text-ink">Lengkapi Profil Diri dulu. Esai dan berkas prestasi diambil dari sana.</p>
-      <BaseButton size="sm" variant="outline" to="/profil-diri">Cek Profil Diri</BaseButton>
+    <div v-if="!journey.profilLengkap" class="flex items-center gap-3 rounded-[22px] bg-honey-soft p-4">
+      <AppIcon name="info" :size="18" class="text-honey" />
+      <p class="flex-1 text-[14px] font-semibold text-honey-ink">Esai dan berkas prestasi diambil dari Profil Diri</p>
+      <BaseButton size="xs" variant="outline" to="/profil-diri">Cek</BaseButton>
     </div>
 
-    <div class="grid gap-6 lg:grid-cols-[1fr_320px]">
-      <!-- LANGKAH -->
-      <section class="card-surface divide-y divide-line">
+    <div class="grid gap-5 lg:grid-cols-[1fr_330px]">
+      <section class="space-y-2.5" data-tour="steps">
+        <p class="text-[13px] font-bold text-muted">Langkahmu untuk beasiswa ini</p>
         <component
-          :is="step.to && !step.locked ? 'RouterLink' : 'div'"
-          v-for="step in steps"
-          :key="step.key"
-          :to="step.to || undefined"
-          class="flex items-center gap-4 p-5 transition-colors"
-          :class="step.to && !step.locked ? 'hover:bg-background' : 'opacity-60'"
+          :is="st.to ? 'RouterLink' : 'div'"
+          v-for="(st, i) in steps"
+          :key="st.key"
+          :to="st.to || undefined"
+          class="rise group flex items-center gap-4 rounded-[24px] border border-line bg-white p-4 transition-transform duration-200"
+          :class="[st.to ? 'hover:-translate-y-0.5' : 'opacity-60', `rise-${i + 1}`]"
         >
-          <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-surface-alt text-muted">
-            <AppIcon :name="step.locked ? 'lock' : step.icon" :size="18" />
-          </span>
+          <Ring :value="st.value" :size="54" :color="st.color">
+            <AppIcon v-if="st.icon && !st.label" :name="st.icon" :size="18" class="text-muted" />
+            <template v-else>{{ st.label }}</template>
+          </Ring>
           <div class="min-w-0 flex-1">
-            <p class="text-[15px] font-medium text-ink">{{ step.title }}</p>
-            <p class="mt-0.5 text-[13px] text-muted">{{ step.note }}</p>
+            <p class="text-[16px] font-bold text-ink">{{ st.title }}</p>
+            <p class="text-[13px] text-muted">{{ st.note }}</p>
           </div>
-          <div class="hidden w-28 sm:block">
-            <div class="h-1.5 rounded-full bg-surface-alt">
-              <div class="h-full rounded-full bg-navy" :style="{ width: `${step.progress * 100}%` }" />
-            </div>
-          </div>
-          <AppIcon v-if="step.to && !step.locked" name="chevron-right" :size="16" class="text-muted" />
+          <span v-if="st.to" class="grid size-10 place-items-center rounded-xl bg-background text-ink transition-colors group-hover:bg-gold"><AppIcon name="arrow-right" :size="18" /></span>
         </component>
       </section>
 
-      <!-- SUBMIT DAN LAPOR -->
-      <aside class="space-y-4">
-        <section class="card-surface p-5">
-          <h2 class="text-[16px] font-medium text-ink">Submit</h2>
+      <aside class="space-y-4" data-tour="submit">
+        <section class="relative overflow-hidden rounded-[28px] bg-navy p-5 text-white">
+          <Confetti v-if="passed" />
           <template v-if="!t.submitted">
-            <p class="mt-1 text-[14px] leading-relaxed text-body">
-              Kirim pendaftaran di situs resmi. ESTAFET tidak mendaftarkan atas namamu.
-            </p>
+            <span class="grid size-11 place-items-center rounded-2xl bg-gold text-ink"><AppIcon name="send" :size="20" :stroke-width="2.2" /></span>
+            <p class="mt-3 text-[18px] font-bold">Submit di situs resmi</p>
+            <p class="mt-1 text-[13px] text-white/65">Kamu yang mendaftar. Kami ingatkan jadwalnya.</p>
             <div class="mt-4 space-y-2">
-              <BaseButton block variant="outline" icon-right="external-link" :href="s.website" target="_blank" rel="noopener">
-                Buka situs resmi
-              </BaseButton>
-              <BaseButton v-if="!confirmSubmit" block :disabled="!readyToSubmit" @click="confirmSubmit = true">Aku sudah submit</BaseButton>
-              <div v-else class="rounded-xl bg-background p-3">
-                <p class="text-[13px] text-body">Sudah submit di situs resmi? Kami ingatkan jadwal pengumumannya.</p>
-                <div class="mt-2 flex gap-2">
-                  <BaseButton size="sm" variant="navy" @click="submit">Ya, sudah</BaseButton>
-                  <BaseButton size="sm" variant="ghost" @click="confirmSubmit = false">Belum</BaseButton>
-                </div>
+              <BaseButton block variant="outline" icon-right="external-link" :href="s.website" target="_blank" rel="noopener">Situs resmi</BaseButton>
+              <BaseButton v-if="!confirm" block :disabled="!readyToSubmit" @click="confirm = true">Aku sudah submit</BaseButton>
+              <div v-else class="flex gap-2">
+                <BaseButton block @click="submit">Ya, sudah</BaseButton>
+                <BaseButton variant="outline" @click="confirm = false">Belum</BaseButton>
               </div>
-              <p v-if="!readyToSubmit" class="text-[12px] text-muted">Tombol aktif setelah semua berkas siap</p>
+              <p v-if="!readyToSubmit" class="text-center text-[12px] text-white/55">Aktif setelah semua berkas siap</p>
             </div>
           </template>
           <template v-else>
-            <p class="mt-1 inline-flex items-center gap-1.5 text-[14px] text-success"><AppIcon name="check-circle" :size="16" /> Sudah submit</p>
-            <p class="mt-4 text-[13px] text-muted">Lapor hasil tiap tahap</p>
-            <ul class="mt-2 space-y-2">
-              <li v-for="tahap in reportStages" :key="tahap" class="flex items-center justify-between gap-2">
-                <span class="text-[14px] text-ink">{{ tahap }}</span>
-                <span v-if="resultOf(tahap)" class="text-[13px]" :class="resultOf(tahap) === 'lolos' ? 'text-success' : 'text-muted'">
-                  {{ resultOf(tahap) === 'lolos' ? 'Lolos' : 'Belum lolos' }}
-                </span>
+            <p class="relative text-[18px] font-bold">{{ passed ? 'Selamat, kamu lolos' : 'Lapor hasil tiap tahap' }}</p>
+            <ul class="relative mt-3 space-y-2">
+              <li v-for="tahap in s.tahap" :key="tahap" class="flex items-center justify-between gap-2 rounded-2xl bg-white/8 px-3 py-2.5">
+                <span class="text-[14px] font-semibold">{{ tahap }}</span>
+                <Pill v-if="resultOf(tahap)" :tone="resultOf(tahap) === 'lolos' ? 'leaf' : 'white'">{{ resultOf(tahap) === 'lolos' ? 'Lolos' : 'Belum' }}</Pill>
                 <span v-else class="flex gap-1">
-                  <button type="button" class="h-7 rounded-md border border-line px-2 text-[12px] text-ink hover:bg-success-soft" @click="report(tahap, 'lolos')">Lolos</button>
-                  <button type="button" class="h-7 rounded-md border border-line px-2 text-[12px] text-muted hover:bg-surface-alt" @click="report(tahap, 'tidak')">Belum</button>
+                  <button type="button" class="h-8 rounded-lg bg-leaf px-2.5 text-[12px] font-bold text-white" @click="report(tahap, 'lolos')">Lolos</button>
+                  <button type="button" class="h-8 rounded-lg bg-white/15 px-2.5 text-[12px] font-bold" @click="report(tahap, 'tidak')">Belum</button>
                 </span>
               </li>
             </ul>
+            <BaseButton v-if="passed" class="relative mt-4" block to="/estafet" icon-right="arrow-right">Teruskan estafet</BaseButton>
+            <BaseButton v-else-if="failed" class="mt-4" block variant="outline" to="/rekomendasi">Jalur berikutnya</BaseButton>
           </template>
         </section>
-
-        <section v-if="passedFinal" class="rounded-2xl bg-navy p-5 text-white">
-          <span class="baton" />
-          <h2 class="mt-3 text-[18px] font-medium text-white">Tongkatnya sekarang di tanganmu</h2>
-          <p class="mt-1 text-[14px] leading-relaxed text-white/75">Bimbing satu adik penerima KIP Kuliah sampai ia mendaftar.</p>
-          <BaseButton class="mt-4" to="/estafet" size="sm" icon-right="arrow-right">Teruskan estafet</BaseButton>
-        </section>
-
-        <section v-else-if="failedAny" class="card-surface p-5">
-          <h2 class="text-[16px] font-medium text-ink">Belum lolos bukan akhir</h2>
-          <p class="mt-1 text-[14px] leading-relaxed text-body">Profil Dirimu tetap tersimpan. Jalur berikutnya tidak mulai dari nol.</p>
-          <BaseButton class="mt-3" size="sm" variant="outline" to="/rekomendasi">Pilih jalur berikutnya</BaseButton>
-        </section>
-
         <p class="px-1 text-[12px] leading-relaxed text-muted">{{ DISCLAIMER }}</p>
       </aside>
     </div>
+
+    <CtaBar v-if="!t.submitted">
+      <BaseButton size="lg" block icon-right="arrow-right" :to="berkasReady < berkasList.length ? `/jalur/${id}/berkas` : `/jalur/${id}/esai`">
+        {{ berkasReady < berkasList.length ? 'Lanjutkan checklist' : 'Tulis esai' }}
+      </BaseButton>
+    </CtaBar>
   </div>
 </template>

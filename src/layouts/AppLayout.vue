@@ -1,4 +1,6 @@
 <script setup>
+import TourGuide from '@/components/tour/TourGuide.vue'
+import TourButton from '@/components/tour/TourButton.vue'
 import { ref, watch } from 'vue'
 import AppSidebar from '@/components/layout/AppSidebar.vue'
 import BrandLogo from '@/components/ui/BrandLogo.vue'
@@ -82,6 +84,8 @@ watch(mobileOpen, (open) => {
         <AppSidebar @close="mobileOpen = false" />
       </div>
     </Transition>
+    <TourGuide />
+    <TourButton />
   </div>
 </template>
 

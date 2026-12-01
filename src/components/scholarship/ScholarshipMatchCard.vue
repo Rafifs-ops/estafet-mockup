@@ -19,15 +19,15 @@ const labelTone = computed(() =>
 </script>
 
 <template>
-  <article class="card-surface overflow-hidden transition-colors" :class="selected && 'border-navy'">
+  <article class="overflow-hidden rounded-[24px] border-2 bg-white transition-colors" :class="selected ? 'border-gold' : 'border-line'">
     <div class="flex flex-col gap-4 p-5 sm:flex-row sm:items-start">
       <button
         type="button"
         role="checkbox"
         :aria-checked="selected"
         :aria-label="`Pilih ${item.name}`"
-        class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-md border transition-colors"
-        :class="selected ? 'border-navy bg-navy text-white' : 'border-line bg-white text-transparent hover:border-navy/50'"
+        class="mt-0.5 grid size-8 shrink-0 place-items-center rounded-xl border-2 transition-colors"
+        :class="selected ? 'border-gold bg-gold text-ink' : 'border-sand bg-white text-transparent hover:border-gold'"
         :disabled="disabled && !selected"
         @click="emit('toggle')"
       >
@@ -40,19 +40,19 @@ const labelTone = computed(() =>
           <span v-if="primary" class="inline-flex items-center gap-1.5 text-[12px] text-gold-deep"><span class="baton" /> Utama</span>
           <span v-if="item.butuhKontribusi" class="text-[12px] text-muted">Butuh rencana kontribusi</span>
         </div>
-        <h3 class="mt-2 text-[17px] leading-snug font-medium text-ink">{{ item.name }}</h3>
+        <h3 class="mt-2 text-[19px] leading-snug font-bold text-ink">{{ item.name }}</h3>
         <p class="mt-0.5 text-[13px] text-muted">{{ item.organizer }} · {{ item.level }} · {{ item.location }}</p>
-        <p class="mt-2 text-[14px] leading-relaxed text-body">{{ item.highlight }}</p>
+        <p class="mt-1 line-clamp-1 text-[13px] text-body">{{ item.highlight }}</p>
 
-        <ul class="mt-4 grid gap-x-6 gap-y-1.5 sm:grid-cols-2">
-          <li v-for="reason in item.reasons" :key="reason.label" class="flex items-start gap-2 text-[13px] leading-relaxed">
-            <AppIcon
-              :name="reason.ok ? 'check' : 'info'"
-              :size="15"
-              class="mt-0.5"
-              :class="reason.ok ? 'text-success' : 'text-warning'"
-            />
-            <span class="text-body"><span class="text-ink">{{ reason.label }}.</span> {{ reason.text }}</span>
+        <ul class="mt-3 flex flex-wrap gap-1.5">
+          <li
+            v-for="reason in item.reasons"
+            :key="reason.label"
+            :title="reason.text"
+            class="inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-[12px] font-bold"
+            :class="reason.ok ? 'bg-leaf-soft text-leaf-ink' : 'bg-honey-soft text-honey-ink'"
+          >
+            <AppIcon :name="reason.ok ? 'check' : 'info'" :size="12" :stroke-width="2.6" />{{ reason.label }}
           </li>
         </ul>
       </div>

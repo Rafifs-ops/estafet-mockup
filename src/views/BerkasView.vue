@@ -3,6 +3,9 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import AppIcon from '@/components/ui/AppIcon.vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
+import PageHero from '@/components/kit/PageHero.vue'
+import Ring from '@/components/kit/Ring.vue'
+import CtaBar from '@/components/kit/CtaBar.vue'
 import { BERKAS, BERKAS_GROUPS } from '@/data/jalur'
 import { useJourneyStore } from '@/stores/journey'
 import { useScholarshipStore } from '@/stores/scholarship'
@@ -12,15 +15,11 @@ const journey = useJourneyStore()
 const scholarship = useScholarshipStore()
 const id = route.params.id
 const s = computed(() => scholarship.matches.find((m) => m.id === id))
-
-const items = computed(() =>
-  BERKAS.filter((b) => b.id !== 'tes' || s.value?.tes).map((b) => ({ ...b, status: journey.berkasStatus(id, b) })),
-)
+const items = computed(() => BERKAS.filter((b) => b.id !== 'tes' || s.value?.tes).map((b) => ({ ...b, status: journey.berkasStatus(id, b) })))
+const ready = computed(() => items.value.filter((i) => i.status === 'siap').length)
+const groupTone = { otomatis: ['text-leaf-ink', 'bg-leaf-soft text-leaf'], unggah: ['text-tangerine-ink', 'bg-tangerine-soft text-tangerine'], khusus: ['text-sky-ink', 'bg-sky-soft text-sky'] }
 const groups = computed(() => BERKAS_GROUPS.map((g) => ({ ...g, items: items.value.filter((i) => i.type === g.type) })))
-const otherTracks = computed(() => scholarship.selectedMatches.filter((m) => m.id !== id))
-
-const statusText = { siap: 'Siap', belum: 'Belum', proses: 'Dalam proses', menunggu: 'Menunggu Profil Diri' }
-const statusTone = { siap: 'text-success', belum: 'text-muted', proses: 'text-warning', menunggu: 'text-muted' }
+const others = computed(() => scholarship.selectedMatches.filter((m) => m.id !== id).length)
 
 function upload(b) {
   journey.uploadBerkas(id, b.id)
@@ -30,45 +29,36 @@ function upload(b) {
 
 <template>
   <div class="mx-auto max-w-[760px]">
-    <RouterLink :to="`/jalur/${id}`" class="inline-flex h-8 items-center gap-1.5 text-[14px] text-body hover:text-ink">
-      <AppIcon name="arrow-left" :size="16" /> {{ s?.name }}
-    </RouterLink>
-    <h1 class="font-display mt-4 text-[32px] leading-[1.1] font-medium text-ink">Checklist berkas</h1>
-    <p class="mt-2 text-[15px] text-body">
-      Berkas yang sama tidak perlu kamu siapkan dua kali. Sekali unggah, dipakai di semua jalur.
-    </p>
-
-    <section v-for="g in groups" :key="g.type" class="mt-8">
-      <div class="flex items-baseline justify-between">
-        <h2 class="text-[16px] font-medium text-ink">{{ g.title }}</h2>
-        <p class="text-[13px] text-muted">{{ g.note }}</p>
+    <PageHero tone="gold" :back="`/jalur/${id}`" :center="s?.name" :xp="10" title="Checklist berkas" data-tour="ring">
+      <div class="mt-4 flex items-center gap-4">
+        <Ring :value="(ready / items.length) * 100" :size="72" :stroke="8" color="#1E3658" track="#ffffff" class="text-[15px]">{{ ready }}/{{ items.length }}</Ring>
+        <p class="text-[15px] font-semibold text-honey-ink">
+          <template v-if="others">{{ ready }} berkas ini juga siap untuk {{ others }} jalur lain</template>
+          <template v-else>Sekali unggah, dipakai di semua jalur</template>
+        </p>
       </div>
-      <ul class="card-surface mt-3 divide-y divide-line">
-        <li v-for="b in g.items" :key="b.id" class="flex items-center gap-4 px-5 py-3.5">
-          <span
-            class="grid size-6 shrink-0 place-items-center rounded-md"
-            :class="b.status === 'siap' ? 'bg-success text-white' : 'border border-line bg-white'"
-          >
-            <AppIcon v-if="b.status === 'siap'" name="check" :size="14" :stroke-width="2.2" />
+    </PageHero>
+
+    <section v-for="g in groups" :key="g.type" class="rise mt-6">
+      <p class="mb-2 text-[13px] font-bold" :class="groupTone[g.type][0]">{{ g.title }} · {{ g.items.length }}</p>
+      <ul class="space-y-2">
+        <li v-for="b in g.items" :key="b.id" class="flex items-center gap-3 rounded-[20px] border border-line bg-white p-3.5">
+          <span class="grid size-11 shrink-0 place-items-center rounded-xl" :class="b.type === 'unggah' && b.status !== 'siap' ? 'border-2 border-dashed border-tangerine/50 text-tangerine' : groupTone[g.type][1]">
+            <AppIcon name="file-text" :size="20" :stroke-width="2" />
           </span>
           <div class="min-w-0 flex-1">
-            <p class="text-[15px] text-ink">{{ b.label }}</p>
-            <p class="mt-0.5 text-[13px] text-muted">
-              {{ b.source }}
-              <template v-if="b.type === 'unggah' && b.status === 'siap' && otherTracks.length">
-                · dipakai juga di {{ otherTracks.map((o) => o.name).join(', ') }}
-              </template>
-            </p>
+            <p class="truncate text-[15px] font-bold text-ink">{{ b.label }}</p>
+            <p class="truncate text-[12px] text-muted">{{ b.source }}</p>
           </div>
-          <span class="text-[13px]" :class="statusTone[b.status]">{{ statusText[b.status] }}</span>
-          <BaseButton v-if="b.type === 'unggah' && b.status !== 'siap'" size="xs" variant="outline" icon-left="arrow-up" @click="upload(b)">
-            Unggah
-          </BaseButton>
-          <BaseButton v-if="b.type === 'khusus'" size="xs" variant="outline" :to="`/jalur/${id}/${b.step}`">Buka</BaseButton>
+          <span v-if="b.status === 'siap'" class="pop grid size-9 place-items-center rounded-full bg-leaf text-white"><AppIcon name="check" :size="18" :stroke-width="3" /></span>
+          <BaseButton v-else-if="b.type === 'unggah'" size="sm" @click="upload(b)">Unggah</BaseButton>
+          <RouterLink v-else :to="`/jalur/${id}/${b.step}`" class="grid size-9 place-items-center rounded-xl bg-background text-ink hover:bg-gold"><AppIcon name="arrow-right" :size="18" /></RouterLink>
         </li>
       </ul>
     </section>
 
-    <p class="mt-6 text-[12px] text-muted">Prototype: tombol unggah mensimulasikan file PDF maksimal 5 MB.</p>
+    <CtaBar>
+      <BaseButton size="lg" block icon-right="arrow-right" :to="`/jalur/${id}/esai`">Lanjut ke esai</BaseButton>
+    </CtaBar>
   </div>
 </template>
