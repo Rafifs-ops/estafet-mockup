@@ -17,19 +17,19 @@ function handleReset() {
   <div class="relative">
     <button
       type="button"
-      class="flex w-full items-center gap-3 rounded-2xl border border-line bg-white/80 p-2.5 text-left transition-colors hover:border-gold-deep/50"
+      class="flex w-full items-center gap-3 rounded-xl border border-line bg-white p-2 text-left transition-colors hover:bg-background"
       :aria-expanded="open"
       aria-haspopup="menu"
       @click="open = !open"
     >
-      <span class="grid size-9 shrink-0 place-items-center rounded-full bg-navy-soft text-[12px] font-semibold text-navy">
+      <span class="grid size-9 shrink-0 place-items-center rounded-full bg-navy-soft text-[12px] font-medium text-navy">
         {{ user.initials }}
       </span>
       <span class="min-w-0 flex-1">
-        <span class="block truncate text-[12.5px] font-semibold tracking-wide text-ink uppercase">
+        <span class="block truncate text-[14px] font-medium text-ink">
           {{ user.name }}
         </span>
-        <span class="block text-[11px] text-muted">Siswa · Profil lengkap</span>
+        <span class="block truncate text-[12px] text-muted">{{ user.badge }}</span>
       </span>
       <AppIcon
         name="chevron-down"
@@ -42,7 +42,7 @@ function handleReset() {
     <Transition name="pop">
       <div
         v-if="open"
-        class="absolute bottom-full left-0 z-40 mb-2 w-full overflow-hidden rounded-2xl border border-line bg-white p-1.5 shadow-[0_20px_50px_-24px_rgba(23,43,70,0.4)]"
+        class="absolute bottom-full left-0 z-40 mb-2 w-full overflow-hidden rounded-xl border border-line bg-white p-1.5 shadow-[0_8px_24px_rgba(23,43,70,0.08)]"
         role="menu"
       >
         <RouterLink
@@ -51,15 +51,15 @@ function handleReset() {
           @click="open = false"
         >
           <AppIcon name="user" :size="16" class="text-navy" />
-          Profil & Profiling
+          Akun dan profiling
         </RouterLink>
         <RouterLink
-          to="/cv"
+          to="/profil-diri"
           class="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] text-ink hover:bg-background"
           @click="open = false"
         >
           <AppIcon name="file-text" :size="16" class="text-navy" />
-          CV Saya
+          Profil diri
         </RouterLink>
         <button
           type="button"

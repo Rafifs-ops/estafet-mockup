@@ -22,8 +22,8 @@ const tones = {
 }
 
 const classes = computed(() => [
-  'rounded-3xl',
-  props.tone === 'dark' ? '' : 'shadow-[var(--shadow-card)]',
+  'rounded-2xl',
+  '',
   props.bordered ? 'border' : '',
   props.bordered && props.tone !== 'dark' ? 'border-line' : '',
   props.bordered && props.tone === 'dark' ? 'border-navy-dark' : '',

@@ -3,6 +3,17 @@ import { ref, watch } from 'vue'
 import AppSidebar from '@/components/layout/AppSidebar.vue'
 import BrandLogo from '@/components/ui/BrandLogo.vue'
 import AppIcon from '@/components/ui/AppIcon.vue'
+import { useRoute } from 'vue-router'
+
+const route = useRoute()
+const tabs = [
+  { to: '/dashboard', label: 'Beranda', icon: 'home' },
+  { to: '/rekomendasi', label: 'Beasiswa', icon: 'search' },
+  { to: '/roadmap', label: 'Roadmap', icon: 'map', center: true },
+  { to: '/profil-diri', label: 'Profil diri', icon: 'file-text' },
+  { to: '/estafet', label: 'Estafet', icon: 'users' },
+]
+const isTab = (to) => route.path === to || route.path.startsWith(`${to}/`)
 
 const mobileOpen = ref(false)
 
@@ -30,33 +41,44 @@ watch(mobileOpen, (open) => {
           >
             <AppIcon name="menu" :size="19" />
           </button>
-          <RouterLink to="/" aria-label="Skular - beranda"><BrandLogo /></RouterLink>
+          <RouterLink to="/" aria-label="ESTAFET, beranda"><BrandLogo /></RouterLink>
           <RouterLink
-            to="/dashboard"
-            class="grid size-9 place-items-center rounded-full bg-navy-soft text-[11px] font-semibold text-navy"
+            to="/profil-diri"
+            class="grid size-9 place-items-center rounded-full bg-navy-soft text-[12px] font-medium text-navy"
             aria-label="Profil"
           >
             RS
           </RouterLink>
         </header>
 
-        <main class="flex-1">
-          <div class="mx-auto w-full max-w-[1140px] px-4 py-6 sm:px-6 lg:px-8 lg:py-9">
+        <main class="flex-1 pb-20 lg:pb-0">
+          <div class="mx-auto w-full max-w-[1200px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
             <slot />
           </div>
         </main>
       </div>
     </div>
 
+    <nav class="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 lg:hidden" aria-label="Navigasi utama">
+      <ul class="mx-auto grid h-16 max-w-md grid-cols-5">
+        <li v-for="tab in tabs" :key="tab.to">
+          <RouterLink :to="tab.to" class="flex h-full flex-col items-center justify-center gap-1 text-[11px] font-semibold" :class="isTab(tab.to) ? 'text-ink' : 'text-muted'">
+            <span class="grid h-7 w-10 place-items-center rounded-xl" :class="isTab(tab.to) ? 'bg-gold text-ink' : ''"><AppIcon :name="tab.icon" :size="18" /></span>
+            {{ tab.label }}
+          </RouterLink>
+        </li>
+      </ul>
+    </nav>
+
     <Transition name="fade">
       <div
         v-if="mobileOpen"
-        class="fixed inset-0 z-40 bg-ink/35 backdrop-blur-[2px] lg:hidden"
+        class="fixed inset-0 z-40 bg-ink/35 lg:hidden"
         @click="mobileOpen = false"
       />
     </Transition>
     <Transition name="slide">
-      <div v-if="mobileOpen" class="fixed inset-y-0 left-0 z-50 max-w-[86vw] shadow-2xl lg:hidden">
+      <div v-if="mobileOpen" class="fixed inset-y-0 left-0 z-50 max-w-[86vw] shadow-[0_8px_24px_rgba(23,43,70,0.12)] lg:hidden">
         <AppSidebar @close="mobileOpen = false" />
       </div>
     </Transition>

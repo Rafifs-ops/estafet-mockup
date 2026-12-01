@@ -6,7 +6,7 @@ const props = defineProps({
   size: { type: Number, default: 104 },
   stroke: { type: Number, default: 9 },
   tone: { type: String, default: 'gradient' },
-  trackColor: { type: String, default: '#EAEF6' },
+  trackColor: { type: String, default: '#E2E8F0' },
 })
 
 const uid = useId()
@@ -21,7 +21,7 @@ const strokeColor = computed(() => {
   if (props.tone === 'white') return '#ffffff'
   if (props.tone === 'navy') return '#1E3658'
   if (props.tone === 'success') return '#15803D'
-  return `url(#${gradientId.value})`
+  return '#F8B638'
 })
 </script>
 

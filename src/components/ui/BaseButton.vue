@@ -24,25 +24,25 @@ const tag = computed(() => {
 
 const variants = {
   primary:
-    'grad-primary text-ink shadow-[0_12px_26px_-14px_rgba(23,43,70,0.5)] hover:brightness-[1.04] active:brightness-[0.98]',
+    'bg-gold text-ink hover:bg-gold-hover',
   dark: 'bg-navy-dark text-white hover:bg-navy',
   navy: 'bg-navy text-white hover:bg-navy-dark',
-  outline: 'border border-line bg-white text-ink hover:border-gold-deep/60 hover:bg-background',
+  outline: 'border border-line bg-white text-ink hover:bg-background',
   ghost: 'text-ink hover:bg-surface-alt',
   soft: 'bg-surface-alt text-ink hover:bg-line',
   danger: 'bg-danger-soft text-danger hover:bg-danger/10',
 }
 
 const sizes = {
-  xs: 'px-3 py-1.5 text-[12px] gap-1.5',
-  sm: 'px-3.5 py-2 text-[13px] gap-1.5',
-  md: 'px-4.5 py-2.5 text-sm gap-2',
-  lg: 'px-6 py-3.5 text-[15px] gap-2.5',
+  xs: 'h-8 px-3 text-[13px] gap-1.5',
+  sm: 'h-9 px-4 text-[14px] gap-2',
+  md: 'h-10 px-4 text-[14px] gap-2',
+  lg: 'h-12 px-5 text-[15px] gap-2',
 }
 
 const classes = computed(() => [
-  'inline-flex items-center justify-center rounded-xl font-medium whitespace-nowrap select-none',
-  'transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-40',
+  'inline-flex items-center justify-center rounded-[10px] font-medium whitespace-nowrap select-none',
+  'transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40',
   variants[props.variant] || variants.primary,
   sizes[props.size] || sizes.md,
   props.block ? 'w-full' : '',
@@ -60,8 +60,8 @@ const classes = computed(() => [
     :tabindex="disabled ? -1 : undefined"
     :class="classes"
   >
-    <AppIcon v-if="iconLeft" :name="iconLeft" :size="17" />
+    <AppIcon v-if="iconLeft" :name="iconLeft" :size="16" />
     <slot />
-    <AppIcon v-if="iconRight" :name="iconRight" :size="17" />
+    <AppIcon v-if="iconRight" :name="iconRight" :size="16" />
   </component>
 </template>

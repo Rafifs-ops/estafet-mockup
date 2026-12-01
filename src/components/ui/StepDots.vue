@@ -26,7 +26,7 @@ function stateOf(n) {
       :class="n < total ? 'flex-1' : ''"
     >
       <div
-        class="grid size-7 shrink-0 place-items-center rounded-full border text-[11px] font-semibold transition-colors duration-300 sm:size-8 sm:text-xs"
+        class="grid size-7 shrink-0 place-items-center rounded-full border text-[12px] font-semibold transition-colors duration-300 sm:size-8 sm:text-xs"
         :class="{
           'grad-primary border-transparent text-ink': stateOf(n) === 'done',
           'border-2 border-gold-deep bg-white text-ink': stateOf(n) === 'current',

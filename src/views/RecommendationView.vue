@@ -7,12 +7,11 @@ import AppIcon from '@/components/ui/AppIcon.vue'
 import ScholarshipMatchCard from '@/components/scholarship/ScholarshipMatchCard.vue'
 import { useProfileStore } from '@/stores/profile'
 import { useScholarshipStore } from '@/stores/scholarship'
-import { useLearningStore } from '@/stores/learning'
+import { DISCLAIMER } from '@/data/scholarships'
 
 const router = useRouter()
 const profile = useProfileStore()
 const scholarship = useScholarshipStore()
-const learning = useLearningStore()
 
 const limitNotice = ref('')
 let noticeTimer = null
@@ -50,75 +49,42 @@ function setPrimary(id) {
 function startLearning() {
   if (!scholarship.selectedCount) return
   if (!scholarship.commitSelection()) return
-  learning.startModule(1)
-  router.push('/dashboard')
+  router.push('/roadmap')
 }
 
 onBeforeUnmount(() => clearTimeout(noticeTimer))
 </script>
 
 <template>
-  <div class="mx-auto max-w-5xl">
+  <div class="mx-auto max-w-[920px]">
     <header class="flex flex-wrap items-end justify-between gap-4">
       <div class="max-w-xl">
-        <span
-          class="inline-flex items-center gap-2 rounded-full border border-navy/15 bg-navy-soft px-3 py-1.5 text-[10px] font-semibold tracking-[0.16em] text-navy uppercase"
-        >
-          <AppIcon name="sparkles" :size="13" /> Scholarship matching
-        </span>
-        <h1 class="font-display mt-3 text-[30px] leading-tight font-extrabold tracking-tight text-ink sm:text-[38px]">
-          Beasiswa yang cocok untukmu
-        </h1>
-        <p class="mt-2 text-[13px] leading-relaxed text-body sm:text-[13.5px]">
-          {{ scholarship.matches.length }} beasiswa diurutkan dari skor kecocokan tertinggi.
-          Centang yang ingin kamu kejar, lalu jadikan satu sebagai beasiswa utama.
+        <h1 class="font-display text-[32px] leading-[1.1] font-medium text-ink">Beasiswa yang cocok untukmu</h1>
+        <p class="mt-3 text-[15px] leading-relaxed text-body">
+          Diurutkan dari yang paling cocok dengan profilmu. Pilih sampai {{ scholarship.maxSelected }} jalur.
+          Satu Profil Diri dipakai untuk semuanya.
         </p>
       </div>
-      <BaseButton to="/profiling/1" variant="outline" size="sm" icon-left="edit">
-        Edit profil
-      </BaseButton>
+      <BaseButton to="/profiling/1" variant="outline" size="sm" icon-left="edit">Ubah profiling</BaseButton>
     </header>
 
-    <div class="mt-4 flex flex-wrap items-center gap-1.5">
-      <span class="mr-1 text-[10.5px] font-semibold tracking-[0.12em] text-muted uppercase">
-        Profilmu
-      </span>
+    <div class="mt-5 flex flex-wrap items-center gap-1.5">
+      <span class="mr-1 text-[13px] text-muted">Profilmu</span>
       <span
         v-for="item in profileSummary"
         :key="item"
-        class="rounded-full border border-line bg-white px-2.5 py-1 text-[10.5px] font-medium text-body"
+        class="inline-flex h-7 items-center rounded-md border border-line bg-white px-2.5 text-[13px] text-body"
+        >{{ item }}</span
       >
-        {{ item }}
-      </span>
-      <span
-        v-if="profileSummary.length === 0"
-        class="rounded-full border border-line bg-white px-2.5 py-1 text-[10.5px] text-muted"
-      >
-        Belum lengkap
-      </span>
-    </div>
-
-    <div
-      v-if="!profile.isComplete"
-      class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-warning/25 bg-warning-soft p-3.5 text-[12px] text-warning"
-    >
-      <p class="flex items-center gap-2">
-        <AppIcon name="alert-triangle" :size="16" />
-        Profiling belum selesai. Skor kecocokan belum akurat.
-      </p>
-      <BaseButton to="/profiling/1" variant="soft" size="xs">Lengkapi profil</BaseButton>
     </div>
 
     <Transition name="pop">
-      <div
-        v-if="limitNotice"
-        class="mt-4 flex items-center gap-2 rounded-xl border border-danger/20 bg-danger-soft px-3.5 py-2.5 text-[12px] text-danger"
-      >
-        <AppIcon name="info" :size="15" /> {{ limitNotice }}
-      </div>
+      <p v-if="limitNotice" class="mt-4 flex items-center gap-2 rounded-xl border border-danger/20 bg-danger-soft px-4 py-3 text-[13px] text-danger">
+        <AppIcon name="info" :size="16" /> {{ limitNotice }}
+      </p>
     </Transition>
 
-    <div class="mt-5 space-y-3">
+    <div class="mt-6 space-y-3">
       <ScholarshipMatchCard
         v-for="item in scholarship.matches"
         :key="item.id"
@@ -131,47 +97,18 @@ onBeforeUnmount(() => clearTimeout(noticeTimer))
       />
     </div>
 
-    <div class="sticky bottom-3 z-20 mt-5">
-      <div
-        class="card-surface flex flex-wrap items-center gap-3 border-gold-deep/30 p-4 shadow-[0_20px_50px_-28px_rgba(23,43,70,0.45)] backdrop-blur"
-      >
-        <div class="flex items-center gap-3">
-          <span class="grad-primary grid size-10 shrink-0 place-items-center rounded-xl text-[13px] font-bold text-ink">
-            {{ scholarship.selectedCount }}
-          </span>
-          <div>
-            <p class="text-[13px] font-semibold text-ink">
-              {{ scholarship.selectedCount }} beasiswa dipilih
-              <span class="font-normal text-muted">· maks. {{ scholarship.maxSelected }}</span>
-            </p>
-            <p class="text-[11px] text-muted">
-              {{
-                scholarship.selectedCount
-                  ? 'Beasiswa utama akan dipakai untuk modul Template di roadmap.'
-                  : 'Pilih minimal satu beasiswa untuk mulai belajar.'
-              }}
-            </p>
-          </div>
-        </div>
-        <div class="flex flex-1 flex-wrap items-center justify-end gap-2">
-          <BaseBadge v-if="scholarship.primary" variant="navy" size="sm" icon="star-filled">
-            Utama: {{ scholarship.primary.name }}
-          </BaseBadge>
-          <BaseButton
-            :disabled="scholarship.selectedCount === 0"
-            icon-right="arrow-right"
-            class="w-full sm:w-auto"
-            @click="startLearning"
-          >
-            Simpan & mulai belajar
-          </BaseButton>
-        </div>
+    <div class="sticky bottom-4 z-20 mt-6">
+      <div class="flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-white p-4 shadow-[0_8px_24px_rgba(23,43,70,0.08)]">
+        <p class="num min-w-0 flex-1 text-[14px] text-body">
+          <span class="font-medium text-ink">{{ scholarship.selectedCount }} jalur dipilih</span>
+          <template v-if="scholarship.primary"> · utama {{ scholarship.primary.name }}</template>
+        </p>
+        <BaseButton :disabled="scholarship.selectedCount === 0" icon-right="arrow-right" @click="startLearning">
+          Simpan dan lihat roadmap
+        </BaseButton>
       </div>
     </div>
 
-    <p class="mt-4 text-center text-[11px] text-muted">
-      Skor kecocokan dihitung di perangkatmu dari syarat beasiswa. Selalu cek situs resmi sebelum
-      mendaftar.
-    </p>
+    <p class="mt-4 text-center text-[12px] leading-relaxed text-muted">{{ DISCLAIMER }}</p>
   </div>
 </template>

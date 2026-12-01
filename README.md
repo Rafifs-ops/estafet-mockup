@@ -1,90 +1,51 @@
-# Skular — Prototype Website Persiapan Beasiswa
+# ESTAFET · Prototype
 
-Prototype klikabel untuk **Skular**, platform persiapan beasiswa berbasis AI. Seluruh data
-hardcode, tanpa backend, tanpa API, dan tanpa autentikasi. Fitur "AI" disimulasikan dengan
-respons statis dan delay buatan.
+Prototype klikabel **ESTAFET**: platform yang membantu penerima KIP Kuliah generasi pertama
+mengenal diri sekali, menemukan beasiswa lanjutan yang cocok (BU, LPDP, dan lainnya), menyiapkan
+berkas sampai submit, lalu meneruskan bimbingan ke adik tingkat (Awardee Loop).
+
+Semua data hardcode, tanpa backend, tanpa API, dan tanpa autentikasi. Fitur AI disimulasikan dengan
+respons statis dan jeda buatan. Tanggal dan syarat beasiswa adalah contoh.
 
 ## Menjalankan
 
 ```sh
 npm install
-npm run dev
+npm run dev      # http://localhost:5173
+npm run build
 ```
 
-Buka `http://localhost:5173`.
+Tech stack: Vue 3 (`<script setup>`), Vite, Tailwind CSS v4, Pinia, Vue Router.
 
-```sh
-npm run build     # build produksi
-npm run preview   # pratinjau hasil build
-```
+## Alur demo (4 etape)
 
-Tech stack: Vue 3 (`<script setup>`), Vite 8, Tailwind CSS v4 (`@tailwindcss/vite`), Pinia,
-Vue Router 5. Ikon dibuat sendiri sebagai komponen SVG inline — tanpa library ikon tambahan.
+1. `/` landing → `/profiling/1-8` profiling → `/rekomendasi` pilih sampai 5 jalur (label, tanpa skor angka).
+2. **Etape 1 · Kenali diri** `/kenali-diri`
+   - Langkah 1 Jejak pengalaman: satu pertanyaan per layar, STAR+L (Hasil dan Pelajaran opsional), lalu pilih 3-6 **Jagoan**.
+   - Langkah 2 Peta diri: Ikigai 3 lingkaran (tanpa "dibayar"), SWOT, Benang merah. Ringkasan di `/kenali-diri/peta-diri`.
+   - Langkah 3A Arah (wajib) dan 3B Rencana kontribusi (opsional, disarankan jika beasiswa butuh kontribusi).
+   - Mode jawaban: M1 wajib user, M2 user menulis lalu "Rapikan dengan AI", M3/M4 toggle "Jawab sendiri / Minta bantuan AI".
+     Bantuan AI terkunci sampai ada cukup bahan dari jawaban sebelumnya.
+3. **Etape 2 · Profil diri** `/profil-diri`: satu profil, diatur per beasiswa, ekspor PDF (print).
+4. **Etape 3 · Jalur beasiswa** `/jalur/:id`: tiket tahap seleksi, checklist berkas (otomatis / unggah sekali / khusus),
+   esai 6 blok dengan bar proporsi, rencana tes bahasa, tombol "Aku sudah submit", lapor hasil per tahap.
+5. **Etape 4 · Teruskan estafet** `/estafet`: siklus KIP Kuliah → dibimbing kakak → lolos → membimbing adik.
 
-## Alur demo
+**Mode presentasi:** di `/kenali-diri` ada tombol kecil "Mode presentasi" untuk mengisi Langkah 1-3 dengan contoh,
+lalu langsung demo jalur beasiswa. Setiap layar isian juga punya tombol "Pakai contoh". Reset ada di bawah sidebar.
 
-1. `/` — landing page (navbar, hero, marquee, manfaat, cara kerja, kuis kesiapan, persiapan, CTA, footer).
-2. `/profiling/1` … `/profiling/8` — profiling 8 langkah dengan validasi per langkah.
-3. `/rekomendasi` — skor kecocokan dihitung di frontend, pilih maksimal 5 beasiswa dan satu beasiswa utama.
-4. `/dashboard` — hero, 4 statistik, beasiswa aktif, langkah berikutnya, antrean, roadmap 3 fase.
-5. `/modul/:id?step=pembukaan|pahami|quick|praktik|checkpoint` — 5 langkah modul, latihan dengan
-   feedback AI palsu, AI Mentor, dan checkpoint yang membuka modul berikutnya.
-6. Menu lain (Perpustakaan, Semua Beasiswa, Beasiswa Saya, Profil, CV) menuju halaman "Segera hadir".
-
-Tombol **Reset demo** ada di bagian bawah sidebar (ikon kecil di samping tagline) dan di menu chip
-user. Reset menghapus seluruh state demo, termasuk `localStorage`.
-
-## Struktur folder
+## Struktur penting
 
 ```
-src/
-  main.js, App.vue
-  router/index.js              # routing, guard, scroll behavior, judul halaman
-  assets/main.css              # token @theme, base style, marquee, transisi
-  data/
-    user.js                    # user dummy + flag DEMO_MODE
-    scholarships.js            # 9 beasiswa dummy, syarat, deadline, util tanggal
-    curriculum.js              # 3 fase, 11 modul (9 Inti + 2 Template)
-    modules.js                 # konten modul 1 lengkap + konten generik modul lain
-    aiResponses.js             # set feedback per rentang skor, balasan chat, prompt ide
-  stores/
-    profile.js                 # jawaban profiling + validasi, persist localStorage
-    scholarship.js             # skor match, pilihan, beasiswa utama, persist
-    learning.js                # progres modul, skor latihan, checkpoint, persist
-  layouts/
-    AppLayout.vue              # sidebar desktop + drawer mobile
-    PublicLayout.vue           # wrapper landing
-  components/
-    ui/                        # BaseButton, BaseBadge, BaseCard, ProgressBar, ProgressRing,
-                               # StepDots, AppIcon (set ikon SVG), BrandLogo
-    layout/                    # AppSidebar, UserChip
-    profiling/                 # OptionCard, StepHeader
-    scholarship/               # ScholarshipMatchCard
-    dashboard/                 # StatCard, ActiveScholarshipCard, NextStepCard,
-                               # ScholarshipQueue, RoadmapPhase, QuickAccess
-    module/                    # ModuleHero, ModuleStepper, StepPembukaan, StepPahami,
-                               # StepQuickQuestion, StepPraktik, StepCheckpoint,
-                               # AiFeedbackPanel, AiMentorChat, IdeaPrompter,
-                               # ModuleFeedbackForm
-  views/                       # Landing, Profiling, Recommendation, Dashboard, Module, Placeholder
+src/data/kenaliDiri.js   bank pertanyaan L1-L3, mode, syarat AI, draf AI simulasi, data contoh persona
+src/data/jalur.js        berkas, esai 6 blok, rencana tes, kakak estafet (contoh)
+src/data/scholarships.js daftar beasiswa (BU dan LPDP memakai tautan resmi; tanggal contoh), DISCLAIMER
+src/stores/journey.js    state perjalanan: pengalaman, jagoan, jawaban, jalur, estafet, lintasan 4 etape
+src/components/journey/  RelayLane (lintasan + tongkat), QuestionScreen (layar satu pertanyaan), StarlStrip
 ```
 
-## Data dummy & state
+## Arah desain
 
-- Data beasiswa, kurikulum, pengguna, dan respons AI berada di `src/data/`.
-- Skor kecocokan dihitung di `src/stores/scholarship.js` (IPK, usia, SKTM, jenjang, lokasi,
-  bidang, deadline) lalu dilabeli **Sangat Cocok** (≥95), **Cocok** (≥80), atau **Kurang Cocok**.
-- Skor latihan dihitung di `src/stores/learning.js` dari panjang jawaban, angka/tahun, dan kata
-  kunci personal, lalu di-clamp ke 35–92. Feedback dipilih dari `aiResponses.js`.
-- State Pinia disimpan ke `localStorage` (`skular.profile.v1`, `skular.scholarship.v1`,
-  `skular.learning.v1`) agar refresh tidak mereset progres.
-- Route guard `DEMO_MODE` (di `src/data/user.js`) mengalihkan `/dashboard`, `/rekomendasi`, dan
-  `/modul/*` ke `/profiling/1` bila profiling belum selesai. Set `DEMO_MODE = false` untuk
-  mematikannya.
-
-## Catatan
-
-- Seluruh tautan "Situs resmi" memakai URL contoh (`example.com`).
-- Animasi marquee, progress, dan transisi halaman menghormati `prefers-reduced-motion`.
-- Layout dioptimalkan untuk desktop 1440px dan tetap rapi pada 375px (sidebar menjadi drawer,
-  grid menjadi satu kolom).
+Navy dan gold dari logo, permukaan netral, satu aksen. Tanda tangan visual: **tongkat estafet** (bar gold kecil)
+yang hanya menandai posisi user dan jagoan. Pass desain mengikuti prinsip [unslop](https://github.com/heydamir/unslop)
+oleh Damir Sokolovsky (CC BY 4.0): tanpa gradasi warna, emoji, label huruf kapital, atau animasi berulang.

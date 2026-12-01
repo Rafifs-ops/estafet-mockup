@@ -4,7 +4,7 @@ import { scholarships, daysUntil, formatDate } from '@/data/scholarships'
 import { DEMO_MODE } from '@/data/user'
 import { useProfileStore } from './profile'
 
-const STORAGE_KEY = 'skular.scholarship.v1'
+const STORAGE_KEY = 'estafet.scholarship.v2'
 const MAX_SELECTED = 5
 
 function loadState() {
@@ -138,18 +138,18 @@ export function matchScholarship(scholarship, form) {
   else if (!deadlineOk) score -= 4
   reasons.push({
     ok: days >= 0 && deadlineOk,
-    label: 'Deadline',
+    label: 'Tanggal tutup',
     text:
       days < 0
-        ? `Deadline ${formatDate(scholarship.deadline)} sudah lewat.`
-        : `Deadline ${formatDate(scholarship.deadline)} — ${days} hari lagi.`,
+        ? `Sudah tutup ${formatDate(scholarship.deadline)}.`
+        : `Tutup ${formatDate(scholarship.deadline)}, ${days} hari lagi.`,
   })
 
   return {
     score: Math.max(30, Math.min(99, score)),
     reasons,
     days,
-    label: score >= 95 ? 'Sangat Cocok' : score >= 80 ? 'Cocok' : 'Kurang Cocok',
+    label: score >= 90 ? 'Sangat cocok' : score >= 75 ? 'Cocok' : 'Cukup',
     eligible: score >= 80,
   }
 }
@@ -169,10 +169,11 @@ export const useScholarshipStore = defineStore('scholarship', () => {
 
   // Demo: pilih otomatis beasiswa dengan skor tertinggi agar alur bisa
   // langsung dilanjutkan tanpa memilih manual.
-  if (DEMO_MODE && selectedIds.value.length === 0 && matches.value.length > 0) {
-    const best = matches.value[0]
-    selectedIds.value = [best.id]
-    primaryId.value = best.id
+  if (DEMO_MODE && selectedIds.value.length === 0) seedDemo()
+
+  function seedDemo() {
+    selectedIds.value = ['beasiswa-unggulan', 'lpdp-reguler']
+    primaryId.value = 'beasiswa-unggulan'
   }
 
   const selectedMatches = computed(() =>
@@ -227,11 +228,7 @@ export const useScholarshipStore = defineStore('scholarship', () => {
     selectedIds.value = []
     primaryId.value = null
     // Kembalikan pilihan default demo agar alur tetap bisa langsung dilanjutkan.
-    if (DEMO_MODE && matches.value.length > 0) {
-      const best = matches.value[0]
-      selectedIds.value = [best.id]
-      primaryId.value = best.id
-    }
+    if (DEMO_MODE) seedDemo()
   }
 
   watch(
